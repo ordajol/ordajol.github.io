@@ -100,3 +100,4 @@ main{width:100%;flex:1;display:grid;align-content:start;justify-items:center;pad
 #snjor{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snjor{display:none}}
+#snjor{z-index:0} .haus,main{position:relative;z-index:1}
