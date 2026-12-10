@@ -1,0 +1,35 @@
+LJÓÐADAGATAL – LEIÐBEININGAR
+
+SKOÐA Í TÖLVUNNI
+  Tvísmelltu á index.html.
+
+SETJA INN LJÓÐ
+  1. Hægrismelltu á ljod.js > Opna með > TextEdit.
+  2. Skrifaðu titil, höfund og texta undir réttan dag.
+  3. Settu [[ ]] utan um það sem á að vanta.
+  4. Vistaðu (Cmd+S) og endurhlaðdu síðuna í vafranum (Cmd+R).
+
+SKIPTA UM MYND
+  Settu mynd sem heitir mynd.jpg í möppuna. Best er að hún sé í
+  hlutföllunum 3:4 (t.d. 1200 x 1600). Ef þú eyðir henni kemur
+  teiknaða myndin aftur. Gluggana færir þú til í stillingar.js.
+
+SETJA Á NETIÐ (GitHub Pages, ókeypis)
+  1. Farðu á https://github.com/signup og búðu til aðgang.
+     ATH: notandanafnið sést í hlekknum.
+  2. Farðu á https://github.com/new
+     Repository name: ljodadagatal
+     Veldu Public og ýttu á Create repository.
+  3. Smelltu á hlekkinn "uploading an existing file".
+  4. Opnaðu möppuna Joladagatal í Finder, veldu allar skrárnar (Cmd+A)
+     og dragðu þær inn á síðuna. Ekki draga möppuna sjálfa.
+  5. Bíddu þar til allar skrárnar eru komnar og ýttu á Commit changes.
+  6. Settings (efst) > Pages (til vinstri). Undir "Branch": veldu main
+     og / (root) og ýttu á Save.
+  7. Bíddu í 1-3 mínútur. Hlekkurinn þinn er:
+     https://NOTANDANAFN.github.io/ljodadagatal/
+
+BREYTA EFTIR AÐ SÍÐAN ER KOMIN Á NETIÐ
+  Opnaðu ljod.js á GitHub, smelltu á blýantinn, breyttu og ýttu á
+  Commit changes. Breytingin sést eftir 1-2 mínútur.
+  (Eða: Add file > Upload files og dragðu nýju skrána inn.)

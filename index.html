@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ljóðadagatal</title>
+<meta name="description" content="Gagnvirkt jóladagatal með íslenskum ljóðum. Opnaðu glugga og fylltu í eyðurnar.">
+<meta name="theme-color" content="#7a0f1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd24d' d='M16 1l4.4 9.9 10.6 1.1-8 7.2 2.3 10.6L16 24.3 6.7 29.8 9 19.2 1 12l10.6-1.1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
+<link rel="stylesheet" href="utlit.css">
+</head>
+<body>
+<header class="haus">
+  <h1 id="sidutitill">Ljóðadagatal</h1>
+  <p class="teljari" id="teljari" aria-live="polite"></p>
+  <button type="button" class="hnappur-haus" id="nullstilla">Byrja upp á nýtt</button>
+</header>
+
+<main>
+  <p class="villa" id="villa" role="alert" hidden></p>
+  <div class="dagatal" id="dagatal" role="group" aria-label="Jóladagatal með 24 gluggum"></div>
+  <noscript><p class="villa">Kveiktu á JavaScript í vafranum til að opna gluggana.</p></noscript>
+</main>
+
+<p class="tilkynning" id="tilkynning" role="status" aria-live="polite"></p>
+
+<dialog class="spjald" id="spjald" aria-labelledby="ljodtitill">
+  <form id="form" autocomplete="off" novalidate>
+    <button type="button" class="loka" id="loka" aria-label="Loka glugga"><span aria-hidden="true">×</span></button>
+    <p class="dagsetning" id="dagsetning"></p>
+    <h2 id="ljodtitill" tabindex="-1"></h2>
+    <p class="hofundur" id="hofundur"></p>
+    <div class="ljod" id="ljod"></div>
+    <div class="svar" id="svar" role="status" aria-live="polite"></div>
+    <div class="takkar" id="takkar">
+      <button type="submit" class="adal">Athuga</button>
+      <button type="button" id="visbending">Vísbending</button>
+      <button type="button" id="syna">Sýna svar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="spjald litid" id="stadfesta" aria-labelledby="stadfesta-titill">
+  <h2 id="stadfesta-titill">Byrja upp á nýtt?</h2>
+  <p>Allir gluggar lokast og gylltu stjörnurnar hverfa.</p>
+  <div class="takkar">
+    <button type="button" class="adal" id="ja">Já, loka öllum gluggum</button>
+    <button type="button" id="nei">Hætta við</button>
+  </div>
+</dialog>
+
+<canvas id="snjor" aria-hidden="true"></canvas>
+
+<script src="stillingar.js"></script>
+<script src="ljod.js"></script>
+<script src="molar.js"></script>
+<script src="leikur.js"></script>
+</body>
+</html>
