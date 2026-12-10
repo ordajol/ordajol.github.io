@@ -47,9 +47,9 @@ Texti:
 
 
 --- dagur 4 ---
-Titill: 
-Höfundur: 
-Texti:
+Titill: Lögmál ljóssins
+Höfundur: Ívar Örn Ketilsson
+Texti: Myrkrið kennir manni að meta ljósið. Fallið kennir manni að rísa. Að hafa fallið er að hafa risið.
 
 
 --- dagur 5 ---
