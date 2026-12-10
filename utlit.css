@@ -13,7 +13,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gull);outline-offset:2px}
 
 /* ---- haus ---- */
-.haus{width:min(100%,calc((100dvh - 5.2rem)*.75));min-width:min(100%,28rem);height:4rem;padding:0 .9rem;display:flex;align-items:center;gap:.9rem}
+.haus{width:min(100%,calc((100dvh - 8.7rem)*.75));min-width:min(100%,28rem);height:4rem;padding:0 .9rem;display:flex;align-items:center;gap:.9rem}
 .haus .titill{margin:0 auto 0 0;font:400 clamp(1.1rem,4.9vw,1.9rem)/1 var(--titill);white-space:nowrap;outline:none}
 .heim{flex:none;width:2.75rem;height:2.75rem;margin-left:-.5rem;border:0;border-radius:50%;background:none;color:inherit;padding:.6rem}
 .heim:hover{background:#ffffff1f}
@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 
 /* ---- dagatal ---- */
 main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1.2rem}
-.dagatal{position:relative;aspect-ratio:3/4;width:min(100vw,calc((100dvh - 5.2rem)*.75));min-width:min(100vw,28rem);
+.dagatal{position:relative;aspect-ratio:3/4;width:min(100vw,calc((100dvh - 8.7rem)*.75));min-width:min(100vw,28rem);
   background:#33417f center/cover no-repeat;box-shadow:0 18px 60px #2a030899;container-type:inline-size}
 @media(min-width:600px){.dagatal{border-radius:6px}}
 
@@ -152,7 +152,7 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 
 .reglur{margin:0;text-align:center;font-size:1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem .9rem}
 .reglur .mola{padding:0 .4rem;border-radius:4px}
-.ordbord{--r:min(3.6rem,15.5vw,calc((100dvh - 24.5rem)/6));--r2:max(2.4rem,var(--r));display:grid;grid-template-columns:repeat(5,var(--r2));gap:.32rem}
+.ordbord{--r:min(3.6rem,15.5vw,calc((100dvh - 30.6rem)/6));--r2:max(2.4rem,var(--r));display:grid;grid-template-columns:repeat(5,var(--r2));gap:.32rem}
 .reitur{height:var(--r2);display:grid;place-items:center;border:2px solid #7f9cc4;border-radius:6px;background:#10234b;font-weight:800;font-size:calc(var(--r2)*.55);line-height:1;text-transform:uppercase;padding-bottom:.05em}
 .reitur.skrifad{border-color:#fff}
 .rettur{background:#1c8357!important;border-color:#1c8357!important;color:#fff!important}
@@ -229,7 +229,7 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 .kgstika b{color:var(--gull);white-space:nowrap}
 .or{flex:none;width:2.75rem;height:3.3rem;border:0;background:none;color:inherit;font-size:1.9rem;line-height:1;border-radius:8px}
 .or:hover{background:#ffffff1f}
-.kgnet{--r:min(2.7rem,calc((100vw - 1.2rem)/var(--b)),max(1.75rem,calc((100dvh - 24rem)/var(--h))));display:grid;grid-template-columns:repeat(var(--b),var(--r));grid-auto-rows:var(--r)}
+.kgnet{--r:min(2.7rem,calc((100vw - 1.2rem)/var(--b)),max(1.75rem,calc((100dvh - 27.5rem)/var(--h))));display:grid;grid-template-columns:repeat(var(--b),var(--r));grid-auto-rows:var(--r)}
 .kgreitur{position:relative;background:#fffaf0;box-shadow:0 0 0 1px #173a6e;border-radius:1px;color:var(--blek)}
 .kgreitur span{position:absolute;left:2px;top:0;font-size:.62rem;font-weight:700;line-height:1.15;pointer-events:none;z-index:1;font-variant-numeric:lining-nums}
 .kgreitur input{position:absolute;inset:0;width:100%;height:100%;border:0;padding:.22em 0 0;margin:0;background:none;color:inherit;text-align:center;font:800 max(16px,calc(var(--r)*.56))/1 var(--meginmal);text-transform:uppercase;caret-color:transparent;cursor:pointer;border-radius:0}
@@ -251,7 +251,7 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 
 /* ---- orðaleit ---- */
 .olval{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem}
-.olnet{--r:min(2.9rem,calc((100vw - 1.8rem)/12),max(1.7rem,calc((100dvh - 14rem)/12)));padding:0;background:var(--pappir);color:var(--blek);border-radius:4px;box-shadow:0 14px 45px #0006;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.olnet{--r:min(2.9rem,calc((100vw - 1.8rem)/12),max(1.7rem,calc((100dvh - 17.5rem)/12)));padding:0;background:var(--pappir);color:var(--blek);border-radius:4px;box-shadow:0 14px 45px #0006;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .olrod{display:flex}
 .olreitur{width:var(--r);height:var(--r);display:grid;place-items:center;font-weight:700;font-size:calc(var(--r)*.6);line-height:1;text-transform:uppercase;padding-bottom:.06em}
 .olreitur:focus-visible{outline:3px solid #2c4fb0;outline-offset:-3px}
@@ -297,25 +297,29 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 .heimild a{color:#1d4f9c}
 
 /* ---- tónlist ---- */
-.nota{flex:none;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:#00000038;color:inherit;padding:.65rem}
-.nota:hover{background:#0000005c}
-.nota svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nota.spilar{background:var(--gull);color:#3a1206}
-.tonar{display:flex;flex:none;border-radius:99px;background:#00000038}
-.tonar .nota{background:none}
-.tonar .nota:hover{background:#0000003d}
-.tonar .nota.spilar{background:var(--gull)}
-.naestalag{width:2.5rem;height:2.75rem;padding:.72rem .3rem .72rem .7rem;border:0;border-radius:99px;background:none;color:inherit}
-.naestalag svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.naestalag:hover{opacity:.75}
-.naestalag[hidden]{display:none}
-.tonarheima{position:fixed;z-index:33;top:max(.8rem,env(safe-area-inset-top));right:.8rem;color:#fff8ec;background:#0a1245b3}
-.opnar .tonarheima{display:none}
-.haus .tonar{order:9}
 .hnappur-haus svg{display:none;width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:440px){.haus{gap:.35rem}.hnappur-haus{width:2.75rem;height:2.75rem;padding:0;display:grid;place-items:center;border-radius:50%}.hnappur-haus span{display:none}.hnappur-haus svg{display:block}}
-.nota.spilar .strik{display:none}
 .ytfalinn{position:fixed;left:-9999px;bottom:0;width:200px;height:200px;overflow:hidden}
-.lagheiti{position:fixed;z-index:45;left:50%;bottom:1rem;transform:translate(-50%,1rem);max-width:calc(100vw - 2rem);padding:.45rem 1.1rem;border-radius:99px;background:#0a1245e6;color:#fff8ec;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
-.lagheiti.ser{opacity:1;transform:translate(-50%,0)}
-@media(max-width:360px){.haus{padding:0 .3rem;gap:.2rem}.haus .titill{font-size:1rem}.naestalag{width:2.2rem}}
+@media(max-width:360px){.haus{padding:0 .3rem;gap:.2rem}.haus .titill{font-size:1rem}}
+body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+.hurdir{bottom:calc(3.5rem + env(safe-area-inset-bottom))}
+.tilkynning{bottom:4.4rem}
+.stika{position:fixed;z-index:36;inset:auto 0 0;height:calc(3.5rem + env(safe-area-inset-bottom));padding:0 max(.4rem,calc((100vw - 46rem)/2)) env(safe-area-inset-bottom);display:flex;align-items:center;gap:.15rem;background:#0a1245;color:#fff8ec;border-top:1px solid #ffffff2e}
+.stika button{flex:none;width:2.75rem;height:2.75rem;padding:.7rem;border:0;border-radius:50%;background:none;color:inherit}
+.stika button:hover{background:#ffffff1f}
+.stika svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stika .stikaspila{background:var(--gull);color:#3a1206}
+.stika .stikaspila:hover{background:#ffe08a}
+.stika .stikalag{flex:1;min-width:0;width:auto;display:flex;align-items:center;gap:.7rem;padding:0 .6rem;border-radius:8px;text-align:left}
+.stikalag svg{flex:none;width:1.3rem}
+.stikalag span{min-width:0;line-height:1.2}
+.stikalag b,.stikalag small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stikalag small{font-size:.88rem;opacity:.85}
+.lagalisti{position:fixed;z-index:35;bottom:calc(3.5rem + env(safe-area-inset-bottom));left:max(.4rem,calc((100vw - 46rem)/2));width:min(24rem,calc(100vw - .8rem));max-height:min(32rem,calc(100dvh - 8rem));overflow:auto;padding:.9rem .7rem 1rem;background:var(--pappir);color:var(--blek);border-radius:8px 8px 0 0;box-shadow:0 -10px 40px #0008}
+.lagalisti h3{margin:0 .6rem .4rem;font:400 1.35rem/1.2 var(--titill)}
+.lagalisti ul{list-style:none;margin:0;padding:0}
+.lagalisti li button{display:block;width:100%;min-height:2.75rem;padding:.35rem .6rem;border:0;border-radius:6px;background:none;color:inherit;text-align:left;line-height:1.25}
+.lagalisti li button:hover{background:#1f214712}
+.lagalisti li button.valid{background:#ffebb0;font-weight:700}
+.lagalisti :focus-visible{outline-color:#2c4fb0;outline-offset:-2px}
+.sida,.dagatal{scroll-margin-top:5rem}

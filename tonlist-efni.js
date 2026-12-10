@@ -11,7 +11,7 @@
    ============================================================ */
 
 // true  = tónlistin byrjar þegar ýtt er á takka á forsíðunni
-// false = tónlistin byrjar ekki nema ýtt sé á nótuna
+// false = tónlistin byrjar ekki nema ýtt sé á spila neðst
 const TONLIST_BYRJAR_SJALF = true;
 
 const TONLIST = String.raw`
