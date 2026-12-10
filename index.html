@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css?v=16">
-<script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|ordaleit|fallbeyging)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
+<link rel="stylesheet" href="utlit.css?v=20">
+<script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|ordaleit|fallbeyging|samheiti|stafsetning|ordflokkar)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
 </head>
 <body>
 <section class="forsida" id="forsida" aria-labelledby="forsidutitill">
@@ -29,6 +29,9 @@
       <button type="button" class="inngangur blatt" data-fara="krossgata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v18H9zM3 9h18v6H3z"/></svg>Krossgáta</button>
       <button type="button" class="inngangur fjolublatt" data-fara="ordaleit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Orðaleit</button>
       <button type="button" class="inngangur appelsina" data-fara="fallbeyging"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4h17v16h-17zM3.5 9.3h17M3.5 14.6h17M10 4v16"/></svg>Fallbeygingar</button>
+      <button type="button" class="inngangur saegraent" data-fara="samheiti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h17M16 4.500l4 4-4 4M21 15.500H4M8 11.500l-4 4 4 4"/></svg>Samheiti</button>
+      <button type="button" class="inngangur bleikt" data-fara="stafsetning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16.500 3.500l4 4L9 19zM14 6l4 4"/></svg>Stafsetning</button>
+      <button type="button" class="inngangur brunt" data-fara="ordflokkar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4.500A1.500 1.500 0 0 1 4.500 3H12l9 9-9 9z"/><circle cx="8" cy="8" r="1.500"/></svg>Orðflokkar</button>
     </nav>
     <p style="position:absolute;top:calc(100dvh - 5.4rem - env(safe-area-inset-bottom));left:0;right:0;margin:0;font-weight:700;color:#1b1f57">Eftir Ívar Örn og Tómas Karl</p>
   </div>
@@ -155,6 +158,10 @@
   </div>
 </main>
 
+<main class="sida leikur" data-sida="samheiti"><div class="blad fb" id="shleikur"></div></main>
+<main class="sida leikur" data-sida="stafsetning"><div class="blad fb" id="stleikur"></div></main>
+<main class="sida leikur" data-sida="ordflokkar"><div class="blad fb breitt" id="ofleikur"></div></main>
+
 <p class="tilkynning" id="tilkynning" role="status" aria-live="polite"></p>
 
 <dialog class="spjald" id="spjald" aria-labelledby="ljodtitill">
@@ -184,11 +191,11 @@
 
 <canvas id="snjor" aria-hidden="true"></canvas>
 
-<script>for(const f of["stillingar","ljod","molar","ord","smasaga","krossgata-efni","ordaleit-efni","fallbeygingar-efni","tonlist-efni"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
-<script src="leikur.js?v=7"></script>
+<script>for(const f of["stillingar","ljod","molar","ord","smasaga","krossgata-efni","ordaleit-efni","fallbeygingar-efni","samheiti-efni","stafsetning-efni","ordflokkar-efni","tonlist-efni"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
+<script src="leikur.js?v=20"></script>
 <script src="ordalisti.js?v=6"></script>
 <script src="ordaleikur.js?v=6"></script>
-<script src="leikir.js?v=7"></script>
+<script src="leikir.js?v=20"></script>
 <script src="tonlist.js?v=16"></script>
 </body>
 </html>

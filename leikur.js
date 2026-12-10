@@ -320,12 +320,13 @@ $("ja").addEventListener("click", () => {
 /* ---------- Forsíða og síðuskipti ---------- */
 (() => {
   const rot = document.documentElement, NAFN = ST.nafnSíðu || "Orðajól";
-  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásaga", krossgata: "Krossgáta", ordaleit: "Orðaleit", fallbeyging: "Fallbeygingar" };
+  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásaga", krossgata: "Krossgáta", ordaleit: "Orðaleit", fallbeyging: "Fallbeygingar", samheiti: "Samheiti og andheiti", stafsetning: "Stafsetning", ordflokkar: "Orðflokkagreining" };
+  const STUTT = { samheiti: "Samheiti", ordflokkar: "Orðflokkar" };
   const bak = [document.querySelector(".haus"), ...document.querySelectorAll("main")];
   $("forsidutitill").textContent = NAFN;
   $("tilvitnun").textContent = ST.tilvitnun ? `„${ST.tilvitnun}“` : "";
   $("tilvitnun-hofundur").textContent = ST.tilvitnunHöfundur || "";
-  document.querySelectorAll("[data-fara]").forEach(b => { b.lastChild.textContent = TITLAR[b.dataset.fara]; });
+  document.querySelectorAll("[data-fara]").forEach(b => { b.lastChild.textContent = STUTT[b.dataset.fara] || TITLAR[b.dataset.fara]; });
 
   function synaSidu(n) {
     rot.dataset.sida = n;

@@ -323,3 +323,75 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 .lagalisti li button.valid{background:#ffebb0;font-weight:700}
 .lagalisti :focus-visible{outline-color:#2c4fb0;outline-offset:-2px}
 .sida,.dagatal{scroll-margin-top:5rem}
+
+/* ---- níu takkar á forsíðu ---- */
+.saegraent{background:#0b6874;color:#fff;box-shadow:0 4px 30px #3fd0e066}
+.bleikt{background:#a3275f;color:#fff;box-shadow:0 4px 30px #ff6fae66}
+.brunt{background:#6b4226;color:#fff;box-shadow:0 4px 30px #d39a6e66}
+@media(max-width:720px){.inngangar{grid-template-columns:repeat(3,1fr);width:min(26rem,100%);gap:.5rem}.inngangur{flex-direction:column;gap:.2rem;min-height:4.2rem;padding:.4rem .2rem;border-radius:1.1rem;font-size:clamp(.84rem,3.9vw,1.05rem);line-height:1.1}.forsida-efni{padding-left:.7rem;padding-right:.7rem}}
+
+/* ---- samheiti, stafsetning og orðflokkar ---- */
+[data-sida=samheiti] .sida[data-sida=samheiti],[data-sida=stafsetning] .sida[data-sida=stafsetning],[data-sida=ordflokkar] .sida[data-sida=ordflokkar]{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:0 .6rem 1.6rem}
+:is([data-sida=samheiti],[data-sida=stafsetning],[data-sida=ordflokkar]) .haus{width:min(100%,50rem)}
+:root[data-sida=samheiti],[data-sida=samheiti] body{background-color:#053c44}
+[data-sida=samheiti] body{background-image:radial-gradient(120% 80% at 50% 30%,#0f7c8a 0,#0b6874 50%,#053c44 100%)}
+:root[data-sida=stafsetning],[data-sida=stafsetning] body{background-color:#621338}
+[data-sida=stafsetning] body{background-image:radial-gradient(120% 80% at 50% 30%,#b83370 0,#a3275f 50%,#621338 100%)}
+:root[data-sida=ordflokkar],[data-sida=ordflokkar] body{background-color:#3d2413}
+[data-sida=ordflokkar] body{background-image:radial-gradient(120% 80% at 50% 30%,#7f5231 0,#6b4226 50%,#3d2413 100%)}
+[data-sida=samheiti] .fb .takki.adal{background:#0b6874;border-color:#0b6874}[data-sida=samheiti] .fb .takki.adal:hover{background:#084f58}
+[data-sida=stafsetning] .fb .takki.adal{background:#a3275f;border-color:#a3275f}[data-sida=stafsetning] .fb .takki.adal:hover{background:#841c4b}
+[data-sida=ordflokkar] .fb .takki.adal{background:#6b4226;border-color:#6b4226}[data-sida=ordflokkar] .fb .takki.adal:hover:not(:disabled){background:#54321b}
+.fb.breitt{width:min(46rem,100%)}
+.fb h3.minni{font-size:1.6rem}
+.fb [hidden]{display:none!important}
+.framvinda{width:100%}
+.framvinda .fbrond{flex:none;margin-top:.3rem}
+.framvinda .fbrond i{transition:transform .3s}
+.valrod{display:grid;gap:.35rem}
+.smatt{color:#4b4a6b}
+.fb h3.spurtord{font-size:clamp(2.2rem,9vw,3.2rem)}
+.fb h3.stafsetja{font:700 clamp(1.8rem,7.5vw,2.8rem)/1.25 var(--meginmal);overflow-wrap:anywhere}
+.eyda{display:inline-block;min-width:1.1em;margin:0 .06em;text-align:center;border-bottom:3px solid var(--blek)}
+.eyda.fyllt{min-width:0;color:var(--graent);border-color:var(--graent)}
+.svarval{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:100%}
+.svartakki{min-height:3.4rem;padding:.3rem .6rem;border:1.5px solid #8a87a6;border-radius:8px;background:#fff;color:var(--blek);font-size:1.25rem;font-weight:700;overflow-wrap:anywhere;line-height:1.15}
+.svartakki:hover:not(:disabled){background:#f3ecd9}
+.svartakki.valinn{background:#16194a;border-color:#16194a;color:#fff}
+.svartakki:disabled{cursor:default;color:#5c5a75}
+.svartakki.rett{background:#d8efdc!important;border-color:var(--graent);color:#0e4a2f}
+.svartakki.rett::after{content:" ✓"}
+.svartakki.rangt{background:#fde0db!important;border-color:var(--raudur);color:#7f1522}
+.svartakki.rangt::after{content:" ✗"}
+.porun{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%}
+.porun>div{display:grid;gap:.5rem;align-content:start}
+.porun .svartakki{width:100%;font-size:1.15rem}
+.jakvaett{color:#0e4a2f}.neikvaett{color:#8f1522}
+.regla{width:100%;padding:.7rem 1rem;border-radius:6px;background:#f6ebc9}
+.yfirlit{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.1rem}
+.yfirlit li{display:flex;gap:.6rem;padding:.35rem 0;border-bottom:1px solid #e4d8bd;line-height:1.35}
+.yfirlit b,.yfirlit div span{display:block}
+.fbtafla .yfirlit div span{margin:0}
+.yfirlit .merki{font-weight:800;width:1.1rem;margin:0!important}
+.fbtafla .yfirlit .rett .merki{color:var(--graent)}.fbtafla .yfirlit .rangt .merki{color:var(--raudur)}
+.ordtakki{display:inline-flex;flex-direction:column;align-items:center;min-height:2.5rem;justify-content:center;padding:.15rem .4rem;border:1.5px solid transparent;border-radius:6px;background:none;color:inherit;line-height:1.2}
+.villutexti{line-height:1.9;font-size:1.2rem}
+.villutexti .ordtakki{min-height:2.3rem;vertical-align:middle;padding:.1rem .25rem}
+.villutexti .ordtakki:hover:not(:disabled){background:#1f214714}
+.villutexti .ordtakki[aria-pressed=true]{background:#ffe08a;border-color:#8a6a00}
+.ordtakki:disabled{cursor:default;color:inherit}
+.ordtakki.rett{background:#d8efdc!important;border-color:var(--graent)!important;color:#0e4a2f}
+.ordtakki.rangt{background:#fde0db!important;border-color:var(--raudur)!important;color:#7f1522}
+.ordtakki.misst{background:#fff!important;border:1.5px dashed var(--raudur)!important;color:#7f1522}
+.ordtakki small{font-size:.85rem;font-weight:700}
+.setning{display:flex;flex-wrap:wrap;gap:.45rem;width:100%}
+.setning .ordtakki{min-height:3.6rem;min-width:3.2rem;padding:.3rem .6rem;border-color:#8a87a6;background:#fff;font-size:1.2rem;font-weight:700}
+.setning .ordtakki small{font-weight:500}
+.setning .ordtakki[aria-pressed=true]{box-shadow:0 0 0 3px #16194a}
+.flokkar{display:flex;flex-wrap:wrap;gap:.45rem}
+.flokkur{min-height:2.75rem;padding:.2rem .9rem;border:1.5px solid #1f214766;border-radius:99px;background:var(--l);color:var(--blek);font-weight:600}
+.flokkur:hover{border-color:var(--blek)}
+.hjalp{display:grid;gap:.5rem;width:100%}
+.hjalp div{padding:.5rem .8rem;border-radius:6px;background:var(--l)}
+.hjalp dt{font-weight:700}.hjalp dd{margin:0}
+@media(max-width:720px) and (max-height:640px){.inngangur{min-height:3.3rem;gap:.1rem;padding:.25rem .2rem}.inngangur svg{width:1.25rem;height:1.25rem}.inngangar{gap:.4rem}}
