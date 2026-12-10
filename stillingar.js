@@ -12,8 +12,8 @@ const STILLINGAR = {
   titill: "Ljóðadagatal",
 
   // Tilvitnunin á forsíðunni og hver á hana
-  tilvitnun: "Ég skildi, að orð er á Íslandi til um allt, sem er hugsað á jörðu.",
-  tilvitnunHöfundur: "Einar Benediktsson",
+  tilvitnun: "Myrkrið kennir manni að meta ljósið. Fallið kennir manni að rísa. Að hafa fallið er að hafa risið.",
+tilvitnunHöfundur: "Ívar Örn Ketilsson",
 
   // false = allir gluggar opnast strax (gott í kynningu)
   // true  = gluggi opnast bara á sínum degi í desember eða síðar
