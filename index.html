@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orðajól</title>
-<meta name="description" content="Jóladagatal með íslenskum ljóðum, orðaleikur og smásaga.">
+<meta name="description" content="Jóladagatal með íslenskum ljóðum, smásaga og íslenskuleikir.">
 <meta name="theme-color" content="#7a0f1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd24d' d='M16 1l4.4 9.9 10.6 1.1-8 7.2 2.3 10.6L16 24.3 6.7 29.8 9 19.2 1 12l10.6-1.1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css?v=6">
-<script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
+<link rel="stylesheet" href="utlit.css?v=7">
+<script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|ordaleit|fallbeyging)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
 </head>
 <body>
 <section class="forsida" id="forsida" aria-labelledby="forsidutitill">
@@ -24,8 +24,11 @@
     </blockquote>
     <nav class="inngangar" aria-label="Veldu">
       <button type="button" class="inngangur rautt" data-fara="dagatal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.5v4M16 2.5v4M12 10v10.5"/></svg>Ljóðadagatal</button>
-      <button type="button" class="inngangur graent" data-fara="ordaleikur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Orðaleikur</button>
+      <button type="button" class="inngangur graent" data-fara="ordaleikur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Orðla</button>
       <button type="button" class="inngangur gult" data-fara="smasaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 3.500 2.500 4v15c3.500-.5 6.500 0 9.500 2 3-2 6-2.500 9.500-2V4C18 3.500 15 4 12 6zM12 6v15"/></svg>Smásaga</button>
+      <button type="button" class="inngangur blatt" data-fara="krossgata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v18H9zM3 9h18v6H3z"/></svg>Krossgáta</button>
+      <button type="button" class="inngangur fjolublatt" data-fara="ordaleit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Orðaleit</button>
+      <button type="button" class="inngangur appelsina" data-fara="fallbeyging"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4h17v16h-17zM3.5 9.3h17M3.5 14.6h17M10 4v16"/></svg>Fallbeygingar</button>
     </nav>
     <p style="position:absolute;top:calc(100dvh - 1.9rem);left:0;right:0;margin:0;font-weight:700;color:#1b1f57">Eftir Ívar Örn og Tómas Karl</p>
   </div>
@@ -44,7 +47,7 @@
   <noscript><p class="villa">Kveiktu á JavaScript í vafranum til að opna gluggana.</p></noscript>
 </main>
 
-<main class="sida" data-sida="ordaleikur" id="ordaleikur" tabindex="-1" aria-label="Orðaleikur">
+<main class="sida" data-sida="ordaleikur" id="ordaleikur" tabindex="-1" aria-label="Orðla">
   <p class="reglur">Finndu orðið í sex tilraunum. <span><b class="mola rettur">Grænt</b> réttur staður</span> <span><b class="mola annar">Gult</b> annar staður</span></p>
   <div class="ordbord" id="ordbord" aria-hidden="true"></div>
   <p class="ordsvar" id="ordsvar" role="status" aria-live="polite"></p>
@@ -59,6 +62,97 @@
     <p class="hofundur" id="sagahofundur"></p>
     <div id="sagatexti"></div>
   </article>
+</main>
+
+<main class="sida leikur" data-sida="krossgata">
+  <p class="villa" id="kgvilla" role="alert" hidden></p>
+  <div class="kg">
+    <div class="kgvinstri">
+      <div class="kgstika">
+        <button type="button" class="or" id="kgfyrra" aria-label="Fyrra orð">‹</button>
+        <p id="kgvisbending" aria-live="polite"></p>
+        <button type="button" class="or" id="kgnaesta" aria-label="Næsta orð">›</button>
+      </div>
+      <div class="kgnet" id="kgnet" role="group" aria-label="Krossgáta"></div>
+      <p class="leikskilabod" id="kgskilabod" role="status" aria-live="polite"></p>
+      <div class="lyklabord" id="kglyklar" role="group" aria-label="Lyklaborð"></div>
+    </div>
+    <div class="kghaegri">
+      <div class="leiktakkar">
+        <button type="button" class="takki adal" id="kgathuga">Athuga</button>
+        <button type="button" class="takki" id="kgstaf">Sýna einn staf</button>
+        <button type="button" class="takki" id="kglausn">Sýna lausn</button>
+        <button type="button" class="takki" id="kgny">Ný krossgáta</button>
+      </div>
+      <div class="blad kglistar">
+        <section><h3>Lárétt</h3><ul id="kglarett"></ul></section>
+        <section><h3>Lóðrétt</h3><ul id="kglodrett"></ul></section>
+      </div>
+      <p class="leikskor" id="kgskor"></p>
+    </div>
+  </div>
+</main>
+
+<main class="sida leikur" data-sida="ordaleit">
+  <p class="villa" id="olvilla" role="alert" hidden></p>
+  <div class="olval">
+    <div class="flipar" id="olthemu" role="group" aria-label="Þema"></div>
+    <div class="flipar" id="olstig" role="group" aria-label="Erfiðleikastig"></div>
+  </div>
+  <div class="ol">
+    <div class="olvinstri">
+      <div class="olnet" id="olnet" role="grid" aria-label="Stafasúpa. Færðu þig með örvatökkum og ýttu á Enter við fyrsta og síðasta staf."></div>
+      <p class="leikskilabod" id="olskilabod" role="status" aria-live="polite"></p>
+    </div>
+    <div class="olhaegri">
+      <p class="oltolur"><span><b id="oltimi">0:00</b> tími</span><span><b id="olfundin"></b> fundin</span></p>
+      <ul class="blad ollisti" id="ollisti" aria-label="Orð sem á að finna"></ul>
+      <div class="leiktakkar"><button type="button" class="takki adal" id="olnyr">Nýr leikur</button></div>
+      <p class="leikskor" id="olmet"></p>
+    </div>
+  </div>
+</main>
+
+<main class="sida leikur" data-sida="fallbeyging">
+  <p class="villa" id="fbvilla" role="alert" hidden></p>
+  <div class="blad fb" id="fbval">
+    <h3>Kanntu að fallbeygja?</h3>
+    <p>Fylltu út öll föllin í eintölu og fleirtölu. Þú færð eitt stig fyrir hvern réttan reit.</p>
+    <div class="flipar" id="fbstig" role="group" aria-label="Erfiðleikastig"></div>
+    <div class="flipar" role="group" aria-label="Leikur eða æfing">
+      <button type="button" class="flipi" id="fbkeppni">Með klukku</button>
+      <button type="button" class="flipi" id="fbaefing">Æfingahamur</button>
+    </div>
+    <p id="fblysing" aria-live="polite"></p>
+    <button type="button" class="takki adal" id="fbbyrja">Byrja</button>
+    <div class="fbtafla" id="fbtafla"></div>
+    <p class="heimild">Beygingar úr <a href="https://bin.arnastofnun.is" target="_blank" rel="noopener">Beygingarlýsingu íslensks nútímamáls</a> hjá Árnastofnun (CC BY-SA 4.0).</p>
+  </div>
+  <form class="blad fb" id="fbleikur" autocomplete="off" novalidate hidden>
+    <div class="fbhaus"><span id="fbnr"></span><b id="fbsamtals"></b></div>
+    <div class="fbklukka" id="fbklukka"><div class="fbrond"><i id="fbbar"></i></div><b><span id="fbsek"></span> sek.</b></div>
+    <h3><span id="fbord"></span> <small id="fbgreinir"></small></h3>
+    <table>
+      <thead><tr><th scope="col"><span class="bara-lesari">Fall</span></th><th scope="col">Eintala</th><th scope="col">Fleirtala</th></tr></thead>
+      <tbody id="fbtbody"></tbody>
+    </table>
+    <p class="leikskilabod" id="fbskilabod" role="status" aria-live="polite"></p>
+    <p class="bara-lesari" id="fblesa" aria-live="polite"></p>
+    <div class="leiktakkar">
+      <button type="button" class="takki adal" id="fbathuga">Athuga</button>
+      <button type="button" class="takki adal" id="fbnaest" hidden>Næsta orð</button>
+      <button type="button" class="takki" id="fbhaetta">Hætta</button>
+    </div>
+  </form>
+  <div class="blad fb" id="fbend" hidden>
+    <h3 id="fbendtitill"></h3>
+    <p id="fbendtexti"></p>
+    <div class="leiktakkar">
+      <button type="button" class="takki adal" id="fbaftur">Spila aftur</button>
+      <button type="button" class="takki" id="fbtilbaka">Velja stig</button>
+    </div>
+    <div class="fbtafla" id="fbendtafla"></div>
+  </div>
 </main>
 
 <p class="tilkynning" id="tilkynning" role="status" aria-live="polite"></p>
@@ -90,9 +184,10 @@
 
 <canvas id="snjor" aria-hidden="true"></canvas>
 
-<script>for(const f of["stillingar","ljod","molar","ord","smasaga"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
-<script src="leikur.js?v=5"></script>
+<script>for(const f of["stillingar","ljod","molar","ord","smasaga","krossgata-efni","ordaleit-efni","fallbeygingar-efni"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
+<script src="leikur.js?v=7"></script>
 <script src="ordalisti.js?v=6"></script>
 <script src="ordaleikur.js?v=6"></script>
+<script src="leikir.js?v=7"></script>
 </body>
 </html>

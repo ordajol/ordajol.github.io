@@ -320,7 +320,7 @@ $("ja").addEventListener("click", () => {
 /* ---------- Forsíða og síðuskipti ---------- */
 (() => {
   const rot = document.documentElement, NAFN = ST.nafnSíðu || "Orðajól";
-  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðaleikur", smasaga: "Smásaga" };
+  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásaga", krossgata: "Krossgáta", ordaleit: "Orðaleit", fallbeyging: "Fallbeygingar" };
   const bak = [document.querySelector(".haus"), ...document.querySelectorAll("main")];
   $("forsidutitill").textContent = NAFN;
   $("tilvitnun").textContent = ST.tilvitnun ? `„${ST.tilvitnun}“` : "";

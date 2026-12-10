@@ -33,3 +33,10 @@ BREYTA EFTIR AÐ SÍÐAN ER KOMIN Á NETIÐ
   Opnaðu ljod.js á GitHub, smelltu á blýantinn, breyttu og ýttu á
   Commit changes. Breytingin sést eftir 1-2 mínútur.
   (Eða: Add file > Upload files og dragðu nýju skrána inn.)
+
+BREYTA LEIKJUNUM
+  krossgata-efni.js       orð og vísbendingar í krossgátunni
+  ordaleit-efni.js        þemu og orð í orðaleitinni
+  fallbeygingar-efni.js   orðin í fallbeygingunum
+  ord.js                  orðin sem á að finna í Orðlu
+  Efst í hverri skrá stendur hvernig á að breyta henni.
