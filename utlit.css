@@ -130,3 +130,4 @@ main{width:100%;flex:1;display:grid;align-content:start;justify-items:center;pad
 @keyframes nalgast{from{transform:scale(.86)}}
 @keyframes lidaupp{from{opacity:0;transform:translateY(18px)}}
 @media(max-height:480px){.forsida-efni{height:100%}.forsida-efni h1{font-size:3rem}}
+.halft .stjarna path:first-child{fill:#dfe4f2;stroke:#59607f}.halft .stjarna path:last-child{fill:#fff}

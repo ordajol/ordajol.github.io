@@ -42,13 +42,14 @@ const MANUDUR = "desember";
 
 /* ---------- Vistun ---------- */
 const LYKILL = "ljodadagatal";
-let stada = { opnir: [], leystir: [] };
+let stada = { opnir: [], leystir: [], synd: [] };
 try {
   const s = JSON.parse(localStorage.getItem(LYKILL));
-  if (s && Array.isArray(s.opnir) && Array.isArray(s.leystir)) stada = s;
+  if (s && Array.isArray(s.opnir) && Array.isArray(s.leystir)) stada = { synd: [], ...s };
 } catch {}
 const vista = () => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)); } catch {} };
 const opinn = d => stada.opnir.includes(d), leystur = d => stada.leystir.includes(d);
+const synt = d => stada.synd.includes(d), buid = d => leystur(d) || synt(d); // synt = svarið var sýnt, hálft stig
 
 /* ---------- Dagatalið teiknað ---------- */
 const bord = $("dagatal"), takkar = {};
@@ -108,12 +109,13 @@ function uppfaera(nyr) {
   for (const d of DAGAR) {
     const b = takkar[d];
     b.classList.toggle("opinn", opinn(d));
-    b.classList.toggle("leystur", leystur(d));
-    b.classList.toggle("gamall", leystur(d) && d !== nyr);
-    b.setAttribute("aria-label", `Gluggi ${d}, ` + (leystur(d) ? "leystur" : opinn(d) ? "opinn" : laestur(d) ? "læstur" : "lokaður"));
+    b.classList.toggle("leystur", buid(d));
+    b.classList.toggle("halft", synt(d));
+    b.classList.toggle("gamall", buid(d) && d !== nyr);
+    b.setAttribute("aria-label", `Gluggi ${d}, ` + (leystur(d) ? "leystur" : synt(d) ? "hálft stig" : opinn(d) ? "opinn" : laestur(d) ? "læstur" : "lokaður"));
   }
-  const fjoldi = DAGAR.filter(leystur).length;
-  $("teljari").innerHTML = `<b>${fjoldi}</b> / ${DAGAR.length} rétt`;
+  const stig = DAGAR.filter(leystur).length + DAGAR.filter(synt).length / 2;
+  $("teljari").innerHTML = `<b>${String(stig).replace(".", ",")}</b> / ${DAGAR.length} stig`;
 }
 
 /* ---------- Myndin: mynd.jpg ef hún er til, annars SVG ---------- */
@@ -225,10 +227,14 @@ function synaSpjald(d) {
     box.append(p);
   }
   eydur.forEach((e, i) => e.inn.setAttribute("aria-label", `Eyða ${i + 1} af ${eydur.length}${e.heil ? ", heil lína" : ""}`));
-  $("takkar").hidden = !eydur.length || leystur(d);
+  $("takkar").hidden = !eydur.length || buid(d);
   if (leystur(d) && eydur.length) {
     eydur.forEach(e => { e.inn.value = e.svor[0]; setjaStodu(e, "rett"); });
     skilabod(["gott", "Þetta ljóð er leyst. ★"]);
+  }
+  if (synt(d) && eydur.length) {
+    eydur.forEach(e => { e.inn.value = e.svor[0]; setjaStodu(e, "synt"); });
+    skilabod(["visb", "Svarið var sýnt. Þú fékkst hálft stig."]);
   }
   spjald.showModal();
   spjald.scrollTop = 0;
@@ -237,7 +243,7 @@ function synaSpjald(d) {
 
 $("form").addEventListener("submit", ev => {
   ev.preventDefault();
-  if (!eydur.length || leystur(dagur) || $("takkar").hidden) return;
+  if (!eydur.length || buid(dagur) || $("takkar").hidden) return;
   if (eydur.some(e => e.span.classList.contains("synt"))) return;
   let stafavilla = false, audar = 0;
   for (const e of eydur) {
@@ -251,7 +257,7 @@ $("form").addEventListener("submit", ev => {
   if (rettar === eydur.length) {
     stada.leystir.push(dagur); vista(); uppfaera(dagur);
     $("takkar").hidden = true;
-    skilabod(["gott", DAGAR.every(leystur) ? "Rétt! Þú hefur leyst öll ljóðin. Gleðileg jól! ★" : "Rétt! Þú færð gyllta stjörnu. ★"]);
+    skilabod(["gott", DAGAR.every(buid) ? "Rétt! Þú hefur klárað öll ljóðin. Gleðileg jól! ★" : "Rétt! Þú færð eitt stig og gyllta stjörnu. ★"]);
     $("ljodtitill").focus();
     return;
   }
@@ -275,7 +281,8 @@ $("visbending").addEventListener("click", () => {
 $("syna").addEventListener("click", () => {
   eydur.forEach(e => { if (!e.rett) { e.inn.value = e.svor[0]; setjaStodu(e, "synt"); } });
   $("takkar").hidden = true;
-  skilabod(["visb", "Hér er svarið. Opnaðu gluggann aftur ef þú vilt reyna við stjörnuna."]);
+  stada.synd.push(dagur); vista(); uppfaera(dagur);
+  skilabod(["visb", "Hér er svarið. Þú færð hálft stig." + (DAGAR.every(buid) ? " Nú hefurðu klárað öll ljóðin. Gleðileg jól!" : "")]);
   $("ljodtitill").focus();
 });
 
@@ -291,7 +298,7 @@ spjald.addEventListener("close", () => takkar[dagur]?.focus());
 $("nullstilla").addEventListener("click", () => { if (!bidur) { $("stadfesta").showModal(); $("nei").focus(); } });
 $("nei").addEventListener("click", () => $("stadfesta").close());
 $("ja").addEventListener("click", () => {
-  stada = { opnir: [], leystir: [] }; vista(); uppfaera(); $("stadfesta").close();
+  stada = { opnir: [], leystir: [], synd: [] }; vista(); uppfaera(); $("stadfesta").close();
   tilkynna("Allir gluggar eru lokaðir. Gangi þér vel!");
 });
 
