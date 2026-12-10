@@ -3,39 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ljóðadagatal</title>
-<meta name="description" content="Gagnvirkt jóladagatal með íslenskum ljóðum. Opnaðu glugga og fylltu í eyðurnar.">
+<title>Orðajól</title>
+<meta name="description" content="Jóladagatal með íslenskum ljóðum, orðaleikur og smásaga.">
 <meta name="theme-color" content="#7a0f1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd24d' d='M16 1l4.4 9.9 10.6 1.1-8 7.2 2.3 10.6L16 24.3 6.7 29.8 9 19.2 1 12l10.6-1.1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css?v=4">
-<script>document.documentElement.classList.add("heima")</script>
+<link rel="stylesheet" href="utlit.css?v=5">
+<script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
 </head>
 <body>
 <section class="forsida" id="forsida" aria-labelledby="forsidutitill">
   <div class="hurdir" aria-hidden="true"><div class="vaengur vinstri"></div><div class="vaengur haegri"></div></div>
   <div class="forsida-efni">
-    <h1 id="forsidutitill">Ljóðadagatal</h1>
+    <h1 id="forsidutitill">Orðajól</h1>
     <blockquote>
       <p id="tilvitnun"></p>
       <footer id="tilvitnun-hofundur"></footer>
     </blockquote>
-    <button type="button" class="inngangur" id="inngangur">Opna dagatalið</button>
+    <nav class="inngangar" aria-label="Veldu">
+      <button type="button" class="inngangur rautt" data-fara="dagatal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.5v4M16 2.5v4M12 10v10.5"/></svg>Ljóðadagatal</button>
+      <button type="button" class="inngangur graent" data-fara="ordaleikur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Orðaleikur</button>
+      <button type="button" class="inngangur gult" data-fara="smasaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 3.500 2.500 4v15c3.500-.5 6.500 0 9.500 2 3-2 6-2.500 9.500-2V4C18 3.500 15 4 12 6zM12 6v15"/></svg>Smásaga</button>
+    </nav>
   </div>
 </section>
 
 <header class="haus">
-  <h2 class="titill"><button type="button" id="sidutitill" title="Aftur á forsíðu">Ljóðadagatal</button></h2>
+  <button type="button" class="heim" id="heim" aria-label="Aftur á forsíðu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <h2 class="titill" id="sidutitill" tabindex="-1">Ljóðadagatal</h2>
   <p class="teljari" id="teljari" aria-live="polite"></p>
   <button type="button" class="hnappur-haus" id="nullstilla">Byrja upp á nýtt</button>
 </header>
 
-<main>
+<main class="sida" data-sida="dagatal">
   <p class="villa" id="villa" role="alert" hidden></p>
   <div class="dagatal" id="dagatal" role="group" aria-label="Jóladagatal með 24 gluggum"></div>
   <noscript><p class="villa">Kveiktu á JavaScript í vafranum til að opna gluggana.</p></noscript>
+</main>
+
+<main class="sida" data-sida="ordaleikur" id="ordaleikur" tabindex="-1" aria-label="Orðaleikur">
+  <p class="reglur">Finndu orðið í sex tilraunum. <span><b class="mola rettur">Grænt</b> réttur staður</span> <span><b class="mola annar">Gult</b> annar staður</span></p>
+  <div class="ordbord" id="ordbord" aria-hidden="true"></div>
+  <p class="ordsvar" id="ordsvar" role="status" aria-live="polite"></p>
+  <button type="button" class="nyttord" id="nyttord" hidden>Nýtt orð</button>
+  <div class="lyklabord" id="lyklabord" role="group" aria-label="Lyklaborð"></div>
+  <p class="ordstada" id="ordstada"></p>
+</main>
+
+<main class="sida" data-sida="smasaga">
+  <article class="saga">
+    <h3 id="sagatitill"></h3>
+    <p class="hofundur" id="sagahofundur"></p>
+    <div id="sagatexti"></div>
+  </article>
 </main>
 
 <p class="tilkynning" id="tilkynning" role="status" aria-live="polite"></p>
@@ -67,9 +89,12 @@
 
 <canvas id="snjor" aria-hidden="true"></canvas>
 
-<script src="stillingar.js?v=4"></script>
-<script src="ljod.js?v=4"></script>
-<script src="molar.js?v=4"></script>
-<script src="leikur.js?v=4"></script>
+<script src="stillingar.js?v=5"></script>
+<script src="ljod.js?v=5"></script>
+<script src="molar.js?v=5"></script>
+<script src="ord.js?v=5"></script>
+<script src="smasaga.js?v=5"></script>
+<script src="leikur.js?v=5"></script>
+<script src="ordaleikur.js?v=5"></script>
 </body>
 </html>

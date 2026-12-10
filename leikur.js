@@ -53,7 +53,7 @@ const synt = d => stada.synd.includes(d), buid = d => leystur(d) || synt(d); // 
 
 /* ---------- Dagatalið teiknað ---------- */
 const bord = $("dagatal"), takkar = {};
-$("sidutitill").textContent = $("forsidutitill").textContent = document.title = ST.titill;
+
 
 // Súkkulaðimolinn í glugganum fer eftir ljóðinu (sjá molar.js)
 const MOLASAFN = typeof MOLAR === "undefined" ? {} : MOLAR;
@@ -302,25 +302,61 @@ $("ja").addEventListener("click", () => {
   tilkynna("Allir gluggar eru lokaðir. Gangi þér vel!");
 });
 
-/* ---------- Forsíða ---------- */
+/* ---------- Smásagan ---------- */
 (() => {
-  const rot = document.documentElement, bak = [document.querySelector(".haus"), document.querySelector("main")];
-  const hof = ST.tilvitnunHöfundur || "";
+  if (typeof SMASAGA === "undefined") {
+    $("sagatitill").textContent = "Villa í skránni smasaga.js";
+    $("sagatexti").textContent = "Athugaðu hvort táknið ` hafi óvart farið inn í söguna.";
+    return;
+  }
+  const saga = lesaLjod("--- dagur 1 ---\n" + SMASAGA)[1];
+  const greinar = saga.linur.join("\n").split(/\n{2,}/).filter(g => g.trim());
+  $("sagatitill").textContent = saga.titill || (greinar.length ? "Smásaga" : "Sagan er ekki komin enn");
+  $("sagahofundur").textContent = saga.hofundur; $("sagahofundur").hidden = !saga.hofundur;
+  $("sagatexti").replaceChildren(...(greinar.length ? greinar : ["Kíktu aftur síðar."]).map(g => Object.assign(document.createElement("p"), { textContent: g })));
+  $("sagatexti").classList.toggle("tom", !greinar.length);
+})();
+
+/* ---------- Forsíða og síðuskipti ---------- */
+(() => {
+  const rot = document.documentElement, NAFN = ST.nafnSíðu || "Orðajól";
+  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðaleikur", smasaga: "Smásaga" };
+  const bak = [document.querySelector(".haus"), ...document.querySelectorAll("main")];
+  $("forsidutitill").textContent = NAFN;
   $("tilvitnun").textContent = ST.tilvitnun ? `„${ST.tilvitnun}“` : "";
-  $("tilvitnun-hofundur").textContent = hof;
-  const laesa = l => bak.forEach(e => { e.inert = l; });
-  laesa(true);
-  $("inngangur").addEventListener("click", () => {
-    if (rot.classList.contains("opnar")) return;
-    rot.classList.add("opnar");
+  $("tilvitnun-hofundur").textContent = ST.tilvitnunHöfundur || "";
+  document.querySelectorAll("[data-fara]").forEach(b => { b.lastChild.textContent = TITLAR[b.dataset.fara]; });
+
+  function synaSidu(n) {
+    rot.dataset.sida = n;
+    $("sidutitill").textContent = TITLAR[n];
+    document.title = `${TITLAR[n]} – ${NAFN}`;
     scrollTo(0, 0);
-    setTimeout(() => {
-      rot.classList.remove("heima", "opnar");
-      laesa(false);
-      takkar[DAGAR[0]]?.focus({ preventScroll: true, focusVisible: false });
-    }, rolegt.matches ? 0 : 1450);
+  }
+  const iBak = l => bak.forEach(e => { e.inert = l; });
+  function heim() {
+    spjald.close(); $("stadfesta").close();
+    rot.classList.add("heima"); iBak(true); document.title = NAFN;
+    document.querySelector(`[data-fara="${rot.dataset.sida}"]`).focus({ preventScroll: true });
+  }
+  function inn() {
+    rot.classList.remove("heima", "opnar"); iBak(false);
+    $("sidutitill").focus({ preventScroll: true });
+  }
+  document.querySelectorAll("[data-fara]").forEach(b => b.addEventListener("click", () => {
+    if (rot.classList.contains("opnar")) return;
+    synaSidu(b.dataset.fara);
+    history.pushState(null, "", "#" + b.dataset.fara);
+    rot.classList.add("opnar");
+    setTimeout(inn, rolegt.matches ? 0 : 1450);
+  }));
+  $("heim").addEventListener("click", () => { history.pushState(null, "", location.pathname + location.search); heim(); });
+  addEventListener("popstate", () => {
+    const n = location.hash.slice(1);
+    if (TITLAR[n]) { synaSidu(n); inn(); } else heim();
   });
-  $("sidutitill").addEventListener("click", () => { rot.classList.add("heima"); laesa(true); $("inngangur").focus(); });
+  synaSidu(rot.dataset.sida);
+  if (rot.classList.contains("heima")) { iBak(true); document.title = NAFN; }
 })();
 
 /* ---------- Snjókoma ---------- */

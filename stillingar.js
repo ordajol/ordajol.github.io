@@ -5,7 +5,10 @@
    ============================================================ */
 const STILLINGAR = {
 
-  // Titillinn efst á síðunni
+  // Nafnið stóra á forsíðunni
+  nafnSíðu: "Orðajól",
+
+  // Titill dagatalsins
   titill: "Ljóðadagatal",
 
   // Tilvitnunin á forsíðunni og hver á hana
