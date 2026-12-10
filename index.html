@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orðajól</title>
-<meta name="description" content="Jóladagatal með íslenskum ljóðum, smásaga og íslenskuleikir.">
+<meta name="description" content="Jóladagatal með íslenskum ljóðum, smásögur og íslenskuleikir.">
 <meta name="theme-color" content="#7a0f1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd24d' d='M16 1l4.4 9.9 10.6 1.1-8 7.2 2.3 10.6L16 24.3 6.7 29.8 9 19.2 1 12l10.6-1.1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css?v=20">
+<link rel="stylesheet" href="utlit.css?v=21">
 <script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|ordaleit|fallbeyging|samheiti|stafsetning|ordflokkar)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
 </head>
 <body>
@@ -25,7 +25,7 @@
     <nav class="inngangar" aria-label="Veldu">
       <button type="button" class="inngangur rautt" data-fara="dagatal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.5v4M16 2.5v4M12 10v10.5"/></svg>Ljóðadagatal</button>
       <button type="button" class="inngangur graent" data-fara="ordaleikur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Orðla</button>
-      <button type="button" class="inngangur gult" data-fara="smasaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 3.500 2.500 4v15c3.500-.5 6.500 0 9.500 2 3-2 6-2.500 9.500-2V4C18 3.500 15 4 12 6zM12 6v15"/></svg>Smásaga</button>
+      <button type="button" class="inngangur gult" data-fara="smasaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 3.500 2.500 4v15c3.500-.5 6.500 0 9.500 2 3-2 6-2.500 9.500-2V4C18 3.500 15 4 12 6zM12 6v15"/></svg>Smásögur</button>
       <button type="button" class="inngangur blatt" data-fara="krossgata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v18H9zM3 9h18v6H3z"/></svg>Krossgáta</button>
       <button type="button" class="inngangur fjolublatt" data-fara="ordaleit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Orðaleit</button>
       <button type="button" class="inngangur appelsina" data-fara="fallbeyging"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4h17v16h-17zM3.5 9.3h17M3.5 14.6h17M10 4v16"/></svg>Fallbeygingar</button>
@@ -60,11 +60,16 @@
 </main>
 
 <main class="sida" data-sida="smasaga">
-  <article class="saga">
-    <h3 id="sagatitill"></h3>
-    <p class="hofundur" id="sagahofundur"></p>
-    <div id="sagatexti"></div>
-  </article>
+  <div class="sagnaval" id="sagnaval"></div>
+  <div class="sagnalestur" id="sagnalestur" hidden>
+    <button type="button" class="allarsogur">‹ Allar sögur</button>
+    <article class="saga">
+      <h3 id="sagatitill" tabindex="-1"></h3>
+      <p class="hofundur" id="sagahofundur"></p>
+      <div id="sagatexti"></div>
+    </article>
+    <button type="button" class="allarsogur">‹ Allar sögur</button>
+  </div>
 </main>
 
 <main class="sida leikur" data-sida="krossgata">
@@ -192,7 +197,7 @@
 <canvas id="snjor" aria-hidden="true"></canvas>
 
 <script>for(const f of["stillingar","ljod","molar","ord","smasaga","krossgata-efni","ordaleit-efni","fallbeygingar-efni","samheiti-efni","stafsetning-efni","ordflokkar-efni","tonlist-efni"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
-<script src="leikur.js?v=20"></script>
+<script src="leikur.js?v=21"></script>
 <script src="ordalisti.js?v=6"></script>
 <script src="ordaleikur.js?v=6"></script>
 <script src="leikir.js?v=20"></script>

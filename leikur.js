@@ -302,25 +302,52 @@ $("ja").addEventListener("click", () => {
   tilkynna("Allir gluggar eru lokaðir. Gangi þér vel!");
 });
 
-/* ---------- Smásagan ---------- */
+/* ---------- Smásögurnar ---------- */
 (() => {
+  const val = $("sagnaval"), lestur = $("sagnalestur");
+  const ny = (tag, eig, ...born) => { const e = Object.assign(document.createElement(tag), eig); e.append(...born); return e; };
   if (typeof SMASAGA === "undefined") {
-    $("sagatitill").textContent = "Villa í skránni smasaga.js";
-    $("sagatexti").textContent = "Athugaðu hvort táknið ` hafi óvart farið inn í söguna.";
+    val.append(ny("p", { className: "villa", textContent: "Villa í skránni smasaga.js. Athugaðu hvort táknið ` hafi óvart farið inn í sögu." }));
     return;
   }
-  const saga = lesaLjod("--- dagur 1 ---\n" + SMASAGA)[1];
-  const greinar = saga.linur.join("\n").split(/\n{2,}/).filter(g => g.trim());
-  $("sagatitill").textContent = saga.titill || (greinar.length ? "Smásaga" : "Sagan er ekki komin enn");
-  $("sagahofundur").textContent = saga.hofundur; $("sagahofundur").hidden = !saga.hofundur;
-  $("sagatexti").replaceChildren(...(greinar.length ? greinar : ["Kíktu aftur síðar."]).map(g => Object.assign(document.createElement("p"), { textContent: g })));
-  $("sagatexti").classList.toggle("tom", !greinar.length);
+  const merki = /^[ \t]*[-–—]+[ \t]*saga[ \t]*(\d+)[ \t]*[-–—]+[ \t]*$/gim;
+  const allar = lesaLjod((merki.test(SMASAGA) ? "" : "--- dagur 1 ---\n") + SMASAGA.replace(merki, "--- dagur $1 ---"));
+  const sogur = [1, 2, 3].map(n => {
+    const s = allar[n] || { titill: "", hofundur: "", linur: [] };
+    const greinar = s.linur.join("\n").split(/\n{2,}/).filter(g => g.trim());
+    return { titill: s.titill || `Saga ${n}`, hofundur: s.hofundur, greinar, takki: null };
+  });
+  function velja(s) {
+    const aftur = !lestur.hidden;
+    lestur.hidden = true; val.hidden = false;
+    if (aftur) { scrollTo(0, 0); (s || sogur[0]).takki.focus({ preventScroll: true }); }
+  }
+  let opin = null;
+  function opna(s) {
+    opin = s;
+    $("sagatitill").textContent = s.titill;
+    $("sagahofundur").textContent = s.hofundur; $("sagahofundur").hidden = !s.hofundur;
+    $("sagatexti").replaceChildren(...s.greinar.map(g => ny("p", { textContent: g })));
+    val.hidden = true; lestur.hidden = false;
+    scrollTo(0, 0); $("sagatitill").focus({ preventScroll: true });
+  }
+  sogur.forEach((s, i) => {
+    const tom = !s.greinar.length;
+    s.takki = ny("button", { type: "button", className: "sagnatakki", disabled: tom },
+      ny("span", { className: "sagnanr", textContent: i + 1 }),
+      ny("span", {}, ny("b", { textContent: s.titill }), ny("small", { textContent: tom ? "Kemur bráðum" : s.hofundur })));
+    s.takki.addEventListener("click", () => opna(s));
+    val.append(s.takki);
+  });
+  document.querySelectorAll(".allarsogur").forEach(b => b.addEventListener("click", () => velja(opin)));
+  // Þegar komið er af forsíðunni sést alltaf valið fyrst
+  document.querySelector('[data-fara="smasaga"]').addEventListener("click", () => { lestur.hidden = true; val.hidden = false; });
 })();
 
 /* ---------- Forsíða og síðuskipti ---------- */
 (() => {
   const rot = document.documentElement, NAFN = ST.nafnSíðu || "Orðajól";
-  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásaga", krossgata: "Krossgáta", ordaleit: "Orðaleit", fallbeyging: "Fallbeygingar", samheiti: "Samheiti og andheiti", stafsetning: "Stafsetning", ordflokkar: "Orðflokkagreining" };
+  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásögur", krossgata: "Krossgáta", ordaleit: "Orðaleit", fallbeyging: "Fallbeygingar", samheiti: "Samheiti og andheiti", stafsetning: "Stafsetning", ordflokkar: "Orðflokkagreining" };
   const STUTT = { samheiti: "Samheiti", ordflokkar: "Orðflokkar" };
   const bak = [document.querySelector(".haus"), ...document.querySelectorAll("main")];
   $("forsidutitill").textContent = NAFN;

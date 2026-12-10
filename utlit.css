@@ -395,3 +395,19 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 .hjalp div{padding:.5rem .8rem;border-radius:6px;background:var(--l)}
 .hjalp dt{font-weight:700}.hjalp dd{margin:0}
 @media(max-width:720px) and (max-height:640px){.inngangur{min-height:3.3rem;gap:.1rem;padding:.25rem .2rem}.inngangur svg{width:1.25rem;height:1.25rem}.inngangar{gap:.4rem}}
+
+/* ---- þrjár smásögur ---- */
+.sagnaval{width:min(36rem,calc(100% - 1.5rem));margin:1rem 0;display:grid;gap:.9rem}
+.sagnalestur{width:100%;display:grid;justify-items:center}
+.sagnaval[hidden],.sagnalestur[hidden]{display:none}
+.sagnatakki{display:flex;align-items:center;gap:1.2rem;width:100%;min-height:6.5rem;padding:1rem 1.4rem;border:0;border-radius:4px;background:var(--pappir);color:var(--blek);text-align:left;box-shadow:0 10px 30px #6b3d0055;transition:transform .2s}
+.sagnatakki:hover:not(:disabled){transform:translateY(-3px)}
+.sagnatakki:disabled{cursor:default;box-shadow:none;background:#fdf1cf}
+.sagnatakki b{display:block;font:400 clamp(1.5rem,6vw,2rem)/1.15 var(--titill);overflow-wrap:anywhere}
+.sagnatakki small{display:block;margin-top:.15rem;font-size:1.05rem;font-style:italic;color:#4b4a6b}
+.sagnanr{flex:none;width:2.2rem;text-align:center;font:400 3rem/1 var(--titill);color:var(--raudur)}
+.allarsogur{min-height:2.75rem;padding:.3rem 1.2rem;border:1.5px solid #3a1206;border-radius:99px;background:none;color:#3a1206;font-weight:700}
+.allarsogur:hover{background:#3a120614}
+[data-sida=smasaga] main :focus-visible{outline-color:#16194a}
+#sagatitill:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.sagnatakki{transition:none}}
