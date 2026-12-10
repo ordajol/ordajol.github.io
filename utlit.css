@@ -14,7 +14,8 @@ button{font:inherit;cursor:pointer}
 
 /* ---- haus ---- */
 .haus{width:min(100%,calc((100dvh - 5.2rem)*.75));min-width:min(100%,28rem);height:4rem;padding:0 .9rem;display:flex;align-items:center;gap:.9rem}
-.haus h1{font:400 clamp(1.25rem,5.4vw,1.9rem)/1 var(--titill);margin:0 auto 0 0;white-space:nowrap}
+.haus .titill{margin:0 auto 0 0;font:inherit}
+.haus .titill button{font:400 clamp(1.25rem,5.4vw,1.9rem)/1 var(--titill);white-space:nowrap;background:none;border:0;padding:.4rem 0;color:inherit}
 .teljari{margin:0;font-weight:700;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .teljari b{color:var(--gull)}
 .hnappur-haus{background:none;border:1px solid #f1c7b4;color:inherit;border-radius:99px;padding:.3rem .8rem;min-height:2.5rem;font-size:.95rem;line-height:1.1}
@@ -101,3 +102,31 @@ main{width:100%;flex:1;display:grid;align-content:start;justify-items:center;pad
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snjor{display:none}}
 #snjor{z-index:0} .haus,main{position:relative;z-index:1}
+
+/* ---- forsíða ---- */
+.forsida{display:none}
+.heima .forsida{display:block}
+.hurdir{position:fixed;inset:0;z-index:30;perspective:2200px;overflow:hidden}
+.heima body{overflow:hidden;height:100dvh}
+.heima #snjor{z-index:31}
+.opnar #snjor{z-index:0}
+.vaengur{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1.5s cubic-bezier(.6,.02,.2,1);background:#0d1c55}
+.vaengur::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(forsida.svg) 50% 100%/cover no-repeat}
+.vinstri{left:0;transform-origin:0 50%}.vinstri::before{left:0}
+.haegri{right:0;transform-origin:100% 50%}.haegri::before{right:0}
+.vaengur::after{content:"";position:absolute;inset:0;background:#05082a;opacity:0;transition:opacity 1.5s}
+.forsida-efni{position:fixed;z-index:32;inset:0 0 auto;height:66%;padding:4vh 1.5rem 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff8ec;transition:opacity .4s,transform .5s;animation:lidaupp 1.2s cubic-bezier(.2,.8,.3,1) both}
+.forsida-efni h1{font:400 clamp(3rem,13.5vw,8.2rem)/.95 var(--titill);margin:0;text-shadow:0 2px 30px #050a26b3}
+.forsida-efni blockquote{margin:clamp(1rem,3.2vh,2rem) 0 clamp(1.4rem,4.4vh,2.6rem);max-width:31rem}
+.forsida-efni blockquote p{margin:0;font-size:clamp(1.2rem,2.6vw,1.6rem);font-style:italic;line-height:1.35;text-wrap:balance;text-shadow:0 1px 12px #050a26}
+.forsida-efni footer{margin-top:.5rem;color:#c9e9dc;text-shadow:0 1px 10px #050a26}
+.inngangur{min-height:3.4rem;padding:.5rem 2.1rem;border:0;border-radius:99px;background:#ffd24d;color:#3a1206;font-weight:700;font-size:1.25rem;box-shadow:0 0 0 0 #ffd24d66,0 6px 34px #ffb84d80;transition:transform .2s,box-shadow .2s}
+.inngangur:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 7px #ffd24d33,0 8px 46px #ffc35ab3}
+.forsida :focus-visible{outline-color:#fff}
+.opnar .forsida-efni{opacity:0;transform:scale(1.06);pointer-events:none;animation:none}
+.opnar .vinstri{transform:rotateY(100deg)}.opnar .haegri{transform:rotateY(-100deg)}
+.opnar .vaengur::after{opacity:.55}
+.opnar .dagatal{animation:nalgast 1.5s cubic-bezier(.2,.7,.2,1)}
+@keyframes nalgast{from{transform:scale(.86)}}
+@keyframes lidaupp{from{opacity:0;transform:translateY(18px)}}
+@media(max-height:480px){.forsida-efni{height:100%}.forsida-efni h1{font-size:3rem}}

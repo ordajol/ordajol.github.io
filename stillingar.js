@@ -8,6 +8,10 @@ const STILLINGAR = {
   // Titillinn efst á síðunni
   titill: "Ljóðadagatal",
 
+  // Tilvitnunin á forsíðunni og hver á hana
+  tilvitnun: "Ég skildi, að orð er á Íslandi til um allt, sem er hugsað á jörðu.",
+  tilvitnunHöfundur: "Einar Benediktsson",
+
   // false = allir gluggar opnast strax (gott í kynningu)
   // true  = gluggi opnast bara á sínum degi í desember eða síðar
   læsaEftirDegi: false,

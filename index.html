@@ -10,11 +10,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css">
+<link rel="stylesheet" href="utlit.css?v=3">
+<script>document.documentElement.classList.add("heima")</script>
 </head>
 <body>
+<section class="forsida" id="forsida" aria-labelledby="forsidutitill">
+  <div class="hurdir" aria-hidden="true"><div class="vaengur vinstri"></div><div class="vaengur haegri"></div></div>
+  <div class="forsida-efni">
+    <h1 id="forsidutitill">Ljóðadagatal</h1>
+    <blockquote>
+      <p id="tilvitnun"></p>
+      <footer id="tilvitnun-hofundur"></footer>
+    </blockquote>
+    <button type="button" class="inngangur" id="inngangur">Opna dagatalið</button>
+  </div>
+</section>
+
 <header class="haus">
-  <h1 id="sidutitill">Ljóðadagatal</h1>
+  <h2 class="titill"><button type="button" id="sidutitill" title="Aftur á forsíðu">Ljóðadagatal</button></h2>
   <p class="teljari" id="teljari" aria-live="polite"></p>
   <button type="button" class="hnappur-haus" id="nullstilla">Byrja upp á nýtt</button>
 </header>
@@ -54,9 +67,9 @@
 
 <canvas id="snjor" aria-hidden="true"></canvas>
 
-<script src="stillingar.js"></script>
-<script src="ljod.js"></script>
-<script src="molar.js"></script>
-<script src="leikur.js"></script>
+<script src="stillingar.js?v=3"></script>
+<script src="ljod.js?v=3"></script>
+<script src="molar.js?v=3"></script>
+<script src="leikur.js?v=3"></script>
 </body>
 </html>

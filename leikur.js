@@ -52,7 +52,7 @@ const opinn = d => stada.opnir.includes(d), leystur = d => stada.leystir.include
 
 /* ---------- Dagatalið teiknað ---------- */
 const bord = $("dagatal"), takkar = {};
-$("sidutitill").textContent = document.title = ST.titill;
+$("sidutitill").textContent = $("forsidutitill").textContent = document.title = ST.titill;
 
 // Súkkulaðimolinn í glugganum fer eftir ljóðinu (sjá molar.js)
 const MOLASAFN = typeof MOLAR === "undefined" ? {} : MOLAR;
@@ -294,6 +294,27 @@ $("ja").addEventListener("click", () => {
   stada = { opnir: [], leystir: [] }; vista(); uppfaera(); $("stadfesta").close();
   tilkynna("Allir gluggar eru lokaðir. Gangi þér vel!");
 });
+
+/* ---------- Forsíða ---------- */
+(() => {
+  const rot = document.documentElement, bak = [document.querySelector(".haus"), document.querySelector("main")];
+  const hof = ST.tilvitnunHöfundur || "";
+  $("tilvitnun").textContent = ST.tilvitnun ? `„${ST.tilvitnun}“` : "";
+  $("tilvitnun-hofundur").textContent = hof;
+  const laesa = l => bak.forEach(e => { e.inert = l; });
+  laesa(true);
+  $("inngangur").addEventListener("click", () => {
+    if (rot.classList.contains("opnar")) return;
+    rot.classList.add("opnar");
+    scrollTo(0, 0);
+    setTimeout(() => {
+      rot.classList.remove("heima", "opnar");
+      laesa(false);
+      takkar[DAGAR[0]]?.focus({ preventScroll: true, focusVisible: false });
+    }, rolegt.matches ? 0 : 1450);
+  });
+  $("sidutitill").addEventListener("click", () => { rot.classList.add("heima"); laesa(true); $("inngangur").focus(); });
+})();
 
 /* ---------- Snjókoma ---------- */
 (() => {
