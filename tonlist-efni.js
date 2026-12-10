@@ -7,11 +7,10 @@
    •  Ekki nota táknið ` (öfugt högg) og ekki eyða því sem er
       fremst og aftast.
 
-   Lögin spilast í YouTube-spilara, því það má ekki setja sjálfar
-   upptökurnar á síðuna án leyfis frá höfundum og flytjendum.
+   Lögin spilast frá YouTube, í nýrri röð í hvert skipti.
    ============================================================ */
 
-// true  = spiladósin byrjar þegar ýtt er á takka á forsíðunni
+// true  = tónlistin byrjar þegar ýtt er á takka á forsíðunni
 // false = tónlistin byrjar ekki nema ýtt sé á nótuna
 const TONLIST_BYRJAR_SJALF = true;
 

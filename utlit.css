@@ -301,30 +301,21 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 .nota:hover{background:#0000005c}
 .nota svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nota.spilar{background:var(--gull);color:#3a1206}
-.notaheima{position:fixed;z-index:33;top:max(.8rem,env(safe-area-inset-top));right:.8rem;color:#fff8ec;background:#0a1245b3}
-.opnar .notaheima{display:none}
-.tonlist{position:fixed;z-index:38;right:.75rem;bottom:.75rem;width:min(21rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 5rem);display:flex;flex-direction:column;background:var(--pappir);color:var(--blek);border-radius:8px;box-shadow:0 14px 50px #000a;overflow:hidden}
-.tonlist :focus-visible{outline-color:#2c4fb0;outline-offset:-2px}
-.thaus{display:flex;align-items:center;gap:.3rem;padding:.2rem .3rem .2rem 1rem}
-.thaus h3{flex:1;margin:0;font:400 1.35rem/1.2 var(--titill)}
-.tloka{width:2.75rem;height:2.75rem;border:0;background:none;color:inherit;font-size:1.8rem;line-height:1;border-radius:50%}
-.tminnka{min-height:2.5rem;border:0;background:none;color:#1d4f9c;font-weight:600;font-size:.95rem;text-decoration:underline}
-.ytspilari:empty{display:none}
-.ytspilari iframe{display:block;width:100%;height:200px;border:0;background:#000}
-.tefni{padding:.4rem 1rem 1rem;overflow:auto}
-.litid .tefni{display:none}
-.tonlist.litid{width:min(18rem,calc(100vw - 1.5rem));padding:0}
-.dostakki{width:100%;min-height:2.9rem;border:0;border-radius:99px;background:var(--raudur);color:#fff;font-weight:700}
-.dostakki:hover{background:var(--raudur-d)}
-.tskyring{margin:.9rem 0 .3rem;color:#4b4a6b}
-.tefni ul{list-style:none;margin:0 -.5rem;padding:0}
-.tefni li button{display:block;width:100%;min-height:2.75rem;padding:.3rem .5rem;border:0;border-radius:6px;background:none;color:inherit;text-align:left;line-height:1.25}
-.tefni li button:hover{background:#1f214712}
-.tefni li button.valid{background:#ffebb0}
-.tefni li b{display:block}
-.tefni li span{color:#4b4a6b;font-size:.95rem}
-.haus .notasida{order:9}
+.tonar{display:flex;flex:none;border-radius:99px;background:#00000038}
+.tonar .nota{background:none}
+.tonar .nota:hover{background:#0000003d}
+.tonar .nota.spilar{background:var(--gull)}
+.naestalag{width:2.5rem;height:2.75rem;padding:.72rem .3rem .72rem .7rem;border:0;border-radius:99px;background:none;color:inherit}
+.naestalag svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.naestalag:hover{opacity:.75}
+.naestalag[hidden]{display:none}
+.tonarheima{position:fixed;z-index:33;top:max(.8rem,env(safe-area-inset-top));right:.8rem;color:#fff8ec;background:#0a1245b3}
+.opnar .tonarheima{display:none}
+.haus .tonar{order:9}
 .hnappur-haus svg{display:none;width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:440px){.haus{gap:.45rem}.hnappur-haus{width:2.75rem;height:2.75rem;padding:0;display:grid;place-items:center;border-radius:50%}.hnappur-haus span{display:none}.hnappur-haus svg{display:block}}
-/* pláss neðst svo hægt sé að skruna efninu upp fyrir spilarann í síma */
-@media(max-width:700px){html.ytopid .sida.sida{padding-bottom:275px}.litid .ytspilari iframe{height:200px}}
+@media(max-width:440px){.haus{gap:.35rem}.hnappur-haus{width:2.75rem;height:2.75rem;padding:0;display:grid;place-items:center;border-radius:50%}.hnappur-haus span{display:none}.hnappur-haus svg{display:block}}
+.nota.spilar .strik{display:none}
+.ytfalinn{position:fixed;left:-9999px;bottom:0;width:200px;height:200px;overflow:hidden}
+.lagheiti{position:fixed;z-index:45;left:50%;bottom:1rem;transform:translate(-50%,1rem);max-width:calc(100vw - 2rem);padding:.45rem 1.1rem;border-radius:99px;background:#0a1245e6;color:#fff8ec;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.lagheiti.ser{opacity:1;transform:translate(-50%,0)}
+@media(max-width:360px){.haus{padding:0 .3rem;gap:.2rem}.haus .titill{font-size:1rem}.naestalag{width:2.2rem}}
