@@ -273,165 +273,6 @@ function lyklabord(stadur, stafur, eyda) {
   if (gild) teikna(); else nyGata();
 })();
 
-/* ==================== ORÐALEIT ==================== */
-(() => {
-  const N = 12, FJOLDI = 10, LYKILL = "ordajol-ordaleit";
-  const LITIR = ["#ffd76a", "#9fe3bd", "#ffb9ad", "#b9cbff", "#e3bdf5", "#ffcf9a", "#a6e3ee", "#e2e58a"];
-  if (typeof ORDALEIT === "undefined") return villa("olvilla", "Villa í skránni ordaleit-efni.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann.");
-  const themu = [];
-  for (const lina of ORDALEIT.split(/\r?\n/)) {
-    const t = lina.trim(), m = t.match(/^==+\s*(.+?)\s*==+$/);
-    if (m) themu.push({ nafn: m[1], ord: [] });
-    else if (t && themu.length) {
-      const h = t.match(/^(.*?)\[(.+?)\](.*)$/), o = hreinsa(h ? h[2] : t), n = [...o].length;
-      if (n >= 3 && n <= N && !themu.at(-1).ord.some(x => x.o === o)) themu.at(-1).ord.push({ o, fyrir: h ? h[1] : "", nafn: h ? h[2] : t, eftir: h ? h[3] : "" });
-    }
-  }
-  const gild = themu.filter(t => t.ord.length);
-  if (!gild.length) return villa("olvilla", "Það vantar orð í skrána ordaleit-efni.js.");
-
-  const STIG = ["Létt", "Erfitt"];
-  const AUDVELT = [[1, 0], [0, 1], [1, 1], [1, -1]], OLL = [...AUDVELT, [-1, 0], [0, -1], [-1, -1], [-1, 1]];
-  const FYLLING = "aaaaiiiirrrnnnssstttuuueekkllmmggðððdfhóóöæþþáéíúývbpjyo";
-  let met = lesa(LYKILL, {}), thema = 0, stig = 0, net, ord, fundin, sek, lokid, reitir, upphaf = null, fokus = 0;
-
-  const takkar = (id, nofn, valid) => $(id).replaceChildren(...nofn.map((n, i) => {
-    const b = ny("button", { type: "button", className: "flipi", textContent: n });
-    b.addEventListener("click", () => { valid(i); nyrLeikur(); });
-    return b;
-  }));
-  const merkja = (id, i) => [...$(id).children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-  takkar("olthemu", gild.map(t => t.nafn), i => { thema = i; });
-  takkar("olstig", STIG, i => { stig = i; });
-
-  function raða() {
-    for (let t = 0; t < 60; t++) {
-      const n = Array.from({ length: N }, () => Array(N).fill("")), komin = [];
-      for (const w of stokka(gild[thema].ord).slice(0, FJOLDI).sort((a, b) => b.o.length - a.o.length)) {
-        const s = [...w.o], attir = stig ? OLL : AUDVELT;
-        for (let r = 0; r < 250; r++) {
-          const [dx, dy] = attir[slembi(attir.length)], x = slembi(N), y = slembi(N);
-          const ex = x + dx * (s.length - 1), ey = y + dy * (s.length - 1);
-          if (ex < 0 || ey < 0 || ex >= N || ey >= N) continue;
-          if (!s.every((c, i) => { const a = n[y + dy * i][x + dx * i]; return !a || a === c; })) continue;
-          s.forEach((c, i) => { n[y + dy * i][x + dx * i] = c; });
-          komin.push(w); break;
-        }
-      }
-      if (komin.length === Math.min(FJOLDI, gild[thema].ord.length)) return [n, komin];
-      if (t === 59) return [n, komin];
-    }
-  }
-  function nyrLeikur() {
-    [net, ord] = raða();
-    ord.sort((a, b) => a.nafn.localeCompare(b.nafn, "is"));
-    net = net.map(r => r.map(c => c || FYLLING[slembi(FYLLING.length)]));
-    fundin = new Set(); sek = 0; lokid = false; upphaf = null; fokus = 0;
-    merkja("olthemu", thema); merkja("olstig", stig);
-    reitir = net.flat().map((c, i) => {
-      const e = ny("div", { className: "olreitur", textContent: c, tabIndex: i ? -1 : 0 });
-      e.setAttribute("role", "gridcell");
-      e.setAttribute("aria-label", `${c}, röð ${Math.floor(i / N) + 1}, dálkur ${i % N + 1}`);
-      return e;
-    });
-    const radir = [];
-    for (let y = 0; y < N; y++) { const r = ny("div", { className: "olrod" }, ...reitir.slice(y * N, y * N + N)); r.setAttribute("role", "row"); radir.push(r); }
-    $("olnet").replaceChildren(...radir);
-    $("ollisti").replaceChildren(...ord.map(w => { w.li = ny("li", {}, w.fyrir, ny("b", { textContent: w.nafn }), w.eftir); return w.li; }));
-    syna("olskilabod", "Dragðu yfir stafina, eða smelltu á fyrsta og síðasta stafinn.");
-    stada();
-  }
-  const metLykill = () => gild[thema].nafn + "|" + stig;
-  function stada() {
-    $("oltimi").textContent = timi(sek);
-    $("olfundin").textContent = `${fundin.size} / ${ord.length}`;
-    const m = met[metLykill()];
-    $("olmet").textContent = m ? `Besti tími: ${timi(m)}` : "";
-  }
-  setInterval(() => { if (!lokid && virk("ordaleit")) { sek++; $("oltimi").textContent = timi(sek); } }, 1000);
-
-  function lina(a, b) { // reitirnir frá a í átt að b, alltaf beint eða á ská
-    const ax = a % N, ay = Math.floor(a / N), dx = b % N - ax, dy = Math.floor(b / N) - ay;
-    if (!dx && !dy) return [a];
-    const horn = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI / 4, sx = Math.round(Math.cos(horn)), sy = Math.round(Math.sin(horn));
-    const ut = [];
-    for (let i = 0, x = ax, y = ay; i <= Math.max(Math.abs(dx), Math.abs(dy)) && x >= 0 && y >= 0 && x < N && y < N; i++, x += sx, y += sy) ut.push(y * N + x);
-    return ut;
-  }
-  const lysa = l => reitir.forEach((e, i) => e.classList.toggle("valinn", l.includes(i)));
-  function ljuka(l) {
-    lysa([]); upphaf = null;
-    if (lokid || l.length < 2) return;
-    const t = l.map(i => reitir[i].textContent).join(""), u = [...t].reverse().join("");
-    const w = ord.find(o => !fundin.has(o) && (o.o === t || o.o === u));
-    if (!w) return syna("olskilabod", `„${t}“ er ekki á listanum.`, "aths");
-    const litur = LITIR[fundin.size % LITIR.length];
-    fundin.add(w);
-    l.forEach(i => { reitir[i].style.background = litur; reitir[i].classList.add("fundinn"); });
-    w.li.classList.add("fundid"); w.li.style.setProperty("--litur", litur);
-    w.li.append(ny("span", { className: "bara-lesari", textContent: " (fundið)" }));
-    if (fundin.size < ord.length) syna("olskilabod", `Þú fannst „${w.nafn}“!`, "gott");
-    else {
-      lokid = true;
-      const m = met[metLykill()], nytt = !m || sek < m;
-      if (nytt) { met[metLykill()] = Math.max(1, sek); vista(LYKILL, met); }
-      syna("olskilabod", `Þú fannst öll orðin á ${timi(sek)}!` + (nytt ? " Það er nýtt met! ★" : " ★"), "gott");
-      gledi();
-    }
-    stada();
-  }
-  const bord = $("olnet");
-  const reiturVid = e => {
-    const r = bord.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
-    return Math.min(N - 1, Math.max(0, y)) * N + Math.min(N - 1, Math.max(0, x));
-  };
-  let drag = null;
-  bord.addEventListener("pointerdown", e => {
-    if (lokid || e.button) return;
-    e.preventDefault();
-    const i = reiturVid(e);
-    bord.setPointerCapture(e.pointerId);
-    faraA(i);
-    drag = { fra: i, l: [i], smellur: upphaf };
-    lysa(upphaf === null ? [i] : lina(upphaf, i));
-  });
-  bord.addEventListener("pointermove", e => {
-    if (!drag) return;
-    const i = reiturVid(e);
-    if (i === drag.l.til) return;
-    if (i !== drag.fra) drag.smellur = null;
-    drag.l = lina(drag.fra, i); drag.l.til = i;
-    lysa(drag.smellur === null ? drag.l : lina(drag.smellur, i));
-  });
-  bord.addEventListener("pointerup", () => {
-    if (!drag) return;
-    const d = drag; drag = null;
-    if (d.l.length > 1) return ljuka(d.l);
-    if (d.smellur !== null && d.smellur !== d.fra) return ljuka(lina(d.smellur, d.fra)); // seinni smellur
-    if (d.smellur === d.fra) { upphaf = null; return lysa([]); }
-    upphaf = d.fra; lysa([upphaf]);
-  });
-  bord.addEventListener("pointercancel", () => { drag = null; upphaf = null; lysa([]); });
-  function faraA(i) {
-    reitir[fokus].tabIndex = -1; fokus = i; reitir[i].tabIndex = 0; reitir[i].focus({ preventScroll: true });
-  }
-  bord.addEventListener("keydown", e => {
-    const a = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
-    if (a) {
-      e.preventDefault();
-      const x = Math.min(N - 1, Math.max(0, fokus % N + a[0])), y = Math.min(N - 1, Math.max(0, Math.floor(fokus / N) + a[1]));
-      faraA(y * N + x);
-      if (upphaf !== null) lysa(lina(upphaf, fokus));
-    } else if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      if (lokid) return;
-      if (upphaf === null) { upphaf = fokus; lysa([fokus]); } else ljuka(lina(upphaf, fokus));
-    } else if (e.key === "Escape") { upphaf = null; lysa([]); }
-  });
-  $("olnyr").addEventListener("click", nyrLeikur);
-  nyrLeikur();
-})();
-
 /* ==================== FALLBEYGINGAR ==================== */
 (() => {
   const LYKILL = "ordajol-fallbeyging", FOLL = [["Nefnifall", "hér er"], ["Þolfall", "um"], ["Þágufall", "frá"], ["Eignarfall", "til"]];
@@ -682,6 +523,8 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   }
   const lok = af => nidurstada(el, { lykill: LYKILL, hamur: `${HAMIR[hamur]} ${TEGUNDIR[tegund]}`, stig, af, radir, aftur: byrja, velja: byrjun });
 
+  const bordi = t => ny("div", { className: "bordi " + t }, ny("b", { textContent: t === "samheiti" ? "= SAMHEITI" : "≠ ANDHEITI" }), ny("span", { textContent: t === "samheiti" ? "Orð sem þýða það sama" : "Orð sem þýða það gagnstæða" }));
+
   function porun(lotur, nr, buid) {
     if (nr >= lotur.length) return lok(buid);
     const lota = lotur[nr], alls = lotur.length * RODSTAERD, rangt = new Set(), skil = skilabod();
@@ -716,7 +559,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       return b;
     };
     const d1 = ny("div", {}, ...stokka(lota).map(x => gera(x, "a"))), d2 = ny("div", {}, ...stokka(lota).map(x => gera(x, "b")));
-    skjar(el, framv, ny("h3", { textContent: `Tengdu ${lota[0].tegund}` }), p("Smelltu á orð vinstra megin og svo það sem passar hægra megin."),
+    skjar(el, bordi(lota[0].tegund), framv, ny("h3", { textContent: `Tengdu ${lota[0].tegund}` }), p("Smelltu á orð vinstra megin og svo það sem passar hægra megin."),
       ny("div", { className: "porun" }, d1, d2), skil, takkarod(afram, takki("Hætta", byrjun)));
   }
 
@@ -731,7 +574,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
     const skil = skilabod(), naest = takki(nr + 1 < rod.length ? "Næsta" : "Sjá niðurstöðu", () => fjolval(rod, nr + 1), "takki adal");
     naest.hidden = true;
     const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
-    skjar(el, framv, ny("div", {}, p(`Hvert er ${x.tegund === "samheiti" ? "samheiti" : "andheiti"}?`), ny("h3", { textContent: spurt, className: "spurtord" })),
+    skjar(el, bordi(x.tegund), framv, ny("div", {}, p(`Hvert er ${x.tegund} orðsins?`, "spurnt"), ny("h3", { textContent: spurt, className: "spurtord" })),
       svarval(stokka([rett, ...rong]), rett, k => {
         const ok = k === rett;
         if (ok) stig++;
@@ -865,7 +708,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
     const met = p("");
     const uppf = () => { met.textContent = metid(LYKILL, stigin[val].nafn); };
     uppf();
-    skjar(el, ny("h3", { textContent: "Í hvaða orðflokki er orðið?" }), p("Smelltu á orð í setningunni og veldu orðflokk. Þú færð eitt stig fyrir hvert rétt orð."),
+    skjar(el, ny("h3", { textContent: "Í hvaða orðflokki er orðið?" }), p("Veldu orðflokk fyrir hvert orð í setningunni. Þú sérð strax hvort svarið er rétt og færð eitt stig fyrir hvert rétt orð."),
       flipaval("Stig", stigin.map(s => s.nafn), val, i => { val = i; uppf(); }), met, takki("Byrja", byrja, "takki adal"),
       ...(gallar.length ? [p(`Þessar setningar eru ekki rétt merktar í ordflokkar-efni.js: ${gallar.join(" · ")}`, "regla")] : []));
   }
@@ -879,9 +722,9 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   }
   function setning(rod, nr, bord) {
     if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: stigin[val].nafn, stig, af, radir, aftur: byrja, velja: byrjun });
-    const ord = rod[nr].map(o => ({ ...o, valid: null })), skil = skilabod();
+    const ord = rod[nr].map(o => ({ ...o, valid: null })), skil = skilabod(), heil = ord.map(q => q.texti).join(" ");
     let nuna = 0;
-    const athuga = takki("Athuga", meta, "takki adal"), naest = takki(nr + 1 < rod.length ? "Næsta setning" : "Sjá niðurstöðu", () => setning(rod, nr + 1, bord), "takki adal");
+    const naest = takki(nr + 1 < rod.length ? "Næsta setning" : "Sjá niðurstöðu", () => setning(rod, nr + 1, bord), "takki adal");
     naest.hidden = true;
     const hjalp = ny("dl", { className: "hjalp", hidden: true }, ...bord.map(k => ny("div", {}, ny("dt", { textContent: FLOKKAR[k][0] }), ny("dd", {}, FLOKKAR[k][2] + " ", ny("i", { textContent: "Dæmi: " + FLOKKAR[k][3] })))));
     [...hjalp.children].forEach((d, i) => d.style.setProperty("--l", FLOKKAR[bord[i]][1]));
@@ -892,47 +735,56 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       o.takki = takki("", () => { nuna = i; syn(); }, "ordtakki");
       o.takki.append(ny("span", { textContent: o.texti }), o.merki);
     });
+    const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
     const litir = ny("div", { className: "flokkar" }, ...bord.map(k => {
-      const b = takki(FLOKKAR[k][0], () => {
-        ord[nuna].valid = k;
-        const n = [...ord.keys()].map(j => (nuna + 1 + j) % ord.length).find(j => !ord[j].valid);
-        if (n !== undefined) nuna = n; else athuga.focus({ preventScroll: true });
-        syn();
-      }, "flokkur");
+      const b = takki(FLOKKAR[k][0], () => svara(k), "flokkur");
       b.style.setProperty("--l", FLOKKAR[k][1]);
       return b;
     }));
-    const heiti = p("", "smatt"); heiti.setAttribute("aria-live", "polite");
+    const heiti = p("", "spurnt");
     function syn() {
-      ord.forEach((o, i) => {
-        o.takki.setAttribute("aria-pressed", i === nuna);
-        o.takki.style.background = o.valid ? FLOKKAR[o.valid][1] : "";
-        o.merki.textContent = o.valid ? FLOKKAR[o.valid][0] : " ";
-      });
-      athuga.disabled = ord.some(o => !o.valid);
-      heiti.textContent = `Orðið er: ${bert(ord[nuna].texti)}`;
+      ord.forEach((o, i) => { if (!o.valid) o.takki.setAttribute("aria-pressed", i === nuna); });
+      heiti.replaceChildren("Hvað er ", ny("b", { textContent: bert(ord[nuna].texti) }), "?");
     }
-    function meta() {
-      let rett = 0;
-      for (const o of ord) {
-        const ok = o.rett.includes(o.valid);
-        if (ok) rett++;
-        o.takki.disabled = true; o.takki.style.background = ""; o.takki.removeAttribute("aria-pressed");
-        o.takki.classList.add(ok ? "rett" : "rangt");
-        o.merki.textContent = ok ? `✓ ${FLOKKAR[o.valid][0]}` : `✗ ${nafnF(o.rett)}`;
-        if (!ok) radir.push({ ok, spurning: `${bert(o.texti)} – ${nafnF(o.rett)}`, svar: `Þú valdir ${FLOKKAR[o.valid][0]}. Setningin: ${ord.map(q => q.texti).join(" ")}` });
-      }
-      const rettOrd = ord.filter(o => o.rett.includes(o.valid));
-      if (rettOrd.length) radir.push({ ok: true, spurning: ord.map(q => q.texti).join(" "), svar: rettOrd.map(o => `${bert(o.texti)}: ${FLOKKAR[o.valid][0]}`).join(", ") });
-      stig += rett; af += ord.length;
-      setja(skil, `${rett} af ${ord.length} rétt.`, rett === ord.length);
+    // Svarið sést strax og næsta orð velst sjálfkrafa
+    function svara(k) {
+      const o = ord[nuna], ok = o.rett.includes(k);
+      o.valid = k; af++; if (ok) stig++;
+      o.takki.disabled = true; o.takki.removeAttribute("aria-pressed");
+      o.takki.classList.add(ok ? "rett" : "rangt");
+      o.merki.textContent = `${ok ? "✓" : "✗"} ${ok ? FLOKKAR[k][0] : nafnF(o.rett)}`;
+      if (!ok) radir.push({ ok, spurning: `${bert(o.texti)} – ${nafnF(o.rett)}`, svar: `Þú valdir ${FLOKKAR[k][0]}. Setningin: ${heil}` });
+      setja(skil, ok ? `Rétt! „${bert(o.texti)}“ er ${FLOKKAR[k][0]}.` : `Rangt. „${bert(o.texti)}“ er ${nafnF(o.rett)}.`, ok);
+      const n = [...ord.keys()].map(i => (nuna + 1 + i) % ord.length).find(i => !ord[i].valid);
+      if (n !== undefined) { nuna = n; syn(); framv.replaceChildren(stika(nr, rod.length, stig)); return; }
+      const rettOrd = ord.filter(q => q.rett.includes(q.valid));
+      if (rettOrd.length) radir.push({ ok: true, spurning: heil, svar: rettOrd.map(q => `${bert(q.texti)}: ${FLOKKAR[q.valid][0]}`).join(", ") });
+      skil.textContent += ` ${rettOrd.length} af ${ord.length} rétt í setningunni.`;
       framv.replaceChildren(stika(nr + 1, rod.length, stig, nr + 1));
-      litir.hidden = true; heiti.hidden = true; athuga.hidden = true; naest.hidden = false; naest.focus({ preventScroll: true });
+      litir.hidden = true; heiti.hidden = true; naest.hidden = false; naest.focus({ preventScroll: true });
     }
-    const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
     syn();
-    skjar(el, framv, ny("h3", { textContent: "Greindu setninguna", className: "minni" }), ny("div", { className: "setning" }, ...ord.map(o => o.takki)), heiti, litir, skil, takkarod(athuga, naest, hjalpTakki, takki("Hætta", byrjun)), hjalp);
+    skjar(el, framv, ny("h3", { textContent: "Greindu setninguna", className: "minni" }), ny("div", { className: "setning" }, ...ord.map(o => o.takki)), skil, heiti, litir, takkarod(naest, hjalpTakki, takki("Hætta", byrjun)), hjalp);
   }
   byrjun();
+})();
+
+/* ==================== JÓLASVEINAR ==================== */
+(() => {
+  const el = $("sveinalisti");
+  if (typeof JOLASVEINAR === "undefined") { el.append(p("Villa í skránni jolasveinar-efni.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann.", "villa")); return; }
+  const idag = new Date();
+  efni(JOLASVEINAR).forEach((s, i) => {
+    const a = {}, visa = [];
+    for (const l of s.linur) { const m = l.match(/^(dagur|mynd|um)\s*:\s*(.+)$/i); if (m) a[lag(m[1])] = m[2]; else visa.push(l); }
+    const kom = idag.getMonth() === 11 && idag.getDate() === +a.dagur;
+    const mynd = ny("span", { className: "sveinnmynd", textContent: a.mynd || "🎅" });
+    mynd.setAttribute("aria-hidden", "true");
+    el.append(ny("article", { className: "blad sveinn" + (kom ? " idag" : "") },
+      ny("header", {}, mynd, ny("div", {}, ny("h3", { textContent: s.nafn }), p(a.dagur ? `Kemur ${a.dagur}. desember` : `${i + 1}. jólasveinninn`, "smatt"))),
+      ...(kom ? [p("Kom í nótt! ★", "komid")] : []),
+      ...(a.um ? [p(a.um)] : []),
+      ...(visa.length ? [p(visa.join("\n"), "visa")] : [])));
+  });
 })();
 })();
