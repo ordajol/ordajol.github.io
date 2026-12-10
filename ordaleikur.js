@@ -19,6 +19,13 @@ function velja() {
 if (!l.ord) velja();
 
 let nu = "", upptekinn = false;
+
+// Listinn er geymdur þjappaður: fyrstu tveir stafirnir og svo þrír stafir fyrir hvert orð.
+const leyfd = new Set(ordin);
+if (typeof ORDALISTI !== "undefined") for (const [upphaf, rest] of Object.entries(ORDALISTI))
+  for (let i = 0; i < rest.length; i += 3) leyfd.add(upphaf + rest.slice(i, i + 3));
+const erOrd = o => typeof ORDALISTI === "undefined" || leyfd.has(o);
+const rolegt = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const buid = () => l.agisk.includes(l.ord) || l.agisk.length >= TILRAUNIR;
 
 function dæma(agisk) {
@@ -71,6 +78,12 @@ function eyda() { if (upptekinn || buid()) return; nu = nu.slice(0, -1); mala();
 function giska() {
   if (upptekinn || buid()) return;
   if (nu.length < LENGD) return skilabod("Orðið þarf að vera fimm stafir.");
+  if (!erOrd(nu)) {
+    $("ordsvar").classList.remove("bara-lesid");
+    skilabod(`„${nu}“ er ekki í orðalistanum.`);
+    for (let x = 0; x < LENGD; x++) reitir[l.agisk.length * LENGD + x].animate?.(rolegt ? [] : [{ transform: "none" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(-4px)" }, { transform: "none" }], 320);
+    return;
+  }
   const a = nu; nu = ""; l.agisk.push(a);
   const vann = a === l.ord;
   if (buid()) { l.leikir++; if (vann) l.sigrar++; l.buin.push(l.ord); }
