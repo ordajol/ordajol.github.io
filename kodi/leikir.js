@@ -955,6 +955,21 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   byrjun();
 })();
 
+/* ==================== UM VERKEFNIÐ ==================== */
+(() => {
+  const el = $("umtexti");
+  if (typeof UM_VERKEFNID === "undefined") return el.append(p("Villa í skránni efni/um.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann.", "villa"));
+  const hlekkir = t => t.split(/(https?:\/\/\S+)/).map((b, i) => i % 2 ? ny("a", { href: b, target: "_blank", rel: "noopener", textContent: (t => t.length > 40 ? t.split("/")[0] : t)(b.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) }) : b);
+  let listi = null;
+  for (const l of UM_VERKEFNID.normalize("NFC").split(/\r?\n/)) {
+    const t = l.trim(), m = t.match(/^==+\s*(.+?)\s*==+$/), pu = t.match(/^[•\-–*]\s*(.+)$/);
+    if (!t) continue;
+    if (pu) { if (!listi) el.append(listi = ny("ul")); listi.append(ny("li", {}, ...hlekkir(pu[1]))); continue; }
+    listi = null;
+    el.append(m ? ny(el.querySelector("h3") ? "h4" : "h3", { textContent: m[1] }) : ny("p", {}, ...hlekkir(t)));
+  }
+})();
+
 /* ==================== JÓLASVEINAR ==================== */
 (() => {
   const el = $("sveinalisti"), fyrri = $("sveinnfyrri"), naesti = $("sveinnnaesti"), teljari = $("sveinnteljari");

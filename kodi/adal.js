@@ -349,7 +349,7 @@ $("ja").addEventListener("click", () => {
 /* ---------- Forsíða og síðuskipti ---------- */
 (() => {
   const rot = document.documentElement, NAFN = ST.nafnSíðu || "Orðajól";
-  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásögur", krossgata: "Krossgáta", jolasveinar: "Jólasveinar", fallbeyging: "Fallbeygingar", samheiti: "Samheiti og andheiti", stafsetning: "Stafsetning", ordflokkar: "Orðflokkagreining", keppni: "Keppni" };
+  const TITLAR = { dagatal: ST.titill, ordaleikur: "Orðla", smasaga: "Smásögur", krossgata: "Krossgáta", jolasveinar: "Jólasveinar", fallbeyging: "Fallbeygingar", samheiti: "Samheiti og andheiti", stafsetning: "Stafsetning", ordflokkar: "Orðflokkagreining", keppni: "Keppni", um: "Um verkefnið" };
   const STUTT = { samheiti: "Samheiti", ordflokkar: "Orðflokkar", keppni: "Tveir spila" };
   const bak = [document.querySelector(".haus"), ...document.querySelectorAll("main")];
   $("forsidutitill").textContent = NAFN;

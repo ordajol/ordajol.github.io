@@ -553,3 +553,17 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
   #prentskjal{display:block;width:100%;max-height:190mm;object-fit:contain}
 }
 .yfirlit .merki{flex:none}
+
+/* ---- um verkefnið ---- */
+[data-sida=um] .sida[data-sida=um]{display:flex;flex-direction:column;align-items:center;padding:0 .6rem 1.6rem}
+[data-sida=um] .haus{width:min(100%,50rem)}
+:root[data-sida=um],[data-sida=um] body{background-color:#10123f}
+[data-sida=um] body{background-image:radial-gradient(120% 80% at 50% 30%,#343a9c 0,#23276f 50%,#10123f 100%)}
+[data-sida=um] .stjornutakki.ihaus{display:none}
+.fb.um{width:min(42rem,100%);gap:.6rem;line-height:1.5}
+.um h4{margin:.8rem 0 0;font:400 1.6rem/1.2 var(--titill);color:var(--raudur)}
+.um ul{margin:0;padding-left:1.3rem;display:grid;gap:.35rem}
+.um a{color:#1d4f9c;overflow-wrap:anywhere}
+button.nofn{border:0;background:none;padding:.2rem 0;font:inherit;font-weight:700;cursor:pointer}
+.nofn small{display:block;margin-top:.15rem;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+button.nofn:hover small{text-decoration-thickness:2px}
