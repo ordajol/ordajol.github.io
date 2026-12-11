@@ -389,32 +389,5 @@ $("ja").addEventListener("click", () => {
   if (rot.classList.contains("heima")) { iBak(true); document.title = NAFN; }
 })();
 
-/* ---------- Snjókoma ---------- */
-(() => {
-  if (!ST.snjókoma) return $("snjor").remove();
-  const c = $("snjor"), x = c.getContext("2d");
-  let b, h, korn = [], id = 0, sidast = 0;
-  const staerd = () => {
-    const s = Math.min(2, devicePixelRatio || 1);
-    b = innerWidth; h = innerHeight; c.width = b * s; c.height = h * s; x.setTransform(s, 0, 0, s, 0, 0);
-    korn = Array.from({ length: Math.min(520, Math.max(190, Math.round(b / 2.5))) }, () => ({ x: Math.random() * b, y: Math.random() * h, r: 1.2 + Math.random() ** 1.6 * 3.4, v: 18 + Math.random() * 34, f: Math.random() * 6.3 }));
-  };
-  const mala = t => {
-    const dt = Math.min(.05, (t - sidast) / 1000); sidast = t;
-    x.clearRect(0, 0, b, h); x.fillStyle = "#fff";
-    for (const k of korn) {
-      k.y += k.v * dt; k.f += dt; k.x += Math.sin(k.f) * 10 * dt;
-      if (k.y > h + 5) { k.y = -5; k.x = Math.random() * b; }
-      x.globalAlpha = Math.min(.95, .35 + k.r * .18); x.beginPath(); x.arc(k.x, k.y, k.r, 0, 6.3); x.fill();
-    }
-    id = requestAnimationFrame(mala);
-  };
-  const stilla = () => { cancelAnimationFrame(id); x.clearRect(0, 0, b, h); if (!rolegt.matches && !document.hidden) { sidast = performance.now(); id = requestAnimationFrame(mala); } };
-  staerd(); stilla();
-  addEventListener("resize", () => { if (innerWidth !== b || Math.abs(innerHeight - h) > 120) staerd(); });
-  document.addEventListener("visibilitychange", stilla);
-  rolegt.addEventListener("change", stilla);
-})();
-
 uppfaera();
 })();

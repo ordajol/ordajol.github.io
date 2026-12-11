@@ -111,6 +111,8 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 .hurdir{position:fixed;inset:0;z-index:30;perspective:2200px;overflow:hidden}
 .heima body{overflow:hidden;height:100dvh}
 .heima #snjor{z-index:31}
+#skafl{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;max-width:none;max-height:none;overflow:visible;pointer-events:none;z-index:34}
+@media(prefers-reduced-motion:reduce){#skafl{display:none}}
 .opnar #snjor{z-index:0}
 .vaengur{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1.5s cubic-bezier(.6,.02,.2,1);background:#0d1c55}
 .vaengur::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(../myndir/forsida.svg?v=4) 50% 100%/cover no-repeat}

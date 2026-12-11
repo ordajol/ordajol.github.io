@@ -23,6 +23,7 @@ const syna = (id, t, flokkur = "") => { $(id).textContent = t; $(id).className =
 
 function gledi() {
   if (rolegt.matches) return;
+  if (window.snjokerfi) return window.snjokerfi.gledi();
   const lagid = ny("div", { className: "gledi" });
   lagid.setAttribute("aria-hidden", "true");
   document.body.append(lagid);
