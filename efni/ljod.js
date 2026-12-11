@@ -26,13 +26,14 @@
 const LJOD = String.raw`
 
 --- dagur 1 ---
-Titill: Vetrarkvöld (dæmi)
-Höfundur: Skiptu þessu út fyrir þitt ljóð
+Titill: Aðventukransinn
+Höfundur: Tómas Karl Müller
 Texti:
-Úti glitrar [[mjöllin]] mjúk,
-máninn lýsir bæinn.
-[[Kertaljósin kveikja ró]]
-kalda vetrardaginn.
+Á kransinum standa kertin fjögur,
+og amma segir okkur sögur.
+Hvern sunnudag bætist eitt ljós við,
+þar til jólin koma með frið.
+
 
 --- dagur 2 ---
 Titill: 
@@ -41,9 +42,14 @@ Texti:
 
 
 --- dagur 3 ---
-Titill: 
-Höfundur: 
-Texti:
+Titill: Piparkökur
+Höfundur: Tómas Karl Müller
+Texti: 
+Við bökum piparkökur í dag,
+og útvarpið spilar jólalag.
+Við skerum út hjörtu og menn,
+borðum svo flestar, þrjár í senn.
+
 
 
 --- dagur 4 ---
@@ -56,21 +62,36 @@ Að hafa fallið er að hafa risið.
 
 
 --- dagur 5 ---
-Titill: 
-Höfundur: 
+Titill: Laufabrauð
+Höfundur: Tómas Karl Müller
 Texti:
+Við sitjum öll við borðið saman,
+það er svo notalegt og gaman.
+Með hníf við skerum laufin smá,
+og brauðið er orðið fallegt að sjá.
+
 
 
 --- dagur 6 ---
-Titill: 
-Höfundur: 
+Titill: Jólakort
+Höfundur:  Tómas Karl Müller
 Texti:
+Ég skrifa kort til ömmu og afa,
+það vilja þau svo gjarnan hafa.
+Ég teikna jólatré og stjörnu með,
+það fallegasta sem þau hafa séð.
+
 
 
 --- dagur 7 ---
-Titill: 
-Höfundur: 
+Titill: Snjókarlinn
+Höfundur: Tómas Karl Müller
 Texti:
+Úti í garði stendur karl úr snjó,
+með gulrót sem nef, og mamma hló.
+Hann stendur þar kyrr og brosir breitt,
+en kuldann finnur hann ekki neitt.
+
 
 
 --- dagur 8 ---
