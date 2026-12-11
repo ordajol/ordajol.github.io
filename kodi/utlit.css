@@ -113,7 +113,7 @@ main{width:100%;flex:1;align-content:start;justify-items:center;padding-bottom:1
 .heima #snjor{z-index:31}
 .opnar #snjor{z-index:0}
 .vaengur{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1.5s cubic-bezier(.6,.02,.2,1);background:#0d1c55}
-.vaengur::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(../myndir/forsida.svg) 50% 100%/cover no-repeat}
+.vaengur::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(../myndir/forsida.svg?v=2) 50% 100%/cover no-repeat}
 .vinstri{left:0;transform-origin:0 50%}.vinstri::before{left:0}
 .haegri{right:0;transform-origin:100% 50%}.haegri::before{right:0}
 .vaengur::after{content:"";position:absolute;inset:0;background:#05082a;opacity:0;transition:opacity 1.5s}
