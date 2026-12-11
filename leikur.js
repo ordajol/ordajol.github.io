@@ -304,7 +304,7 @@ $("ja").addEventListener("click", () => {
 
 /* ---------- Smásögurnar ---------- */
 (() => {
-  const val = $("sagnaval"), lestur = $("sagnalestur"), arinn = document.querySelector(".arinn");
+  const val = $("sagnaval"), lestur = $("sagnalestur");
   const ny = (tag, eig, ...born) => { const e = Object.assign(document.createElement(tag), eig); e.append(...born); return e; };
   if (typeof SMASAGA === "undefined") {
     val.append(ny("p", { className: "villa", textContent: "Villa í skránni smasaga.js. Athugaðu hvort táknið ` hafi óvart farið inn í sögu." }));
@@ -319,7 +319,7 @@ $("ja").addEventListener("click", () => {
   });
   function velja(s) {
     const aftur = !lestur.hidden;
-    lestur.hidden = true; val.hidden = false; arinn.classList.remove("lesa");
+    lestur.hidden = true; val.hidden = false;
     if (aftur) { scrollTo(0, 0); (s || sogur[0]).takki.focus({ preventScroll: true }); }
   }
   let opin = null;
@@ -328,7 +328,7 @@ $("ja").addEventListener("click", () => {
     $("sagatitill").textContent = s.titill;
     $("sagahofundur").textContent = s.hofundur; $("sagahofundur").hidden = !s.hofundur;
     $("sagatexti").replaceChildren(...s.greinar.map(g => ny("p", { textContent: g })));
-    val.hidden = true; lestur.hidden = false; arinn.classList.add("lesa");
+    val.hidden = true; lestur.hidden = false;
     scrollTo(0, 0); $("sagatitill").focus({ preventScroll: true });
   }
   sogur.forEach((s, i) => {
@@ -341,7 +341,7 @@ $("ja").addEventListener("click", () => {
   });
   document.querySelectorAll(".allarsogur").forEach(b => b.addEventListener("click", () => velja(opin)));
   // Þegar komið er af forsíðunni sést alltaf valið fyrst
-  document.querySelector('[data-fara="smasaga"]').addEventListener("click", () => { lestur.hidden = true; val.hidden = false; arinn.classList.remove("lesa"); });
+  document.querySelector('[data-fara="smasaga"]').addEventListener("click", () => { lestur.hidden = true; val.hidden = false; });
 })();
 
 /* ---------- Forsíða og síðuskipti ---------- */
