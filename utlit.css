@@ -431,17 +431,8 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 /* ---- arinn: öll smásögusíðan er inni í arni ---- */
 :root[data-sida=smasaga],[data-sida=smasaga] body{background:#1d0a06}
 :root[data-sida=smasaga]:not(.heima):not(.opnar) #snjor{display:none}
-.arinn{--sul:clamp(.8rem,7vw,9rem);position:fixed;z-index:0;inset:0 0 calc(3.5rem + env(safe-area-inset-bottom));overflow:hidden;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44'%3E%3Crect width='72' height='44' fill='%23c9a284'/%3E%3Crect x='1.500' y='1.500' width='69' height='19' rx='2' fill='%239c3f2c'/%3E%3Crect x='-34.500' y='23.500' width='69' height='19' rx='2' fill='%238a3325'/%3E%3Crect x='37.500' y='23.500' width='69' height='19' rx='2' fill='%239c3f2c'/%3E%3C/svg%3E")}
-.eldhol{position:absolute;inset:4.6rem var(--sul) 0;overflow:hidden;border:solid #4a1c12;border-width:.5rem .5rem 0;border-radius:50% 50% 0 0/clamp(2.5rem,12vh,7rem) clamp(2.5rem,12vh,7rem) 0 0;background:radial-gradient(90% 75% at 50% 105%,#ff8a1fdd 0,#a8360bb0 38%,#1a080400 80%),linear-gradient(#100604d9,#2a0f08c9),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44'%3E%3Crect width='72' height='44' fill='%233a1a10'/%3E%3Crect x='1.500' y='1.500' width='69' height='19' rx='2' fill='%2354210f'/%3E%3Crect x='-34.500' y='23.500' width='69' height='19' rx='2' fill='%23481a0c'/%3E%3Crect x='37.500' y='23.500' width='69' height='19' rx='2' fill='%2354210f'/%3E%3C/svg%3E");box-shadow:inset 0 0 70px #000}
-.glod{position:absolute;inset:30% 0 0;background:radial-gradient(60% 80% at 50% 100%,#ffb84d99 0,#ff6a1a00 75%);animation:glodar 2.3s ease-in-out infinite alternate}
-.logar{position:absolute;left:0;bottom:0;width:100%;height:min(58vh,34rem)}
-.vidur{position:absolute;left:0;right:0;bottom:-.4rem;margin:auto;width:min(44rem,94%);height:clamp(4.5rem,13vh,8rem)}
-.logi{transform-box:fill-box;transform-origin:50% 100%;animation:logar 1.2s ease-in-out infinite alternate}
-.logi.l2{animation-duration:.9s;animation-delay:-.4s}.logi.l3{animation-duration:1.5s;animation-delay:-.8s}
-@keyframes logar{0%{transform:scale(1,.86) skewX(-3deg)}50%{transform:scale(.95,1.03) skewX(2deg)}100%{transform:scale(1.04,.94) skewX(4deg)}}
-@keyframes glodar{from{opacity:.65}to{opacity:1}}
-.neistar i{position:absolute;bottom:8%;width:5px;height:5px;border-radius:50%;background:#ffcf6b;box-shadow:0 0 8px 2px #ff8a1f;animation:neisti 6s linear infinite}
-@keyframes neisti{0%{transform:none;opacity:0}10%{opacity:1}70%{opacity:.8}100%{transform:translate(var(--x),-75vh);opacity:0}}
+.arinn{position:fixed;z-index:0;inset:0 0 calc(3.5rem + env(safe-area-inset-bottom));overflow:hidden;pointer-events:none;opacity:0;background:#1d0a06 url(https://i.ytimg.com/vi/CIj-ZDSjZ2E/maxres2.jpg) center/cover}
+[data-sida=smasaga] .arinn{opacity:1}
 .arinhilla{position:fixed;z-index:2;top:0;left:0;right:0;height:4rem;pointer-events:none;background:linear-gradient(#8a5128 0,#6a3a1a 18%,#54290f 100%);border-bottom:.3rem solid #371a09;box-shadow:0 8px 18px #0009}
 .grenilengja{position:absolute;left:0;top:3.5rem;display:block}
 .sokkur{position:absolute;top:4.2rem;width:clamp(2.2rem,4vw,4rem)}
@@ -458,15 +449,15 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 .sagnatakki:disabled{background:#f3e3bd}
 .allarsogur{background:#fff3cc}
 [data-sida=smasaga] main .allarsogur:focus-visible,[data-sida=smasaga] main .sagnatakki:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.logi,.glod,.neistar i{animation:none}.neistar{display:none}}
 
 .visnalinkur{display:inline-flex;align-items:center;margin:.3rem 0 .4rem;min-height:2.75rem;text-decoration:none}
 .sveinn img{height:clamp(7rem,calc(100dvh - 33rem),17rem)}
 
-/* Myndbandið af arineldinum fyllir allan bakgrunninn þegar það er farið af stað */
-.eldmynd{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s}
+/* Myndbandið er sótt strax á forsíðunni (lítið) og stækkað þegar smásögurnar eru opnaðar */
+.eldmynd{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s}
 .eldmynd.synd{opacity:1}
-.eldmynd iframe{position:absolute;left:50%;top:50%;width:max(100vw,calc((100dvh - 3.5rem)*16/9));height:max(calc(100dvh - 3.5rem),56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.eldmynd iframe{position:absolute;left:50%;top:50%;width:640px;height:360px;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.eldmynd.inni iframe{width:max(100vw,calc((100dvh - 3.5rem)*16/9));height:max(calc(100dvh - 3.5rem),56.25vw)}
 
 /* Takkinn sem slekkur og kveikir á arinhljóðinu */
 .eldhljod{display:none;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:#0004;color:inherit;cursor:pointer;place-items:center;flex:none}
