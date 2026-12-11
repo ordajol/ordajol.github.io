@@ -29,7 +29,7 @@ const LJOD = String.raw`
 Titill: Aðventukransinn
 Höfundur: Tómas Karl Müller
 Texti:
-Á kransinum standa kertin fjögur,
+Á kransinum standa kertin [[fjögur]],
 og amma segir okkur sögur.
 Hvern sunnudag bætist eitt ljós við,
 þar til jólin koma með frið.
@@ -46,7 +46,7 @@ Titill: Piparkökur
 Höfundur: Tómas Karl Müller
 Texti: 
 Við bökum piparkökur í dag,
-og útvarpið spilar jólalag.
+og útvarpið spilar [[jólalag]].
 Við skerum út hjörtu og menn,
 borðum svo flestar, þrjár í senn.
 
@@ -67,7 +67,7 @@ Höfundur: Tómas Karl Müller
 Texti:
 Við sitjum öll við borðið saman,
 það er svo notalegt og gaman.
-Með hníf við skerum laufin smá,
+Með hníf við [[skerum]] laufin smá,
 og brauðið er orðið fallegt að sjá.
 
 
@@ -76,9 +76,9 @@ og brauðið er orðið fallegt að sjá.
 Titill: Jólakort
 Höfundur:  Tómas Karl Müller
 Texti:
-Ég skrifa kort til ömmu og afa,
+Ég skrifa kort til ömmu og [[afa]],
 það vilja þau svo gjarnan hafa.
-Ég teikna jólatré og stjörnu með,
+Ég teikna jólatré og [[stjörnu]] með,
 það fallegasta sem þau hafa séð.
 
 
@@ -87,8 +87,8 @@ Texti:
 Titill: Snjókarlinn
 Höfundur: Tómas Karl Müller
 Texti:
-Úti í garði stendur karl úr snjó,
-með gulrót sem nef, og mamma hló.
+Úti í garði stendur karl úr [[snjó]],
+með [[gulrót]] sem nef, og mamma hló.
 Hann stendur þar kyrr og brosir breitt,
 en kuldann finnur hann ekki neitt.
 
