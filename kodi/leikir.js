@@ -21,6 +21,9 @@ const stjornur = (leikur, hamur) => window.stjornukerfi ? stjornukerfi.mynd(stjo
 const villa = (id, t) => { $(id).textContent = t; $(id).hidden = false; };
 const syna = (id, t, flokkur = "") => { $(id).textContent = t; $(id).className = "leikskilabod " + flokkur; };
 
+// Spurningar úr leikjunum sem keppnin (tveir leikmenn) notar líka
+const SPURNINGAR = [];
+
 function gledi() {
   if (rolegt.matches) return;
   const lagid = ny("div", { className: "gledi" });
@@ -312,7 +315,7 @@ function lyklabord(stadur, stafur, eyda) {
   if (gallar.length) villa("fbvilla", `Þessi orð vantar einhverja fallmynd í efni/fallbeygingar.js: ${gallar.join(", ")}.`);
   if (!stig.length) return gallar.length || villa("fbvilla", "Það vantar orð í skrána efni/fallbeygingar.js.");
 
-  let met = lesa(LYKILL, {}), val = 0, aefing = false, rod, nr, samtals, hamark, sek, gangur = false, svor;
+  let met = lesa(LYKILL, {}), val = 0, aefing = false, rod, nr, samtals, hamark, sek, gangur = false, svor, ordid, medGreini;
   const LYSING = ["án greinis", "með greini", "ýmist án greinis eða með greini"];
   const skjar = n => { for (const id of ["fbval", "fbleikur", "fbend"]) $(id).hidden = id !== n; };
 
@@ -333,6 +336,50 @@ function lyklabord(stadur, stafur, eyda) {
       l.length ? ny("ol", {}, ...l.map(x => ny("li", { className: x === nyjast ? "nyjast" : "" }, ny("b", { textContent: `${x.stig} / ${x.af} stig` }), ny("span", { textContent: x.dags }))))
         : ny("p", { textContent: "Engin stig komin enn. Spilaðu fyrsta leikinn!" }));
   }
+  /* Útskýringar á röngum svörum */
+  const HEITI = ["nefnifall", "þolfall", "þágufall", "eignarfall"], TOLUR = ["eintala", "fleirtala"], FRAMAN = [["hér er", "hér eru"], ["um", "um"], ["frá", "frá"], ["til", "til"]];
+  const einfalt = t => lag(t).replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").normalize("NFD").replace(/\p{M}/gu, "");
+  const einN = t => t.replace(/n+/g, "n");
+  const kyn = w => { const e = w["eintala með greini"][0][0]; return e.endsWith("ð") ? "hk" : e.endsWith("nn") ? "kk" : "kvk"; };
+  function regla(w, i, d, gr) {
+    if (d && i === 2) return `Þágufall fleirtölu endar nær alltaf á -${gr ? "unum" : "um"}.`;
+    if (d && i === 3) return `Eignarfall fleirtölu endar nær alltaf á -${gr ? "anna" : "a"}.`;
+    if (i < 2 && kyn(w) === "hk") return "Í hvorugkyni eru nefnifall og þolfall eins.";
+    if (i < 2 && d && kyn(w) === "kvk") return "Í fleirtölu kvenkynsorða eru nefnifall og þolfall eins.";
+    return "";
+  }
+  function reglaN(w, i, d) {
+    const k = kyn(w);
+    if (d) return i === 3 ? "Eignarfall fleirtölu með greini endar á -nna." : "";
+    if (k === "kk" && i < 2) return "Karlkynsorð með greini enda á -nn í nefnifalli og þolfalli.";
+    if (k === "kvk") return i < 2 ? "Kvenkynsorð með greini hafa eitt n í nefnifalli og þolfalli." : "Kvenkynsorð með greini hafa nn í þágufalli og eignarfalli.";
+    return "";
+  }
+  // Skilar t.d. „hestur“ er nefnifall í eintölu. Á eftir „um“ kemur þolfall.
+  function skyra(w, i, d, gr, svar) {
+    const t = lag(svar.trim()), rett = w[TOLUR[d] + (gr ? " með greini" : "")][i];
+    const framan = FRAMAN[i][d], stjorn = `Á eftir „${framan}“ kemur ${HEITI[i]}.`;
+    const eru = (j, e, g) => w[TOLUR[e] + (g ? " með greini" : "")][j].includes(t);
+    if (eru(i, d, !gr)) return `„${t}“ er ${gr ? "án greinis" : "með greini"}, en hér á að vera ${gr ? "með greini" : "án greinis"}.`;
+    if (eru(i, 1 - d, gr)) return `„${t}“ er ${TOLUR[1 - d]}, en hér á að vera ${TOLUR[d]}.`;
+    for (const [e, g] of [[d, gr], [1 - d, gr], [d, !gr], [1 - d, !gr]]) for (let j = 0; j < 4; j++) if (eru(j, e, g))
+      return `„${t}“ er ${HEITI[j]} í ${e ? "fleirtölu" : "eintölu"}${g && !gr ? " með greini" : !g && gr ? " án greinis" : ""}. ${stjorn} ${regla(w, i, d, gr)}`.trim();
+    if (rett.some(r => einfalt(r) === einfalt(t))) return "Næstum því! Athugaðu íslensku stafina (á, ð, þ, æ, ö …).";
+    if (gr && rett.some(r => einN(r) === einN(t))) return `Athugaðu hvort á að vera n eða nn. ${reglaN(w, i, d)}`.trim();
+    return `${stjorn} ${regla(w, i, d, gr)}`.trim();
+  }
+  const skyringar = ny("div", { className: "regla skyringar", hidden: true });
+  $("fbskilabod").after(skyringar);
+
+  SPURNINGAR.push({ nafn: "Fallbeygingar", pottur: () => stig.flatMap(s => s.ord).map(w => () => {
+    const gr = slembi(2) === 1, d = slembi(2), i = 1 + slembi(3), tala = TOLUR[d], vidb = gr ? " með greini" : "";
+    const rettar = w[tala + vidb][i], allar = g => stokka([...new Set(TOLUR.flatMap(x => w[x + (g ? " með greini" : "")]).flat())]);
+    const rong = [...new Set([...allar(gr), ...allar(!gr)])].filter(x => !rettar.includes(x)).slice(0, 3);
+    return { efst: "Fallbeygingar", spurt: `${w.orð} (${d ? "fleirtala" : "eintala"}, ${gr ? "með" : "án"} ${gr ? "greini" : "greinis"})`,
+      haus: ny("h3", { className: "stafsetja" }, FRAMAN[i][d] + " ", ny("span", { className: "eyda", textContent: " " })),
+      rett: rettar[0], kostir: stokka([rettar[0], ...rong]), skyring: k => skyra(w, i, d, gr, k), heilt: `${FRAMAN[i][d]} ${rettar[0]}` };
+  }) });
+
   function byrja() {
     rod = stokka(stig[val].ord); if (!aefing) rod = rod.slice(0, ORDAFJOLDI);
     nr = 0; samtals = 0; hamark = 0;
@@ -340,7 +387,8 @@ function lyklabord(stadur, stafur, eyda) {
   }
   function spurning() {
     const w = rod[nr % rod.length], greinir = val === 1 || (val >= 2 && Math.random() < .5), vidb = greinir ? " með greini" : "";
-    svor = [];
+    svor = []; ordid = w; medGreini = greinir;
+    skyringar.hidden = true;
     $("fbord").textContent = w.orð;
     $("fbgreinir").textContent = greinir ? "með greini" : "án greinis";
     $("fbnr").textContent = aefing ? `Æfing, orð ${nr + 1}` : `Orð ${nr + 1} af ${rod.length}`;
@@ -394,13 +442,19 @@ function lyklabord(stadur, stafur, eyda) {
       s.ut.textContent = ok ? "✓" : s.rett.join(" / ");
       if (!ok) s.ut.prepend(ny("span", { className: "bara-lesari", textContent: "Rétt svar: " }));
     }
+    // Af hverju voru svörin röng?
+    const rong = svor.filter(s => s.td.className === "rangt"), audir = rong.filter(s => !s.inn.value.trim());
+    skyringar.replaceChildren(ny("b", { textContent: "Af hverju?" }), ny("ul", {},
+      ...rong.filter(s => !audir.includes(s)).map(s => ny("li", {}, ny("b", { textContent: `${FRAMAN[s.rod][s.d]} ${s.rett.join(" / ")}` }), ny("span", { textContent: skyra(ordid, s.rod, s.d, medGreini, s.inn.value) }))),
+      ...(audir.length ? [ny("li", {}, ny("span", { textContent: `${fjoldi(audir.length, "reitur var auður", "reitir voru auðir")}. Réttu svörin eru græn í töflunni.` }))] : [])));
+    skyringar.hidden = !rong.length;
     samtals += rett; hamark += svor.length;
     $("fbsamtals").textContent = `${samtals} stig`;
     syna("fbskilabod", (timinn ? "Tíminn er búinn! " : "") + `${rett} af ${svor.length} rétt.` + (rett === svor.length ? " Fullkomið! ★" : ""), rett === svor.length ? "gott" : "aths");
     $("fbathuga").hidden = true;
     $("fbnaest").hidden = false;
     $("fbnaest").textContent = !aefing && nr + 1 >= rod.length ? "Sjá niðurstöðu" : "Næsta orð";
-    $("fbnaest").focus();
+    $("fbnaest").focus({ preventScroll: true });
   }
   $("fbathuga").addEventListener("click", () => meta());
   $("fbnaest").addEventListener("click", () => { nr++; if (!aefing && nr >= rod.length) endir(); else spurning(); });
@@ -560,7 +614,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
         const ok = v.par === h.par || v.par.b === h.textContent;
         if (!ok) {
           rangt.add(v.par);
-          setja(skil, `${v.textContent} og ${h.textContent} passa ekki saman.`, false);
+          setja(skil, `${v.textContent} og ${h.textContent} passa ekki saman. Leitaðu að orði sem þýðir það ${v.par.tegund === "samheiti" ? "sama" : "gagnstæða"}.`, false);
           for (const x of [v, h]) { x.classList.add("rangt"); setTimeout(() => x.classList.remove("rangt"), 800); }
           return;
         }
@@ -581,14 +635,30 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       ny("div", { className: "porun" }, d1, d2), skil, takkarod(afram, takki("Hætta", byrjun)));
   }
 
-  function fjolval(rod, nr) {
-    if (nr >= rod.length) return lok(rod.length);
-    const x = rod[nr], [spurt, rett] = slembi(2) ? [x.a, x.b] : [x.b, x.a];
+  function gerd(x) {
+    const [spurt, rett] = slembi(2) ? [x.a, x.b] : [x.b, x.a];
     const tengd = new Set([spurt, rett]);
     OLL.flat().forEach(q => { if ([q.a, q.b].includes(spurt)) { tengd.add(q.a); if (q.tegund === x.tegund) tengd.add(q.b); } });
     const ord = l => stokka([...new Set(l.flatMap(q => [q.a, q.b]))].filter(o => !tengd.has(o)));
     const lista = OLL[x.tegund === "samheiti" ? 0 : 1];
     const rong = [...new Set([...ord(lista.filter(q => q.hopur === x.hopur)), ...ord(lista)])].slice(0, 3);
+    return { spurt, rett, rong };
+  }
+  // Útskýring: af hverju er þetta rétt, og hvað þýðir orðið sem var valið?
+  function skyra(x, spurt, k) {
+    const s = x.tegund === "samheiti", grunnur = `„${x.a}“ og „${x.b}“ eru ${x.tegund}: þau þýða það ${s ? "sama" : "gagnstæða"}.`;
+    const q = OLL.flat().find(y => [y.a, y.b].includes(k) && [y.a, y.b].includes(spurt)) || OLL.flat().find(y => [y.a, y.b].includes(k));
+    return q ? `${grunnur} „${k}“ er ${q.tegund} orðsins „${q.a === k ? q.b : q.a}“.` : grunnur;
+  }
+  SPURNINGAR.push({ nafn: "Samheiti", pottur: () => OLL.flat().map(x => () => {
+    const { spurt, rett, rong } = gerd(x);
+    return { efst: "Samheiti og andheiti", spurt: `Hvert er ${x.tegund} orðsins?`, haus: ny("h3", { className: "spurtord", textContent: spurt }), rett, kostir: stokka([rett, ...rong]), skyring: k => skyra(x, spurt, k), heilt: `${spurt} – ${rett} (${x.tegund})` };
+  }) });
+
+  function fjolval(rod, nr) {
+    if (nr >= rod.length) return lok(rod.length);
+    const x = rod[nr], { spurt, rett, rong } = gerd(x), utsk = p("", "regla");
+    utsk.hidden = true;
     const skil = skilabod(), naest = takki(nr + 1 < rod.length ? "Næsta" : "Sjá niðurstöðu", () => fjolval(rod, nr + 1), "takki adal");
     naest.hidden = true;
     const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
@@ -597,10 +667,11 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
         const ok = k === rett;
         if (ok) stig++;
         framv.replaceChildren(stika(nr + 1, rod.length, stig, nr + 1));
-        radir.push({ ok, spurning: `${spurt} – ${rett} (${x.tegund})`, svar: ok ? "" : `Þú svaraðir: ${k}` });
+        radir.push({ ok, spurning: `${spurt} – ${rett} (${x.tegund})`, svar: ok ? "" : `Þú svaraðir: ${k}. ${skyra(x, spurt, k)}` });
         setja(skil, ok ? "Rétt!" : `Rétt svar er ${rett}.`, ok);
+        utsk.textContent = ok ? "" : skyra(x, spurt, k); utsk.hidden = ok;
         naest.hidden = false; naest.focus();
-      }), skil, takkarod(naest, takki("Hætta", byrjun)));
+      }), skil, utsk, takkarod(naest, takki("Hætta", byrjun)));
   }
   byrjun();
 })();
@@ -620,6 +691,11 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   const NOFN = [...flokkar.map(f => f.nafn), "Allt blandað"];
   skraHami("stafsetning", NOFN);
   let val = NOFN.length - 1, stig, af, radir;
+
+  SPURNINGAR.push({ nafn: "Stafsetning", pottur: () => flokkar.flatMap(f => f.ord).map(x => () => {
+    const [fyrir, eftir] = x.ord.split("_");
+    return { efst: "Stafsetning", spurt: "Hvaða staf vantar?", haus: ny("h3", { className: "stafsetja" }, fyrir, ny("span", { className: "eyda", textContent: " " }), eftir), rett: x.rett, kostir: /\p{Lu}/u.test(x.kostir.join("")) ? [...x.kostir].sort() : stokka(x.kostir), skyring: () => x.regla, heilt: fyrir + x.rett + eftir };
+  }) });
 
   function byrjun() {
     const met = p("");
@@ -657,12 +733,12 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   }
   function villuleit(texti) {
     const bitar = texti.match(/[^\s[]*\[[^\]]*\]\S*|\S+/g).map(t => {
-      const m = t.match(/^([^[]*)\[([^|\]]+)\|([^\]]+)\](.*)$/);
-      return m ? { synt: m[1] + m[2] + m[4], rett: m[3], rangt: m[2] } : { synt: t };
+      const m = t.match(/^([^[]*)\[([^|\]]+)\|([^|\]]+)(?:\|([^\]]*))?\](.*)$/);
+      return m ? { synt: m[1] + m[2] + m[5], rett: m[3], rangt: m[2], regla: (m[4] || "").trim() } : { synt: t };
     });
     const villur = bitar.filter(b => b.rett).length, teljari = p("", "smatt"), skil = skilabod();
     const telja = () => { const n = bitar.filter(b => b.valid).length; teljari.textContent = `Þú hefur valið ${fjoldi(n, "orð", "orð")} af ${villur}.`; };
-    const texta = ny("p", { className: "villutexti" });
+    const texta = ny("p", { className: "villutexti" }), skyringar = ny("div", { className: "regla skyringar", hidden: true });
     for (const b of bitar) {
       b.takki = takki(b.synt, () => { b.valid = !b.valid; b.takki.setAttribute("aria-pressed", b.valid); telja(); }, "ordtakki");
       b.takki.setAttribute("aria-pressed", "false");
@@ -678,7 +754,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
           if (b.valid) fundnar++;
           b.takki.classList.add(b.valid ? "rett" : "misst");
           b.takki.append(ny("small", { textContent: b.rett }));
-          radir.push({ ok: !!b.valid, spurning: b.rett, svar: b.valid ? "" : `Þú fannst ekki villuna: ${b.rangt}` });
+          radir.push({ ok: !!b.valid, spurning: b.rett, svar: b.valid ? "" : `Þú fannst ekki villuna: ${b.rangt}. ${b.regla}` });
         } else if (b.valid) {
           otharfar++; b.takki.classList.add("rangt");
           radir.push({ ok: false, spurning: b.synt.replace(/[^\p{L}]/gu, ""), svar: "Þetta orð var rétt skrifað." });
@@ -686,10 +762,13 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       }
       stig += Math.max(0, fundnar - otharfar); af += villur;
       setja(skil, `Þú fannst ${fundnar} af ${villur} villum.` + (otharfar ? ` ${fjoldi(otharfar, "orð var", "orð voru")} rétt og kostuðu stig.` : ""), fundnar === villur && !otharfar);
+      const utskyra = bitar.filter(b => b.regla);
+      skyringar.replaceChildren(ny("b", { textContent: "Af hverju?" }), ny("ul", {}, ...utskyra.map(b => ny("li", {}, ny("b", { textContent: `${b.rangt} → ${b.rett}` }), ny("span", { textContent: b.regla })))));
+      skyringar.hidden = !utskyra.length;
       teljari.hidden = true; athuga.hidden = true; naest.hidden = false; naest.focus();
     }, "takki adal");
     telja();
-    skjar(el, ny("h3", { textContent: "Villuleit" }), p(`Í textanum eru ${villur} stafsetningarvillur. Smelltu á orðin sem eru vitlaus.`), texta, teljari, skil, takkarod(athuga, naest, takki("Hætta", byrjun)));
+    skjar(el, ny("h3", { textContent: "Villuleit" }), p(`Í textanum eru ${villur} stafsetningarvillur. Smelltu á orðin sem eru vitlaus.`), texta, teljari, skil, skyringar, takkarod(athuga, naest, takki("Hætta", byrjun)));
   }
   const lok = () => nidurstada(el, { lykill: LYKILL, hamur: NOFN[val], stig, af, radir, aftur: byrja, velja: byrjun });
   byrjun();
@@ -722,6 +801,14 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   skraHami("ordflokkar", stigin.map(s => s.nafn));
   const bert = o => o.replace(/[^\p{L}-]/gu, "");
   const nafnF = l => l.map(k => FLOKKAR[k][0]).join(" eða ");
+  // Útskýring: hvað einkennir rétta flokkinn og þann sem var valinn?
+  const stor = t => t[0].toLocaleUpperCase("is") + t.slice(1);
+  const skyra = (rett, k) => [...rett, k].map(f => `${stor(FLOKKAR[f][0])}: ${FLOKKAR[f][2]}`).join(" ");
+  const LISTI = Object.keys(FLOKKAR), lykillAf = n => LISTI.find(f => FLOKKAR[f][0] === n);
+  SPURNINGAR.push({ nafn: "Orðflokkar", pottur: () => stigin.flatMap(s => s.setningar).flatMap(s => s.filter(o => o.rett.length === 1).map(o => () => {
+    const rett = FLOKKAR[o.rett[0]][0], rong = stokka(["no", "lo", "so", "fn", "ao", "fs", "st", "to"].filter(f => f !== o.rett[0])).slice(0, 3).map(f => FLOKKAR[f][0]);
+    return { efst: "Orðflokkar", spurt: "Í hvaða orðflokki er merkta orðið?", haus: ny("h3", { className: "stafsetja setn" }, ...s.flatMap(q => [q === o ? ny("mark", { textContent: q.texti }) : q.texti, " "])), rett, kostir: stokka([rett, ...rong]), skyring: k => skyra(o.rett, lykillAf(k)), heilt: `${bert(o.texti)} – ${rett}` };
+  })) });
   let val = 0, stig, af, radir;
 
   function byrjun() {
@@ -744,6 +831,8 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
     if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: stigin[val].nafn, stig, af, radir, aftur: byrja, velja: byrjun });
     const ord = rod[nr].map(o => ({ ...o, valid: null })), skil = skilabod(), heil = ord.map(q => q.texti).join(" ");
     let nuna = 0;
+    const utsk = p("", "regla");
+    utsk.hidden = true;
     const naest = takki(nr + 1 < rod.length ? "Næsta setning" : "Sjá niðurstöðu", () => setning(rod, nr + 1, bord), "takki adal");
     naest.hidden = true;
     const hjalp = ny("dl", { className: "hjalp", hidden: true }, ...bord.map(k => ny("div", {}, ny("dt", { textContent: FLOKKAR[k][0] }), ny("dd", {}, FLOKKAR[k][2] + " ", ny("i", { textContent: "Dæmi: " + FLOKKAR[k][3] })))));
@@ -773,8 +862,9 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       o.takki.disabled = true; o.takki.removeAttribute("aria-pressed");
       o.takki.classList.add(ok ? "rett" : "rangt");
       o.merki.textContent = `${ok ? "✓" : "✗"} ${ok ? FLOKKAR[k][0] : nafnF(o.rett)}`;
-      if (!ok) radir.push({ ok, spurning: `${bert(o.texti)} – ${nafnF(o.rett)}`, svar: `Þú valdir ${FLOKKAR[k][0]}. Setningin: ${heil}` });
+      if (!ok) radir.push({ ok, spurning: `${bert(o.texti)} – ${nafnF(o.rett)}`, svar: `Þú valdir ${FLOKKAR[k][0]}. ${skyra(o.rett, k)} Setningin: ${heil}` });
       setja(skil, ok ? `Rétt! „${bert(o.texti)}“ er ${FLOKKAR[k][0]}.` : `Rangt. „${bert(o.texti)}“ er ${nafnF(o.rett)}.`, ok);
+      utsk.textContent = ok ? "" : skyra(o.rett, k); utsk.hidden = ok;
       const n = [...ord.keys()].map(i => (nuna + 1 + i) % ord.length).find(i => !ord[i].valid);
       if (n !== undefined) { nuna = n; syn(); framv.replaceChildren(stika(nr, rod.length, stig)); return; }
       const rettOrd = ord.filter(q => q.rett.includes(q.valid));
@@ -784,7 +874,83 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       litir.hidden = true; heiti.hidden = true; naest.hidden = false; naest.focus({ preventScroll: true });
     }
     syn();
-    skjar(el, framv, ny("h3", { textContent: "Greindu setninguna", className: "minni" }), ny("div", { className: "setning" }, ...ord.map(o => o.takki)), skil, heiti, litir, takkarod(naest, hjalpTakki, takki("Hætta", byrjun)), hjalp);
+    skjar(el, framv, ny("h3", { textContent: "Greindu setninguna", className: "minni" }), ny("div", { className: "setning" }, ...ord.map(o => o.takki)), skil, heiti, litir, utsk, takkarod(naest, hjalpTakki, takki("Hætta", byrjun)), hjalp);
+  }
+  byrjun();
+})();
+
+/* ==================== KEPPNI: TVEIR LEIKMENN ==================== */
+(() => {
+  const el = $("kpleikur"), LYKILL = "ordajol-keppni";
+  if (!SPURNINGAR.length) return skjar(el, p("Það vantar spurningar í möppuna efni."));
+  const ROD = ["Samheiti", "Stafsetning", "Orðflokkar", "Fallbeygingar"];
+  SPURNINGAR.sort((a, b) => ROD.indexOf(a.nafn) - ROD.indexOf(b.nafn));
+  const TEGUNDIR = ["Allt blandað", ...SPURNINGAR.map(s => s.nafn)], FJOLDI = [5, 10, 15];
+  let nofn = lesa(LYKILL, ["", ""]), tegund = 0, fj = 0, stig, hver, nr, fyrstur = 0, radir, spurningar;
+  if (!Array.isArray(nofn)) nofn = ["", ""];
+  const nafn = i => nofn[i] || `Leikmaður ${i + 1}`;
+
+  function byrjun() {
+    const reitur = i => {
+      const inn = ny("input", { type: "text", value: nofn[i] || "", placeholder: `Leikmaður ${i + 1}`, maxLength: 14, autocomplete: "off", spellcheck: false });
+      inn.addEventListener("input", () => { nofn[i] = inn.value.trim(); vista(LYKILL, nofn); });
+      inn.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); byrja(); } });
+      return ny("label", { className: `kpnafn kp${i}` }, ny("span", { textContent: `Leikmaður ${i + 1}` }), inn);
+    };
+    skjar(el, ny("h3", { textContent: "Hvor vinnur?" }), p("Þið spilið saman í sama tækinu og svarið til skiptis. Eitt stig fæst fyrir hvert rétt svar."),
+      ny("div", { className: "kpnofn" }, reitur(0), reitur(1)),
+      flipaval("Spurningar", TEGUNDIR, tegund, i => { tegund = i; }),
+      flipaval("Spurningar á mann", FJOLDI.map(String), fj, i => { fj = i; }),
+      takki("Byrja", byrja, "takki adal"));
+  }
+  function byrja() {
+    const flokkar = tegund ? [SPURNINGAR[tegund - 1]] : stokka(SPURNINGAR), pottar = flokkar.map(() => []);
+    // Báðir fá spurningu úr sama flokki í hverri umferð
+    spurningar = [];
+    for (let u = 0; u < FJOLDI[fj]; u++) for (let n = 0; n < 2; n++) {
+      const f = u % flokkar.length;
+      if (!pottar[f].length) pottar[f] = stokka(flokkar[f].pottur());
+      spurningar.push(pottar[f].pop());
+    }
+    stig = [0, 0]; nr = 0; radir = [[], []];
+    spurning();
+  }
+  function tafla(virkur) {
+    return ny("div", { className: "kptafla" }, ...[0, 1].map(i => ny("div", { className: `kp${i}` + (i === virkur ? " virkur" : "") },
+      ny("span", { textContent: nafn(i) }), ny("b", { textContent: stig[i] }))));
+  }
+  function spurning() {
+    if (nr >= spurningar.length) return lok();
+    hver = (nr + fyrstur) % 2;
+    const x = spurningar[nr](), skil = skilabod(), regla = p("", "regla"), bord = ny("div", { className: "kpbord" }, tafla(hver));
+    regla.hidden = true;
+    const naest = takki(nr + 1 < spurningar.length ? `${nafn(1 - hver)} á leik` : "Sjá hvor vann", () => { nr++; spurning(); }, "takki adal");
+    naest.hidden = true;
+    skjar(el, bord, ny("p", { className: `kphver kp${hver}`, textContent: `${nafn(hver)} á að svara` }),
+      ny("div", { className: "kpspurt" }, p(`${x.efst} · umferð ${Math.floor(nr / 2) + 1} af ${spurningar.length / 2}`, "smatt"), p(x.spurt, "spurnt"), x.haus),
+      svarval(x.kostir, x.rett, k => {
+        const ok = k === x.rett, eyda = x.haus.querySelector(".eyda"), utsk = x.skyring(k);
+        if (ok) stig[hver]++;
+        if (eyda) { eyda.textContent = x.rett; eyda.classList.add("fyllt"); }
+        bord.replaceChildren(tafla(hver));
+        radir[hver].push({ ok, heilt: x.heilt, svar: ok ? "" : `Svarað var: ${k}. ${utsk}` });
+        setja(skil, ok ? `Rétt! ${nafn(hver)} fær eitt stig.` : `Rétt svar er: ${x.rett}`, ok);
+        regla.textContent = ok ? "" : utsk; regla.hidden = ok || !utsk;
+        naest.hidden = false; naest.focus();
+      }), skil, regla, takkarod(naest, takki("Hætta", byrjun)));
+  }
+  function lok() {
+    const jafnt = stig[0] === stig[1], vann = stig[0] > stig[1] ? 0 : 1;
+    fyrstur = 1 - fyrstur; // hinn byrjar næst
+    const rong = [0, 1].flatMap(i => {
+      const l = radir[i].filter(r => !r.ok);
+      return l.length ? [ny("h4", { textContent: `Villur: ${nafn(i)}` }), ny("ul", { className: "yfirlit" }, ...l.map(r => ny("li", { className: "rangt" }, ny("span", { className: "merki", textContent: "✗" }), ny("div", {}, ny("b", { textContent: r.heilt }), ny("span", { textContent: r.svar })))))] : [];
+    });
+    skjar(el, ny("h3", { className: "kpsigur", textContent: jafnt ? "Jafntefli!" : `${nafn(vann)} vann! ★` }), tafla(jafnt ? -1 : vann),
+      p(jafnt ? "Þið eruð jafn góð í íslensku. Spilið aftur til að skera úr um þetta!" : `${nafn(1 - vann)} getur svarað fyrir sig í næsta leik.`),
+      takkarod(takki("Spila aftur", byrja, "takki adal"), takki("Breyta leiknum", byrjun)),
+      ...(rong.length ? [ny("div", { className: "fbtafla" }, ...rong)] : []));
+    gledi();
   }
   byrjun();
 })();

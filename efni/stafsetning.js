@@ -16,6 +16,8 @@
         Hún vill [singja|syngja] lag.
    •  Heil málsgrein í EINNI línu, með vitlausa orðinu fremst í
       hornklofanum og því rétta á eftir | strikinu.
+   •  Þú mátt bæta við reglu á eftir öðru | striki:
+        Hún vill [singja|syngja|Hér kemur regla.] lag.
 
    Ekki nota táknið ` (öfugt högg) og ekki eyða því sem er fremst
    og aftast.
@@ -112,9 +114,9 @@ eyjan _sland = Í / í ; Lönd eru sérnöfn og hafa stóran staf.
 vinur minn er _ani = D / d ; Þjóðaheiti eru skrifuð með stórum staf: Dani, Íslendingur.
 
 == Villuleit ==
-Á [Aðfangadag|aðfangadag] vaknaði Sóley snemma og leit út um gluggann. [Kvítur|Hvítur] snjór lá yfir öllu. Hún heyrði mömmu [singja|syngja] í eldhúsinu og fann [lyktinna|lyktina] af hangikjöti. „[Jeg|Ég] hlakka svo til kvöldsins,“ hugsaði hún.
-Jólasveinarnir búa hjá [grýlu|Grýlu] og Leppalúða uppi í fjöllum. Þeir koma til byggða einn af öðrum í [Desember|desember]. Stúfur er minnstur en Gluggagægir er alltaf að [kýkja|kíkja] inn um glugga. Kertasníkir kemur síðastur og vill fá [kjerti|kerti]. Börnin setja skó út í glugga á hverju [hvöldi|kvöldi].
-Hundurinn okkar heitir Kátur og er af [Íslensku|íslensku] kyni. Hann var bara lítill [kvolpur|hvolpur] þegar hann kom til okkar. Kátur elskar að leika sér í snjónum og [hleipur|hleypur] um allan garðinn. Eitt kvöldið faldi hann [skóin|skóinn] hans pabba. Pabbi [fjekk|fékk] skóinn ekki aftur fyrr en um vorið.
-Á [Laugardaginn|laugardaginn] fórum við fjölskyldan í sund. Sólin skein og [himininn|himinninn] var alveg heiður. Litla systir mín vildi bara [lyggja|liggja] í heita pottinum. „[Kvenær|Hvenær] förum við heim?“ spurði pabbi, en enginn [nenti|nennti] upp úr.
+Á [Aðfangadag|aðfangadag|Hátíðir eru skrifaðar með litlum staf: aðfangadagur, jóladagur.] vaknaði Sóley snemma og leit út um gluggann. [Kvítur|Hvítur|Ef enska orðið byrjar á wh er oft hv á íslensku: hvítur – white.] snjór lá yfir öllu. Hún heyrði mömmu [singja|syngja|y er skrifað þegar skylt orð hefur u: syngja ← sungu.] í eldhúsinu og fann [lyktinna|lyktina|Kvenkynsorð með greini hafa eitt n í þolfalli: lyktina, bókina.] af hangikjöti. „[Jeg|Ég|Í íslenskum orðum er nær alltaf skrifað é, þótt við heyrum je.] hlakka svo til kvöldsins,“ hugsaði hún.
+Jólasveinarnir búa hjá [grýlu|Grýlu|Grýla er sérnafn og hefur stóran staf.] og Leppalúða uppi í fjöllum. Þeir koma til byggða einn af öðrum í [Desember|desember|Mánuðir eru skrifaðir með litlum staf.]. Stúfur er minnstur en Gluggagægir er alltaf að [kýkja|kíkja|Ekkert skylt orð hefur u, o eða jú, svo hér er í.] inn um glugga. Kertasníkir kemur síðastur og vill fá [kjerti|kerti|Á eftir k og g er skrifað e en ekki je, þótt við heyrum j: kerti, gefa.]. Börnin setja skó út í glugga á hverju [hvöldi|kvöldi|kvöld er skrifað með kv. Eldri mynd orðsins er kveld.].
+Hundurinn okkar heitir Kátur og er af [Íslensku|íslensku|Lýsingarorð af löndum eru skrifuð með litlum staf: íslenskur, danskur.] kyni. Hann var bara lítill [kvolpur|hvolpur|hvolpur er skrifað með hv.] þegar hann kom til okkar. Kátur elskar að leika sér í snjónum og [hleipur|hleypur|ey er skrifað þegar skylt orð hefur au: hleypur ← hlaupa.] um allan garðinn. Eitt kvöldið faldi hann [skóin|skóinn|Karlkynsorð með greini hafa nn í þolfalli eintölu: um skóinn.] hans pabba. Pabbi [fjekk|fékk|Þátíðin af fá er skrifuð með é: fékk.] skóinn ekki aftur fyrr en um vorið.
+Á [Laugardaginn|laugardaginn|Vikudagar eru skrifaðir með litlum staf.] fórum við fjölskyldan í sund. Sólin skein og [himininn|himinninn|Nefnifallið er himinn með nn. Svo bætist greinirinn við: himinn + inn.] var alveg heiður. Litla systir mín vildi bara [lyggja|liggja|Ekkert skylt orð hefur u, o eða jú, svo hér er i: liggja – lá – legið.] í heita pottinum. „[Kvenær|Hvenær|Spurnarorð byrja á hv: hvar, hver, hvað, hvenær.] förum við heim?“ spurði pabbi, en enginn [nenti|nennti|nennti er þátíðin af nenna, sem er með nn.] upp úr.
 
 `;

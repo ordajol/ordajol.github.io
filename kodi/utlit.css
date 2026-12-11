@@ -504,3 +504,52 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 #stjornulisti ul li{border:0;padding:.1rem 0}
 #stjornulisti ul .fjoldi{font-size:1rem}
 @media(max-width:720px){.stjornumerki{right:-.15rem;top:-.5rem;font-size:.75rem;padding:.1rem .4rem}}
+
+/* ---- útskýringar ---- */
+.skyringar ul{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.5rem}
+.skyringar li b,.skyringar li span{display:block;line-height:1.35}
+.skyringar li b{color:var(--graent)}
+
+/* ---- keppni: tveir leikmenn ---- */
+[data-sida=keppni] .sida[data-sida=keppni]{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:0 .6rem 1.6rem}
+[data-sida=keppni] .haus{width:min(100%,50rem)}
+:root[data-sida=keppni],[data-sida=keppni] body{background-color:#10123f}
+[data-sida=keppni] body{background-image:radial-gradient(120% 80% at 50% 30%,#343a9c 0,#23276f 50%,#10123f 100%)}
+[data-sida=keppni] .stjornutakki.ihaus{display:none}
+[data-sida=keppni] .fb .takki.adal{background:#23276f;border-color:#23276f}[data-sida=keppni] .fb .takki.adal:hover{background:#343a9c}
+.keppnitakki{position:fixed;z-index:33;top:calc(.8rem + env(safe-area-inset-top));left:.8rem;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.2rem .9rem;border:0;border-radius:99px;background:#12143f;color:#fff;font-weight:700;font-size:1.05rem;transition:opacity .4s}
+.keppnitakki:hover{background:#262a6b}
+.opnar .keppnitakki{opacity:0;pointer-events:none}
+.keppnitakki svg{width:1.5rem;height:1.5rem;fill:none;stroke:var(--gull);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kp0{--k:#a51f2b}.kp1{--k:#14694a}
+.kpnofn{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.kpnafn span{display:block;font-weight:700;color:var(--k)}
+.kpnafn input,#skjalnafn{width:100%;min-width:0;font:inherit;font-size:1.15rem;padding:.5rem .7rem;border:2px solid var(--k,#8a87a6);border-radius:6px;background:#fff;color:var(--blek)}
+.kpbord{width:100%}
+.kptafla{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:100%}
+.kptafla>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .9rem;border:2px solid var(--k);border-radius:8px;color:var(--k);min-width:0}
+.kptafla span{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kptafla b{font-size:1.8rem;line-height:1.2}
+.kptafla .virkur{background:var(--k);color:#fff}
+.kphver{font-weight:700;font-size:1.25rem;color:var(--k)}
+.kpspurt{width:100%}.kpspurt>*{margin:0}
+.fb h3.stafsetja.setn{font-size:clamp(1.4rem,5.5vw,1.9rem);font-weight:500}
+.setn mark{background:#ffe08a;color:inherit;font-weight:800;padding:0 .2em;border-radius:4px}
+.fb h3.kpsigur{font-size:clamp(2.2rem,9vw,3.2rem);overflow-wrap:anywhere}
+
+/* ---- viðurkenningarskjal ---- */
+.skjalbord{margin:1rem 0 0;padding:.8rem 1rem;border-radius:6px;background:#f6ebc9}
+.skjalbord p{margin:0 0 .6rem}
+.skjalbord .takki.adal:disabled{opacity:.5}
+#skjalgluggi{position:fixed;width:min(46rem,calc(100vw - 1.5rem))}
+#skjalgluggi[open]{padding:1.4rem clamp(1rem,4vw,2rem) 1.5rem}
+#skjalgluggi label{display:block;margin:.7rem 0 .2rem;font-weight:700}
+#skjalstrigi{display:block;width:100%;height:auto;margin-top:1rem;box-shadow:0 4px 18px #0004}
+#prentblad{display:none}
+@media print{
+  .prenta,.prenta body{background:#fff!important;height:auto!important;min-height:0!important;padding:0!important;display:block!important;overflow:visible!important}
+  .prenta body>*:not(#prentblad){display:none!important}
+  .prenta #prentblad{display:block}
+  #prentskjal{display:block;width:100%;max-height:190mm;object-fit:contain}
+}
+.yfirlit .merki{flex:none}

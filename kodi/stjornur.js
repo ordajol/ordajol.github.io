@@ -67,6 +67,7 @@ function syna() {
     if (adur !== null && s > adur) { t.classList.remove("nystjarna"); void t.offsetWidth; t.classList.add("nystjarna"); }
   }
   adur = s;
+  document.dispatchEvent(new Event("ordajol-stjornur"));
   for (const [k, m] of Object.entries(merki)) {
     const d = dagar();
     const [n, af] = k === "dagatal" ? [d.stig, d.alls] : [allar(k), mestI(k)];
@@ -117,6 +118,6 @@ function gefa(leikur, n, hamur) {
   return `${mynd(n)} Þú fékkst ${ord(n)}!` + (n <= fyrra && fyrra < MEST ? ` Best áður: ${fyrra}.` : "");
 }
 try { if (!opna(LYKILL)) localStorage.setItem(LYKILL, JSON.stringify(safn)); } catch {}
-window.stjornukerfi = { gefa, hlutfall, krossgata, ordla, mynd, syna, skra, fjoldi: i };
+window.stjornukerfi = { gefa, hlutfall, krossgata, ordla, mynd, syna, skra, fjoldi: i, stada: () => ({ samtals: samtals(), alls: alls() }) };
 syna();
 })();
