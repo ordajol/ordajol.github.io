@@ -407,9 +407,10 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 .sveinn{flex:none;width:var(--b);padding:1rem 1.3rem 1.2rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;scroll-snap-align:center;border-radius:10px;opacity:.5;transform:scale(.88);transition:opacity .3s,transform .3s;cursor:pointer}
 .sveinn.midja{opacity:1;transform:none;cursor:default}
 .sveinn>*{margin:0}
-.sveinn img{height:clamp(8.5rem,calc(100dvh - 29rem),17rem);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;user-select:none;-webkit-user-select:none}
+.sveinn img{height:clamp(8.5rem,calc(100dvh - 29rem),17rem);max-width:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.04);user-select:none;-webkit-user-select:none}
 .sveinn h3{font:400 clamp(1.8rem,7vw,2.3rem)/1.15 var(--titill)}
 .visa{white-space:pre-line;width:100%;font-size:1.25rem;font-style:italic;line-height:1.4;border-top:1.5px solid var(--lina);padding-top:.6rem;margin-top:.2rem!important}
+.sveinn .eftir{font-size:1rem;color:#4b4a6b}
 .komid{font-weight:700;color:var(--raudur)}
 .sveinnor{position:absolute;z-index:2;top:50%;width:3.3rem;height:3.3rem;margin-top:-1.65rem;padding:.75rem;border:0;border-radius:50%;background:var(--gull);color:#3a1206;box-shadow:0 4px 18px #0007}
 .sveinnor svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}

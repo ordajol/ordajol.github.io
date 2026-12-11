@@ -773,7 +773,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
 (() => {
   const el = $("sveinalisti"), fyrri = $("sveinnfyrri"), naesti = $("sveinnnaesti"), teljari = $("sveinnteljari");
   if (typeof JOLASVEINAR === "undefined") { el.append(p("Villa í skránni jolasveinar-efni.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann.", "villa")); return; }
-  const idag = new Date(), spjold = [];
+  const idag = new Date(), spjold = [], eftir = typeof VISUR_EFTIR === "string" ? VISUR_EFTIR.trim() : "";
   let nuna = 0, bida;
   efni(JOLASVEINAR).forEach((s, i) => {
     const a = {}, visa = [];
@@ -783,7 +783,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
       ...(a.mynd ? [ny("img", { src: a.mynd, alt: s.nafn, draggable: false })] : []),
       ny("h3", { textContent: s.nafn }),
       p(kom ? "Kom í nótt! ★" : a.dagur ? `Kemur ${a.dagur}. desember` : `${i + 1}. jólasveinninn`, kom ? "komid" : "smatt"),
-      ...(visa.length ? [p(visa.join("\n"), "visa")] : a.um ? [p(a.um)] : []));
+      ...(visa.length ? [p(visa.join("\n"), "visa"), ...(eftir ? [p("– " + eftir, "eftir")] : [])] : a.um ? [p(a.um)] : []));
     spjald.addEventListener("click", () => { if (i !== nuna) fara(i); });
     spjold.push(spjald);
     el.append(spjald);

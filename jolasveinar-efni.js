@@ -12,6 +12,9 @@
    •  Ekki nota táknið ` (öfugt högg) og ekki eyða því sem er
       fremst og aftast.
    ============================================================ */
+// Nafn höfundarins sem birtist undir hverri vísu (tómt = ekkert nafn)
+const VISUR_EFTIR = "";
+
 const JOLASVEINAR = String.raw`
 
 == Stekkjastaur ==
