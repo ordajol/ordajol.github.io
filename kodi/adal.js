@@ -112,10 +112,12 @@ function uppfaera(nyr) {
     b.classList.toggle("leystur", buid(d));
     b.classList.toggle("halft", synt(d));
     b.classList.toggle("gamall", buid(d) && d !== nyr);
-    b.setAttribute("aria-label", `Gluggi ${d}, ` + (leystur(d) ? "leystur" : synt(d) ? "hálft stig" : opinn(d) ? "opinn" : laestur(d) ? "læstur" : "lokaður"));
+    b.setAttribute("aria-label", `Gluggi ${d}, ` + (leystur(d) ? "leystur" : synt(d) ? "hálf stjarna" : opinn(d) ? "opinn" : laestur(d) ? "læstur" : "lokaður"));
   }
   const stig = DAGAR.filter(leystur).length + DAGAR.filter(synt).length / 2;
-  $("teljari").innerHTML = `<b>${String(stig).replace(".", ",")}</b> / ${DAGAR.length} stig`;
+  $("teljari").innerHTML = `<b>${String(stig).replace(".", ",")}</b> / ${DAGAR.length} <span class="bara-lesari">stjörnur</span>`;
+  window.dagatalStig = { stig, alls: DAGAR.length };
+  window.stjornukerfi?.syna();
 }
 
 /* ---------- Myndin: ljósmynd ef hún er valin í stillingum, annars teikningin ---------- */
@@ -234,7 +236,7 @@ function synaSpjald(d) {
   }
   if (synt(d) && eydur.length) {
     eydur.forEach(e => { e.inn.value = e.svor[0]; setjaStodu(e, "synt"); });
-    skilabod(["visb", "Svarið var sýnt. Þú fékkst hálft stig."]);
+    skilabod(["visb", "Svarið var sýnt. Þú fékkst hálfa stjörnu."]);
   }
   spjald.showModal();
   spjald.scrollTop = 0;
@@ -257,7 +259,7 @@ $("form").addEventListener("submit", ev => {
   if (rettar === eydur.length) {
     stada.leystir.push(dagur); vista(); uppfaera(dagur);
     $("takkar").hidden = true;
-    skilabod(["gott", DAGAR.every(buid) ? "Rétt! Þú hefur klárað öll ljóðin. Gleðileg jól! ★" : "Rétt! Þú færð eitt stig og gyllta stjörnu. ★"]);
+    skilabod(["gott", DAGAR.every(buid) ? "Rétt! Þú hefur klárað öll ljóðin. Gleðileg jól! ★" : "Rétt! Þú færð eina stjörnu. ★"]);
     $("ljodtitill").focus();
     return;
   }
@@ -282,7 +284,7 @@ $("syna").addEventListener("click", () => {
   eydur.forEach(e => { if (!e.rett) { e.inn.value = e.svor[0]; setjaStodu(e, "synt"); } });
   $("takkar").hidden = true;
   stada.synd.push(dagur); vista(); uppfaera(dagur);
-  skilabod(["visb", "Hér er svarið. Þú færð hálft stig." + (DAGAR.every(buid) ? " Nú hefurðu klárað öll ljóðin. Gleðileg jól!" : "")]);
+  skilabod(["visb", "Hér er svarið. Þú færð hálfa stjörnu." + (DAGAR.every(buid) ? " Nú hefurðu klárað öll ljóðin. Gleðileg jól!" : "")]);
   $("ljodtitill").focus();
 });
 

@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="kodi/utlit.css?v=33">
+<link rel="stylesheet" href="kodi/utlit.css?v=34">
 <script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|jolasveinar|fallbeyging|samheiti|stafsetning|ordflokkar)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
 <link rel="preload" as="image" href="arineldur/arineldur.jpg">
 </head>
 <body>
 <section class="forsida" id="forsida" aria-labelledby="forsidutitill">
   <div class="hurdir" aria-hidden="true"><div class="vaengur vinstri"></div><div class="vaengur haegri"></div></div>
+  <button type="button" class="stjornutakki aforsidu"><span aria-hidden="true">★</span> <b>0</b></button>
   <div class="forsida-efni">
     <p style='position:relative;top:-.1cm;margin:max(0px,calc((620px - 100vh)*.4)) 0 0;font:400 calc(clamp(1.05rem,4.6vw,2.8rem) + 2pt)/1.1 var(--titill);text-shadow:0 2px 20px #050a26'>Íslensk</p><h1 id='forsidutitill'>Orðajól</h1>
     <blockquote>
@@ -43,6 +44,8 @@
   <button type="button" class="heim" id="heim" aria-label="Aftur á forsíðu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <h2 class="titill" id="sidutitill" tabindex="-1">Ljóðadagatal</h2>
   <p class="teljari" id="teljari" aria-live="polite"></p>
+  <p class="kgklukka" id="kgklukka"></p>
+  <button type="button" class="stjornutakki ihaus"><span aria-hidden="true">★</span> <b>0</b></button>
   <button type="button" class="eldhljod" id="eldhljod" aria-label="Slökkva á arinhljóði"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="bylgja" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="kross" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
   <button type="button" class="hnappur-haus" id="nullstilla" aria-label="Byrja upp á nýtt"><span>Byrja upp á nýtt</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 3.5v4.3h4.3"/></svg></button>
 </header>
@@ -149,6 +152,7 @@
   </form>
   <div class="blad fb" id="fbend" hidden>
     <h3 id="fbendtitill"></h3>
+    <p class="stjornulina" id="fbstjornur"></p>
     <p id="fbendtexti"></p>
     <div class="leiktakkar">
       <button type="button" class="takki adal" id="fbaftur">Spila aftur</button>
@@ -175,27 +179,36 @@
     <div class="takkar" id="takkar">
       <button type="submit" class="adal">Athuga</button>
       <button type="button" id="visbending">Vísbending</button>
-      <button type="button" id="syna">Sýna svar (½ stig)</button>
+      <button type="button" id="syna">Sýna svar (½ stjarna)</button>
     </div>
   </form>
 </dialog>
 
 <dialog class="spjald litid" id="stadfesta" aria-labelledby="stadfesta-titill">
   <h2 id="stadfesta-titill">Byrja upp á nýtt?</h2>
-  <p>Allir gluggar lokast og öll stig hverfa.</p>
+  <p>Allir gluggar lokast og stjörnurnar úr dagatalinu hverfa.</p>
   <div class="takkar">
     <button type="button" class="adal" id="ja">Já, loka öllum gluggum</button>
     <button type="button" id="nei">Hætta við</button>
   </div>
 </dialog>
 
+<dialog class="spjald litid" id="stjornugluggi" aria-labelledby="stjornutitill">
+  <button type="button" class="loka" id="stjornuloka" aria-label="Loka glugga"><span aria-hidden="true">×</span></button>
+  <h2 id="stjornutitill">Stjörnurnar mínar</h2>
+  <p class="stjornusamtals">★ <b id="stjornusamtals"></b></p>
+  <div class="fbrond"><i id="stjornurond"></i></div>
+  <ul id="stjornulisti"></ul>
+</dialog>
+
 <canvas id="snjor" aria-hidden="true"></canvas>
 
-<script>for(const f of["efni/stillingar","efni/ljod","kodi/sukkuladimolar","efni/ordla","efni/smasogur","efni/krossgata","efni/jolasveinar","efni/fallbeygingar","efni/samheiti","efni/stafsetning","efni/ordflokkar","efni/tonlist"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
-<script src="kodi/adal.js?v=27"></script>
+<script>for(const f of["efni/stillingar","efni/ljod","kodi/sukkuladimolar","efni/ordla","efni/smasogur","efni/krossgata","efni/jolasveinar","efni/fallbeygingar","efni/samheiti","efni/stafsetning","efni/ordflokkar","efni/stjornur","efni/tonlist"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
+<script src="kodi/adal.js?v=28"></script>
+<script src="kodi/stjornur.js?v=1"></script>
 <script src="kodi/ordalisti.js?v=7"></script>
-<script src="kodi/ordla.js?v=7"></script>
-<script src="kodi/leikir.js?v=25"></script>
+<script src="kodi/ordla.js?v=8"></script>
+<script src="kodi/leikir.js?v=26"></script>
 <script src="kodi/tonlist.js?v=18"></script>
 <script src="kodi/arineldur.js?v=7"></script>
 </body>

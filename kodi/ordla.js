@@ -91,7 +91,7 @@ function giska() {
   upptekinn = true;
   setTimeout(() => {
     upptekinn = false;
-    skilabod(vann ? `Rétt! Orðið var „${l.ord}“. Vel gert!`
+    skilabod(vann ? `Rétt! Orðið var „${l.ord}“. ${window.stjornukerfi ? stjornukerfi.gefa("ordaleikur", stjornukerfi.ordla(l.agisk.length)) : "Vel gert!"}`
       : buid() ? `Orðið var „${l.ord}“. Gengur betur næst!`
       : [...a].map((s, i) => s.toLocaleUpperCase("is") + " " + LYSING[dæma(a)[i]]).join(", ") + ".");
     $("ordsvar").classList.toggle("bara-lesid", !buid());

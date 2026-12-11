@@ -15,6 +15,7 @@ Vefsíðan: https://ordajol.github.io/
 | [samheiti.js](efni/samheiti.js) | Samheiti og andheiti |
 | [stafsetning.js](efni/stafsetning.js) | Stafsetningarorðin |
 | [ordflokkar.js](efni/ordflokkar.js) | Setningar í orðflokkagreiningu |
+| [stjornur.js](efni/stjornur.js) | Hvað þarf til að fá stjörnur |
 | [tonlist.js](efni/tonlist.js) | Jólalögin |
 | [stillingar.js](efni/stillingar.js) | Titlar, tilvitnun og gluggar |
 

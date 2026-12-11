@@ -4,7 +4,7 @@
 "use strict";
 const $ = id => document.getElementById(id), rot = document.documentElement;
 const rolegt = matchMedia("(prefers-reduced-motion: reduce)");
-const virk = sida => rot.dataset.sida === sida && !rot.classList.contains("heima") && !document.hidden;
+const virk = sida => rot.dataset.sida === sida && !rot.classList.contains("heima") && !document.hidden && !document.querySelector("dialog[open]");
 const lesa = (k, annars) => { try { return JSON.parse(localStorage.getItem(k)) ?? annars; } catch { return annars; } };
 const vista = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const ny = (tag, eig = {}, ...born) => { const e = Object.assign(document.createElement(tag), eig); e.append(...born); return e; };
@@ -14,6 +14,7 @@ const timi = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const lag = s => s.normalize("NFC").toLocaleLowerCase("is");
 const hreinsa = s => lag(s).replace(/[^\p{L}]/gu, "");
 const fjoldi = (n, et, ft) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? et : ft}`;
+const gefa = (leikur, stig, af) => window.stjornukerfi ? stjornukerfi.gefa(leikur, stjornukerfi.hlutfall(stig, af)) : "";
 const villa = (id, t) => { $(id).textContent = t; $(id).hidden = false; };
 const syna = (id, t, flokkur = "") => { $(id).textContent = t; $(id).className = "leikskilabod " + flokkur; };
 
@@ -121,7 +122,7 @@ function lyklabord(stadur, stafur, eyda) {
 
   function nyGata() {
     const r = rada();
-    g = { ord: r.ord, b: r.b, h: r.h, stafir: {}, synt: [], hjalp: false, buin: false };
+    g = { ord: r.ord, b: r.b, h: r.h, sek: 0, stafir: {}, synt: [], hjalp: false, buin: false };
     geyma(); teikna();
   }
 
@@ -172,7 +173,16 @@ function lyklabord(stadur, stafur, eyda) {
     velja(reitir.get(ord[0].reitir[0]), ord[0].l, false);
     stada();
   }
+  function klukkan() {
+    $("kgklukka").replaceChildren(timi(g.sek || 0), " ", ny("span", { textContent: window.stjornukerfi && !g.buin ? stjornukerfi.mynd(stjornukerfi.krossgata(g.sek || 0, g.hjalp)) : "" }));
+  }
+  setInterval(() => {
+    if (g.buin || !virk("krossgata")) return;
+    g.sek = (g.sek || 0) + 1; klukkan();
+    if (g.sek % 5 === 0) geyma();
+  }, 1000);
   function stada() {
+    klukkan();
     for (const w of ord) w.takki.classList.toggle("fyllt", w.reitir.every(k => g.stafir[k]));
     for (const id of ["kgathuga", "kgstaf", "kglausn"]) $(id).disabled = g.buin;
     $("kgskor").textContent = `Leystar krossgátur: ${tolfraedi.leystar}` + (tolfraedi.anHjalpar ? `, þar af ${tolfraedi.anHjalpar} án hjálpar` : "");
@@ -238,7 +248,9 @@ function lyklabord(stadur, stafur, eyda) {
     g.buin = true; geyma();
     tolfraedi.leystar++; if (!g.hjalp) tolfraedi.anHjalpar++;
     vista(LYKILL + "-skor", tolfraedi); stada();
-    syna("kgskilabod", g.hjalp ? "Rétt! Þú kláraðir krossgátuna. ★" : "Frábært! Þú leystir krossgátuna án hjálpar. ★", "gott");
+    // Ef meira en helmingur reitanna var sýndur fæst engin stjarna
+    const stjornur = window.stjornukerfi && g.synt.length * 2 <= reitir.size ? " " + stjornukerfi.gefa("krossgata", stjornukerfi.krossgata(g.sek || 0, g.hjalp)) : "";
+    syna("kgskilabod", `${g.hjalp ? "Rétt!" : "Frábært!"} Þú kláraðir krossgátuna á ${timi(g.sek || 0)}.${stjornur}`, "gott");
     gledi();
     return true;
   }
@@ -398,6 +410,7 @@ function lyklabord(stadur, stafur, eyda) {
     vista(LYKILL, met);
     const metid = samtals > 0 && (!fyrra || samtals > fyrra.stig);
     $("fbendtitill").textContent = `${samtals} af ${hamark} stigum`;
+    $("fbstjornur").textContent = gefa("fallbeyging", samtals, hamark);
     $("fbendtexti").textContent = samtals === hamark ? "Allt rétt. Þú kannt þetta utan að! ★" : metid ? "Þetta er besta skorið þitt hingað til! ★" : "Vel gert. Reyndu aftur og bættu skorið!";
     tafla("fbendtafla", x);
     skjar("fbend"); $("fbaftur").focus();
@@ -462,7 +475,7 @@ function nidurstada(el, { lykill, hamur, stig, af, radir, aftur, velja }) {
     ny("div", {}, ny("b", { textContent: r.spurning }), ny("span", { textContent: r.svar })));
   const rong = radir.filter(r => !r.ok), rett = radir.filter(r => r.ok);
   const hluti = (heiti, l) => l.length ? [ny("h4", { textContent: heiti }), ny("ul", { className: "yfirlit" }, ...l.map(rod))] : [];
-  skjar(el, ny("h3", { textContent: `${stig} af ${af} stigum` }),
+  skjar(el, ny("h3", { textContent: `${stig} af ${af} stigum` }), p(gefa(el.parentElement.dataset.sida, stig, af), "stjornulina"),
     p(stig === af ? "Allt rétt. Þú kannt þetta utan að! ★" : nytt ? "Þetta er besta skorið þitt hingað til! ★" : `Vel gert! ${metid(lykill, hamur)}`),
     takkarod(takki("Spila aftur", aftur, "takki adal"), takki("Velja annað", velja)),
     ny("div", { className: "fbtafla" }, ...hluti("Röng svör", rong), ...hluti("Rétt svör", rett)));
