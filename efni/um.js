@@ -26,7 +26,7 @@ Orðajól er lokaverkefni okkar í íslensku. Við vildum búa til vefsíðu þa
 Þegar svar er rangt útskýrir leikurinn af hverju, svo að maður lærir af villunum. Tveir geta líka keppt á móti hvor öðrum.
 
 == Höfundar ==
-Ívar Örn Ketilsson og Tómas Karl Müller. Ljóðin í dagatalinu eru eftir okkur. Við fengum hjálp frá gervigreindinni Claude við forritunina.
+Ívar Örn Ketilsson og Tómas Karl Müller. Ljóðin í dagatalinu, smásögurnar og fleiri orð í verkefninu eru frá okkur. Við fengum hjálp frá gervigreindinni Claude við forritunina og smá hugmyndarvinnu.
 
 == Heimildir ==
 • Beygingarlýsing íslensks nútímamáls (BÍN), Stofnun Árna Magnússonar í íslenskum fræðum. Leyfi: CC BY-SA 4.0. https://bin.arnastofnun.is
