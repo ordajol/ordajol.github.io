@@ -897,7 +897,15 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
     return { nafn: s.nafn, ord: ord.filter(w => { const ok = TIDIR.every(t => w[t] && w[t].length === 6 && w[t].every(f => f.length)); if (!ok) gallar.push(w.sogn); return ok; }) };
   }).filter(s => s.ord.length);
   if (!stigin.length) return skjar(el, p("Það vantar sagnir í skrána efni/sagnbeygingar.js."));
-  skraHami("sagnbeyging", stigin.map(s => s.nafn));
+  // Þrjár stjörnur fyrir hverja tíð á hverju stigi, t.d. „Létt nútíð“, „Létt þátíð“, „Létt bæði“.
+  const TIDAVAL = ["nútíð", "þátíð", "bæði"], hamur = (v, t) => `${stigin[v].nafn} ${TIDAVAL[t]}`;
+  { // eldri skor (bara „Létt“ o.s.frv.) teljast með „bæði“
+    const gamalt = lesa(LYKILL, {});
+    let breytt = false;
+    for (const s of stigin) if (gamalt[s.nafn]) { const n = `${s.nafn} bæði`; if (!gamalt[n]) gamalt[n] = gamalt[s.nafn]; delete gamalt[s.nafn]; breytt = true; }
+    if (breytt) vista(LYKILL, gamalt);
+  }
+  skraHami("sagnbeyging", stigin.flatMap((s, v) => TIDAVAL.map((_, t) => hamur(v, t))));
 
   /* Útskýringar á röngum svörum */
   const einfalt = t => lag(t).replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").normalize("NFD").replace(/\p{M}/gu, "");
@@ -932,17 +940,17 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   let val = 0, tid = 2, stig, af, radir;
   function byrjun() {
     const met = p("");
-    const uppf = () => { met.textContent = metid(LYKILL, stigin[val].nafn); };
+    const uppf = () => { met.textContent = metid(LYKILL, hamur(val, tid)); };
     uppf();
     skjar(el, ny("h3", { textContent: "Kanntu að beygja sagnir?" }), p("Skrifaðu sögnina með öllum persónufornöfnunum. Þú færð eitt stig fyrir hvern réttan reit."),
       flipaval("Stig", stigin.map(s => s.nafn), val, i => { val = i; uppf(); }),
-      flipaval("Tíð", ["Nútíð", "Þátíð", "Bæði"], tid, i => { tid = i; }),
+      flipaval("Tíð", ["Nútíð", "Þátíð", "Bæði"], tid, i => { tid = i; uppf(); }),
       met, takki("Byrja", byrja, "takki adal"),
       ...(gallar.length ? [p(`Þessar sagnir vantar einhverja mynd í efni/sagnbeygingar.js: ${gallar.join(", ")}`, "regla")] : []));
   }
   function byrja() { stig = 0; af = 0; radir = []; spurning(stokka(stigin[val].ord).slice(0, FJ), 0); }
   function spurning(rod, nr) {
-    if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: stigin[val].nafn, stig, af, radir, aftur: byrja, velja: byrjun });
+    if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: hamur(val, tid), stig, af, radir, aftur: byrja, velja: byrjun });
     const w = rod[nr], t = tid === 2 ? slembi(2) : tid;
     const reitir = PERS.map((nafn, i) => {
       const inn = ny("input", { type: "text", autocomplete: "off", spellcheck: false });
