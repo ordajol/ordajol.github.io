@@ -462,3 +462,8 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 
 .visnalinkur{display:inline-flex;align-items:center;margin:.3rem 0 .4rem;min-height:2.75rem;text-decoration:none}
 .sveinn img{height:clamp(7rem,calc(100dvh - 33rem),17rem)}
+
+/* Myndbandið af arineldinum fyllir allan bakgrunninn þegar það er farið af stað */
+.eldmynd{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s}
+.eldmynd.synd{opacity:1}
+.eldmynd iframe{position:absolute;left:50%;top:50%;width:max(100vw,calc((100dvh - 3.5rem)*16/9));height:max(calc(100dvh - 3.5rem),56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
