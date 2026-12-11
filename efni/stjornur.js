@@ -28,4 +28,4 @@ const STJORNUR_PROSENT = {
 
 // Viðurkenningarskjalið: hve margar stjörnur þarf til að fá það
 // 0 = allar stjörnurnar. Settu t.d. 1 til að sýna skjalið í kynningu.
-const STJORNUR_SKJAL = 20;
+const STJORNUR_SKJAL = 1;
