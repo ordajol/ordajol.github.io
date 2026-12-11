@@ -795,15 +795,28 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   if (typeof JOLASVEINAR === "undefined") { el.append(p("Villa í skránni efni/jolasveinar.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann.", "villa")); return; }
   const idag = new Date(), spjold = [], eftir = typeof VISUR_EFTIR === "string" ? VISUR_EFTIR.trim() : "";
   let nuna = 0, bida;
-  efni(JOLASVEINAR).forEach((s, i) => {
+  // Auð lína í skránni skiptir vísunni í erindi
+  const sveinar = [];
+  for (const l of JOLASVEINAR.normalize("NFC").split(/\r?\n/)) {
+    const t = l.trim(), m = t.match(/^==+\s*(.+?)\s*==+$/);
+    if (m) sveinar.push({ nafn: m[1], linur: [] });
+    else if (sveinar.length) sveinar.at(-1).linur.push(t);
+  }
+  sveinar.forEach((s, i) => {
     const a = {}, visa = [];
-    for (const l of s.linur) { const m = l.match(/^(dagur|mynd|um)\s*:\s*(.+)$/i); if (m) a[lag(m[1])] = m[2]; else visa.push(l); }
+    for (const l of s.linur) {
+      const m = l.match(/^(dagur|mynd|um|vísur|vísa)\s*:\s*(.*)$/i);
+      if (!m) visa.push(l);
+      else if (/^vís/i.test(m[1])) { if (m[2]) visa.push(m[2]); }
+      else if (m[2]) a[lag(m[1])] = m[2];
+    }
+    const erindi = visa.join("\n").split(/\n{2,}/).map(e => e.trim()).filter(Boolean);
     const kom = idag.getMonth() === 11 && idag.getDate() === +a.dagur;
     const spjald = ny("article", { className: "blad sveinn" + (kom ? " idag" : "") },
       ...(a.mynd ? [ny("img", { src: "myndir/jolasveinar/" + a.mynd, alt: s.nafn, draggable: false })] : []),
       ny("h3", { textContent: s.nafn }),
       p(kom ? "Kom í nótt! ★" : a.dagur ? `Kemur ${a.dagur}. desember` : `${i + 1}. jólasveinninn`, kom ? "komid" : "smatt"),
-      ...(visa.length ? [p(visa.join("\n"), "visa"), ...(eftir ? [p("– " + eftir, "eftir")] : [])] : a.um ? [p(a.um)] : []));
+      ...(erindi.length ? [ny("div", { className: "visur" }, ny("b", { textContent: erindi.length > 1 ? "Vísur:" : "Vísa:" }), ...erindi.map(e => p(e, "visa"))), ...(eftir ? [p("– " + eftir, "eftir")] : [])] : a.um ? [p(a.um)] : []));
     spjald.addEventListener("click", () => { if (i !== nuna) fara(i); });
     spjold.push(spjald);
     el.append(spjald);

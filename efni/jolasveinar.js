@@ -5,9 +5,11 @@
         == Nafn ==
         Dagur: 12            (desemberdagurinn sem hann kemur)
         Mynd: sveinn-1.jpg   (nafn á myndaskrá)
-        Um: Ein setning um hann.
+        Vísur:
         Fyrsta lína vísunnar
         Önnur lína vísunnar ...
+
+        Auð lína býr til nýtt erindi.
 
    •  Ekki nota táknið ` (öfugt högg) og ekki eyða því sem er
       fremst og aftast.
@@ -20,7 +22,7 @@ const JOLASVEINAR = String.raw`
 == Stekkjastaur ==
 Dagur: 12
 Mynd: sveinn-1.jpg
-Um: 
+Vísur:
 Stekkjarstaur kom fyrstur,
 stinnur eins og tré.
 Hann laumaðist í fjárhúsin
@@ -34,7 +36,7 @@ Hann vildi sjúga ærnar,
 == Giljagaur ==
 Dagur: 13
 Mynd: sveinn-2.jpg
-Um: 
+Vísur:
 Giljagaur var annar,
 með gráa hausinn sinn.
 – Hann skreið ofan úr gili
@@ -49,7 +51,7 @@ við fjósamanninn tal.
 == Stúfur ==
 Dagur: 14
 Mynd: sveinn-3.jpg
-Um: 
+Vísur:
 Stúfur hét sá þriðji
 stubburinn sá.
 Hann krækti sér í pönnu,
@@ -64,7 +66,7 @@ við barminn hér og þar.
 == Þvörusleikir ==
 Dagur: 15
 Mynd: sveinn-4.jpg
-Um: 
+Vísur:
 Sá fjórði, Þvörusleikir,
 var fjarskalega mjór.
 Og ósköp varð hann glaður,
@@ -81,7 +83,7 @@ og hélt með báðum höndum,
 == Pottaskefill ==
 Dagur: 16
 Mynd: sveinn-5.jpg
-Um: 
+Vísur:
 Sá fimmti, Pottaskefill,
 var skrítið kuldastrá.
 – Þegar börnin fengu skófir
@@ -96,7 +98,7 @@ og fékk sér góðan verð.
 == Askasleikir ==
 Dagur: 17
 Mynd: sveinn-6.jpg
-Um: 
+Vísur:
 Sá sjötti, Askasleikir,
 var alveg dæmalaus. –
 Hann fram undan rúmunum
@@ -111,7 +113,7 @@ og sleikja á ýmsa lund..
 == Hurðaskellir ==
 Dagur: 18
 Mynd: sveinn-7.jpg
-Um: 
+Vísur:
 Sjöundi var Hurðaskellir,
 – sá var nokkuð klúr,
 ef fólkið vildi í rökkrinu
@@ -126,7 +128,7 @@ hjörunum í.
 == Skyrgámur ==
 Dagur: 19
 Mynd: sveinn-8.jpg
-Um: 
+Vísur:
 Skyrjarmur, sá áttundi,
 var skelfilegt naut.
 Hann hlemminn o´n af sánum
@@ -141,7 +143,7 @@ og stundi og hrein.
 == Bjúgnakrækir ==
 Dagur: 20
 Mynd: sveinn-9.jpg
-Um: 
+Vísur:
 Níundi var Bjúgnakrækir,
 brögðóttur og snar.
 Hann hentist upp í rjáfrin
@@ -156,7 +158,7 @@ sem engan sveik.
 == Gluggagægir ==
 Dagur: 21
 Mynd: sveinn-10.jpg
-Um: 
+Vísur:
 Tíundi var Gluggagægir,
 grályndur mann,
 sem laumaðist á skjáinn
@@ -171,7 +173,7 @@ hann oftast nær seinna
 == Gáttaþefur ==
 Dagur: 22
 Mynd: sveinn-11.jpg
-Um: 
+Vísur:
 Ellefti var Gáttaþefur,
 – aldrei fékk sá kvef,
 og hafði þó svo hlálegt
@@ -185,7 +187,7 @@ og léttur, eins og reykur,
 == Ketkrókur ==
 Dagur: 23
 Mynd: sveinn-12.jpg
-Um:
+Vísur:
 Ketkrókur, sá tólfti,
 kunni á ýmsu lag. –
 Hann þrammaði í sveitina
@@ -200,7 +202,7 @@ stauturinn hans þá.
 == Kertasníkir ==
 Dagur: 24
 Mynd: sveinn-13.jpg
-Um: 
+Vísur:
 Þrettándi var Kertasníkir,
 – þá var tíðin köld,
 ef ekki kom hann síðastur
