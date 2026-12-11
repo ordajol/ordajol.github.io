@@ -771,20 +771,53 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
 
 /* ==================== JÓLASVEINAR ==================== */
 (() => {
-  const el = $("sveinalisti");
+  const el = $("sveinalisti"), fyrri = $("sveinnfyrri"), naesti = $("sveinnnaesti"), teljari = $("sveinnteljari");
   if (typeof JOLASVEINAR === "undefined") { el.append(p("Villa í skránni jolasveinar-efni.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann.", "villa")); return; }
-  const idag = new Date();
+  const idag = new Date(), spjold = [];
+  let nuna = 0, bida;
   efni(JOLASVEINAR).forEach((s, i) => {
     const a = {}, visa = [];
     for (const l of s.linur) { const m = l.match(/^(dagur|mynd|um)\s*:\s*(.+)$/i); if (m) a[lag(m[1])] = m[2]; else visa.push(l); }
     const kom = idag.getMonth() === 11 && idag.getDate() === +a.dagur;
-    const mynd = ny("span", { className: "sveinnmynd", textContent: a.mynd || "🎅" });
-    mynd.setAttribute("aria-hidden", "true");
-    el.append(ny("article", { className: "blad sveinn" + (kom ? " idag" : "") },
-      ny("header", {}, mynd, ny("div", {}, ny("h3", { textContent: s.nafn }), p(a.dagur ? `Kemur ${a.dagur}. desember` : `${i + 1}. jólasveinninn`, "smatt"))),
-      ...(kom ? [p("Kom í nótt! ★", "komid")] : []),
-      ...(a.um ? [p(a.um)] : []),
-      ...(visa.length ? [p(visa.join("\n"), "visa")] : [])));
+    const spjald = ny("article", { className: "blad sveinn" + (kom ? " idag" : "") },
+      ...(a.mynd ? [ny("img", { src: a.mynd, alt: s.nafn, draggable: false })] : []),
+      ny("h3", { textContent: s.nafn }),
+      p(kom ? "Kom í nótt! ★" : a.dagur ? `Kemur ${a.dagur}. desember` : `${i + 1}. jólasveinninn`, kom ? "komid" : "smatt"),
+      ...(visa.length ? [p(visa.join("\n"), "visa")] : a.um ? [p(a.um)] : []));
+    spjald.addEventListener("click", () => { if (i !== nuna) fara(i); });
+    spjold.push(spjald);
+    el.append(spjald);
   });
+  if (!spjold.length) return;
+  const midja = i => spjold[i].offsetLeft - (el.clientWidth - spjold[i].offsetWidth) / 2;
+  function syna() {
+    spjold.forEach((x, i) => { x.classList.toggle("midja", i === nuna); if (i === nuna) x.removeAttribute("aria-hidden"); else x.setAttribute("aria-hidden", "true"); });
+    fyrri.disabled = nuna === 0; naesti.disabled = nuna === spjold.length - 1;
+    teljari.textContent = `${nuna + 1} / ${spjold.length}`;
+  }
+  function fara(i, strax) {
+    nuna = Math.max(0, Math.min(spjold.length - 1, i));
+    syna();
+    el.scrollTo({ left: midja(nuna), behavior: strax || rolegt.matches ? "instant" : "smooth" });
+  }
+  // Þegar strokið er með fingri finnum við spjaldið sem er næst miðju
+  el.addEventListener("scroll", () => {
+    clearTimeout(bida);
+    bida = setTimeout(() => {
+      if (!el.clientWidth) return;
+      let best = 0;
+      spjold.forEach((x, i) => { if (Math.abs(midja(i) - el.scrollLeft) < Math.abs(midja(best) - el.scrollLeft)) best = i; });
+      if (best !== nuna) { nuna = best; syna(); }
+    }, 130);
+  });
+  fyrri.addEventListener("click", () => fara(nuna - 1));
+  naesti.addEventListener("click", () => fara(nuna + 1));
+  document.addEventListener("keydown", e => {
+    if (!virk("jolasveinar") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); fara(nuna + (e.key === "ArrowRight" ? 1 : -1)); }
+  });
+  addEventListener("resize", () => { if (el.clientWidth) fara(nuna, true); });
+  document.querySelector('[data-fara="jolasveinar"]').addEventListener("click", () => requestAnimationFrame(() => fara(0, true)));
+  syna();
 })();
 })();

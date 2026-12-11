@@ -401,17 +401,40 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 /* ---- nöfn, jólasveinar og borðar ---- */
 .nofn{position:absolute;top:calc(100dvh - 3.9rem - env(safe-area-inset-bottom));left:.8rem;right:.8rem;margin:0;transform:translateY(-100%);font-weight:700;line-height:1.2;color:#1b1f57;text-shadow:0 0 4px #e9ecff,0 0 8px #e9ecff,0 0 12px #e9ecff}
 .nofn span{white-space:nowrap}
-.sveinar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17.5rem,100%),1fr));gap:1rem;width:min(62rem,100%)}
-.sveinn{padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.7rem}
-.sveinn>*,.sveinn header p{margin:0}
-.sveinn header{display:flex;align-items:center;gap:.9rem}
-.sveinn h3{margin:0;font:400 1.75rem/1.15 var(--titill)}
-.sveinnmynd{flex:none;font-size:2.5rem;line-height:1}
-.visa{white-space:pre-line;font-size:1.2rem;font-style:italic;line-height:1.45;border-top:1.5px solid var(--lina);padding-top:.7rem}
-.sveinn.idag{outline:4px solid var(--gull)}
+.sveinahringur{position:relative;width:100vw;margin:auto 0 0}
+.sveinar{--b:min(24rem,78vw);position:relative;display:flex;align-items:center;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.6rem calc(50vw - var(--b)/2)}
+.sveinar::-webkit-scrollbar{display:none}
+.sveinn{flex:none;width:var(--b);padding:1rem 1.3rem 1.2rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;scroll-snap-align:center;border-radius:10px;opacity:.5;transform:scale(.88);transition:opacity .3s,transform .3s;cursor:pointer}
+.sveinn.midja{opacity:1;transform:none;cursor:default}
+.sveinn>*{margin:0}
+.sveinn img{height:clamp(8.5rem,calc(100dvh - 29rem),17rem);max-width:100%;object-fit:contain;background:#fff;border-radius:8px;user-select:none;-webkit-user-select:none}
+.sveinn h3{font:400 clamp(1.8rem,7vw,2.3rem)/1.15 var(--titill)}
+.visa{white-space:pre-line;width:100%;font-size:1.25rem;font-style:italic;line-height:1.4;border-top:1.5px solid var(--lina);padding-top:.6rem;margin-top:.2rem!important}
 .komid{font-weight:700;color:var(--raudur)}
+.sveinnor{position:absolute;z-index:2;top:50%;width:3.3rem;height:3.3rem;margin-top:-1.65rem;padding:.75rem;border:0;border-radius:50%;background:var(--gull);color:#3a1206;box-shadow:0 4px 18px #0007}
+.sveinnor svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sveinnor:hover:not(:disabled){background:#ffe08a}
+.sveinnor:disabled{opacity:.3;cursor:default}
+#sveinnfyrri{left:max(.4rem,calc(50vw - 16.5rem))}#sveinnnaesti{right:max(.4rem,calc(50vw - 16.5rem))}
+.sveinnteljari,.myndir{margin:0;font-variant-numeric:lining-nums}
+.sveinnteljari{font-weight:700;font-size:1.15rem}
+.myndir{margin-bottom:auto;font-size:.9rem;opacity:.85}
+[data-sida=jolasveinar] .sida[data-sida=jolasveinar]{gap:.2rem;padding:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.sveinn{transition:none}}
 .bordi{width:100%;padding:.7rem 1rem;border-radius:6px;text-align:center;color:#fff;background:#14694a}
 .bordi.andheiti{background:#a83c08}
 .bordi b{display:block;font-size:clamp(1.7rem,8vw,2.4rem);font-weight:800;line-height:1.1;letter-spacing:.03em}
 .bordi span{font-size:1.1rem}
 .spurnt{font-size:1.25rem}
+
+/* ---- arinn hjá smásögunum ---- */
+.arinn{position:fixed;z-index:0;left:0;right:0;bottom:calc(3.5rem + env(safe-area-inset-bottom));height:min(20rem,38vh);pointer-events:none;background:radial-gradient(60% 90% at 50% 85%,#ff8a1f80 0,#ff8a1f00 70%)}
+.arinn svg{display:block;width:100%;height:100%}
+.logi{transform-box:fill-box;transform-origin:50% 100%;animation:logar 1.1s ease-in-out infinite alternate}
+.logi.l2{animation-duration:.85s;animation-delay:-.4s}.logi.l3{animation-duration:1.35s;animation-delay:-.7s}
+@keyframes logar{0%{transform:scale(1,.88) skewX(-3deg)}50%{transform:scale(.94,1.04) skewX(2deg)}100%{transform:scale(1.04,.95) skewX(4deg)}}
+.sagnaval,.sagnalestur{position:relative;z-index:1}
+[data-sida=smasaga] .sida[data-sida=smasaga]{padding-bottom:min(20rem,38vh)}
+@media(min-width:75rem){.arinn.lesa{left:auto;right:0;width:calc((100vw - 42rem)/2);background:radial-gradient(70% 80% at 50% 85%,#ff8a1f80 0,#ff8a1f00 70%)}}
+.allarsogur{background:#fff3cc}
+@media(prefers-reduced-motion:reduce){.logi{animation:none}}
