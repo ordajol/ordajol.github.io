@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css?v=32">
+<link rel="stylesheet" href="kodi/utlit.css?v=33">
 <script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|jolasveinar|fallbeyging|samheiti|stafsetning|ordflokkar)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
-<link rel="preload" as="image" href="eldur.jpg">
+<link rel="preload" as="image" href="arineldur/arineldur.jpg">
 </head>
 <body>
 <section class="forsida" id="forsida" aria-labelledby="forsidutitill">
@@ -38,7 +38,7 @@
   </div>
 </section>
 
-<div class="arinn" aria-hidden="true"><video id="eldur" src="eldur.mp4?v=1" muted loop playsinline disablepictureinpicture preload="auto" poster="eldur.jpg" tabindex="-1"></video></div>
+<div class="arinn" aria-hidden="true"><video id="eldur" src="arineldur/arineldur.mp4" muted loop playsinline disablepictureinpicture preload="auto" poster="arineldur/arineldur.jpg" tabindex="-1"></video></div>
 <header class="haus">
   <button type="button" class="heim" id="heim" aria-label="Aftur á forsíðu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <h2 class="titill" id="sidutitill" tabindex="-1">Ljóðadagatal</h2>
@@ -191,12 +191,12 @@
 
 <canvas id="snjor" aria-hidden="true"></canvas>
 
-<script>for(const f of["stillingar","ljod","molar","ord","smasaga","krossgata-efni","jolasveinar-efni","fallbeygingar-efni","samheiti-efni","stafsetning-efni","ordflokkar-efni","tonlist-efni"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
-<script src="leikur.js?v=26"></script>
-<script src="ordalisti.js?v=6"></script>
-<script src="ordaleikur.js?v=6"></script>
-<script src="leikir.js?v=24"></script>
-<script src="tonlist.js?v=17"></script>
-<script src="arinn.js?v=6"></script>
+<script>for(const f of["efni/stillingar","efni/ljod","kodi/sukkuladimolar","efni/ordla","efni/smasogur","efni/krossgata","efni/jolasveinar","efni/fallbeygingar","efni/samheiti","efni/stafsetning","efni/ordflokkar","efni/tonlist"])document.write('<script src="'+f+'.js?t='+Date.now()+'"><\/script>')</script>
+<script src="kodi/adal.js?v=27"></script>
+<script src="kodi/ordalisti.js?v=7"></script>
+<script src="kodi/ordla.js?v=7"></script>
+<script src="kodi/leikir.js?v=25"></script>
+<script src="kodi/tonlist.js?v=18"></script>
+<script src="kodi/arineldur.js?v=7"></script>
 </body>
 </html>
