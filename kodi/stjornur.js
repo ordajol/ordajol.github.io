@@ -21,23 +21,29 @@ const hlutfall = (stig, af) => { const p = af ? stig / af * 100 : 0; return p >=
 const krossgata = (sek, hjalp) => hjalp ? 1 : sek < KG.þrjár * 60 ? 3 : sek < KG.tvær * 60 ? 2 : 1;
 const ordla = n => n <= OR.þrjár ? 3 : n <= OR.tvær ? 2 : 1;
 
-/* ---------- Geymslan: besti árangur í hverjum leik ---------- */
+/* ---------- Geymslan: besti árangur í hverjum hluta hvers leiks ---------- */
 let safn = opna(LYKILL);
 if (!safn || typeof safn !== "object") { // í fyrsta sinn: það sem var búið að vinna telst með
   safn = {};
-  const best = (k, l) => { safn[k] = Math.max(0, ...l.map(x => x ? hlutfall(x.stig, x.af) : 0)); };
-  try {
-    best("fallbeyging", Object.values(opna("ordajol-fallbeyging") || {}).flat());
-    for (const k of ["samheiti", "stafsetning", "ordflokkar"]) best(k, Object.values(opna("ordajol-" + k) || {}));
-    if (opna("ordajol-ord")?.sigrar) safn.ordaleikur = 1;
-    if (opna("ordajol-krossgata-skor")?.leystar) safn.krossgata = 1;
-  } catch {}
+  if (opna("ordajol-ord")?.sigrar) safn.ordaleikur = 1;
+  if (opna("ordajol-krossgata-skor")?.leystar) safn.krossgata = 1;
 }
-const i = k => Math.min(MEST, Math.max(0, +safn[k] || 0));
+const HAMIR = {}; // t.d. fallbeyging: ["Létt", "Miðlungs", "Erfitt"], þrjár stjörnur fyrir hvert
+const lykil = (k, h) => h === undefined ? k : `${k}|${h}`;
+const i = (k, h) => Math.min(MEST, Math.max(0, +safn[lykil(k, h)] || 0));
+const allar = k => HAMIR[k] ? HAMIR[k].reduce((s, h) => s + i(k, h), 0) : i(k);
+const mestI = k => MEST * (HAMIR[k] ? HAMIR[k].length : 1);
+// Leikur með mörgum hlutum skráir þá hér. Bestu skorin sem voru til teljast með.
+function skra(k, hamir) {
+  HAMIR[k] = hamir;
+  const met = opna("ordajol-" + k) || {};
+  for (const h of hamir) safn[lykil(k, h)] = Math.max(i(k, h), ...[met[h]].flat().map(x => x ? hlutfall(x.stig, x.af) : 0));
+  syna();
+}
 const dagar = () => window.dagatalStig || { stig: 0, alls: 24 };
 const tala = n => String(n).replace(".", ",");
-const samtals = () => dagar().stig + Object.keys(LEIKIR).reduce((s, k) => s + i(k), 0);
-const alls = () => dagar().alls + Object.keys(LEIKIR).length * MEST;
+const samtals = () => dagar().stig + Object.keys(LEIKIR).reduce((s, k) => s + allar(k), 0);
+const alls = () => dagar().alls + Object.keys(LEIKIR).reduce((s, k) => s + mestI(k), 0);
 const mynd = n => "★".repeat(n) + "☆".repeat(MEST - n);
 const ord = n => n === 1 ? "eina stjörnu" : n === 2 ? "tvær stjörnur" : "þrjár stjörnur";
 
@@ -63,8 +69,9 @@ function syna() {
   adur = s;
   for (const [k, m] of Object.entries(merki)) {
     const d = dagar();
-    m.textContent = k === "dagatal" ? `★ ${tala(d.stig)}/${d.alls}` : mynd(i(k));
-    m.setAttribute("aria-label", k === "dagatal" ? `${tala(d.stig)} af ${d.alls} stjörnum` : `${i(k)} af ${MEST} stjörnum`);
+    const [n, af] = k === "dagatal" ? [d.stig, d.alls] : [allar(k), mestI(k)];
+    m.textContent = af > MEST ? `★ ${tala(n)}/${af}` : mynd(n);
+    m.setAttribute("aria-label", `${tala(n)} af ${af} stjörnum`);
   }
 }
 function fylla() {
@@ -78,7 +85,17 @@ function fylla() {
   };
   $("stjornulisti").replaceChildren(
     lina("Ljóðadagatal", "Ein stjarna fyrir hvert ljóð", `★ ${tala(d.stig)}/${d.alls}`, `${tala(d.stig)} af ${d.alls} stjörnum`),
-    ...Object.entries(LEIKIR).map(([k, [nafn, regla]]) => lina(nafn, regla, mynd(i(k)), `${i(k)} af ${MEST} stjörnum`)));
+    ...Object.entries(LEIKIR).map(([k, [nafn, regla]]) => {
+      const a = allar(k), m = mestI(k), g = lina(nafn, regla, HAMIR[k] ? `★ ${a}/${m}` : mynd(a), `${a} af ${m} stjörnum`);
+      if (!HAMIR[k]) return g;
+      g.className = "margir";
+      g.append(ny("ul", {}, ...HAMIR[k].map(h => {
+        const s = ny("span", { className: "fjoldi", textContent: mynd(i(k, h)) });
+        s.setAttribute("role", "img"); s.setAttribute("aria-label", `${i(k, h)} af ${MEST} stjörnum`);
+        return ny("li", {}, ny("span", { textContent: h }), s);
+      })));
+      return g;
+    }));
 }
 for (const t of takkar) t.addEventListener("click", () => { fylla(); gluggi.showModal(); gluggi.scrollTop = 0; });
 $("stjornuloka").addEventListener("click", () => gluggi.close());
@@ -89,10 +106,10 @@ gluggi.addEventListener("mousedown", e => {
 addEventListener("popstate", () => gluggi.close());
 
 /* Leikirnir kalla á þetta þegar þeim lýkur. Skilar texta sem leikurinn sýnir. */
-function gefa(leikur, n) {
-  const fyrra = i(leikur);
+function gefa(leikur, n, hamur) {
+  const fyrra = i(leikur, hamur);
   if (n > fyrra) {
-    safn = { ...safn, ...(opna(LYKILL) || {}), [leikur]: n };
+    safn = { ...safn, ...(opna(LYKILL) || {}), [lykil(leikur, hamur)]: n };
     try { localStorage.setItem(LYKILL, JSON.stringify(safn)); } catch {}
     syna();
   }
@@ -100,6 +117,6 @@ function gefa(leikur, n) {
   return `${mynd(n)} Þú fékkst ${ord(n)}!` + (n <= fyrra && fyrra < MEST ? ` Best áður: ${fyrra}.` : "");
 }
 try { if (!opna(LYKILL)) localStorage.setItem(LYKILL, JSON.stringify(safn)); } catch {}
-window.stjornukerfi = { gefa, hlutfall, krossgata, ordla, mynd, syna };
+window.stjornukerfi = { gefa, hlutfall, krossgata, ordla, mynd, syna, skra, fjoldi: i };
 syna();
 })();

@@ -14,7 +14,10 @@ const timi = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const lag = s => s.normalize("NFC").toLocaleLowerCase("is");
 const hreinsa = s => lag(s).replace(/[^\p{L}]/gu, "");
 const fjoldi = (n, et, ft) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? et : ft}`;
-const gefa = (leikur, stig, af) => window.stjornukerfi ? stjornukerfi.gefa(leikur, stjornukerfi.hlutfall(stig, af)) : "";
+const gefa = (leikur, stig, af, hamur) => window.stjornukerfi ? stjornukerfi.gefa(leikur, stjornukerfi.hlutfall(stig, af), hamur) : "";
+// Hver hluti leiks (stig, flokkur) á sínar þrjár stjörnur
+const skraHami = (leikur, hamir) => window.stjornukerfi?.skra(leikur, hamir);
+const stjornur = (leikur, hamur) => window.stjornukerfi ? stjornukerfi.mynd(stjornukerfi.fjoldi(leikur, hamur)) : "";
 const villa = (id, t) => { $(id).textContent = t; $(id).hidden = false; };
 const syna = (id, t, flokkur = "") => { $(id).textContent = t; $(id).className = "leikskilabod " + flokkur; };
 
@@ -320,7 +323,7 @@ function lyklabord(stadur, stafur, eyda) {
       b.addEventListener("click", () => { val = i; flipar(); $("fbstig").children[i].focus(); });
       return b;
     }));
-    $("fblysing").textContent = `${stig[val].nafn}: ${LYSING[Math.min(val, 2)]}. ` + (aefing ? "Engin klukka og engin stig á töfluna." : `${fjoldi(Math.min(ORDAFJOLDI, stig[val].ord.length), "orð", "orð")}, ${TIMI} sekúndur á hvert orð.`);
+    $("fblysing").textContent = `${stig[val].nafn}: ${LYSING[Math.min(val, 2)]}. ` + (aefing ? "Engin klukka og engar stjörnur." : `${stjornur("fallbeyging", stig[val].nafn)} ${fjoldi(Math.min(ORDAFJOLDI, stig[val].ord.length), "orð", "orð")}, ${TIMI} sekúndur á hvert orð.`);
     [["fbkeppni", !aefing], ["fbaefing", aefing]].forEach(([id, v]) => $(id).setAttribute("aria-pressed", v));
     tafla("fbtafla");
   }
@@ -410,7 +413,7 @@ function lyklabord(stadur, stafur, eyda) {
     vista(LYKILL, met);
     const metid = samtals > 0 && (!fyrra || samtals > fyrra.stig);
     $("fbendtitill").textContent = `${samtals} af ${hamark} stigum`;
-    $("fbstjornur").textContent = gefa("fallbeyging", samtals, hamark);
+    $("fbstjornur").textContent = gefa("fallbeyging", samtals, hamark, n);
     $("fbendtexti").textContent = samtals === hamark ? "Allt rétt. Þú kannt þetta utan að! ★" : metid ? "Þetta er besta skorið þitt hingað til! ★" : "Vel gert. Reyndu aftur og bættu skorið!";
     tafla("fbendtafla", x);
     skjar("fbend"); $("fbaftur").focus();
@@ -422,6 +425,7 @@ function lyklabord(stadur, stafur, eyda) {
   $("fbaefing").addEventListener("click", () => { aefing = true; flipar(); });
   $("fbbyrja").addEventListener("click", byrja);
   $("fbleikur").addEventListener("submit", e => e.preventDefault());
+  skraHami("fallbeyging", stig.map(s => s.nafn));
   skjar("fbval"); flipar();
 })();
 
@@ -466,7 +470,7 @@ function efni(texti) {
   }
   return ut;
 }
-const metid = (lykill, hamur) => { const m = lesa(lykill, {})[hamur]; return m ? `Besta skor: ${m.stig} / ${m.af}` : "Ekkert skor komið enn."; };
+const metid = (lykill, hamur) => { const m = lesa(lykill, {})[hamur]; return `${stjornur(lykill.replace("ordajol-", ""), hamur)} ` + (m ? `Besta skor: ${m.stig} / ${m.af}` : "Ekkert skor komið enn."); };
 function nidurstada(el, { lykill, hamur, stig, af, radir, aftur, velja }) {
   const met = lesa(lykill, {}), fyrra = met[hamur], nytt = stig > 0 && (!fyrra || stig / af > fyrra.stig / fyrra.af);
   if (nytt) { met[hamur] = { stig, af }; vista(lykill, met); }
@@ -475,7 +479,7 @@ function nidurstada(el, { lykill, hamur, stig, af, radir, aftur, velja }) {
     ny("div", {}, ny("b", { textContent: r.spurning }), ny("span", { textContent: r.svar })));
   const rong = radir.filter(r => !r.ok), rett = radir.filter(r => r.ok);
   const hluti = (heiti, l) => l.length ? [ny("h4", { textContent: heiti }), ny("ul", { className: "yfirlit" }, ...l.map(rod))] : [];
-  skjar(el, ny("h3", { textContent: `${stig} af ${af} stigum` }), p(gefa(el.parentElement.dataset.sida, stig, af), "stjornulina"),
+  skjar(el, ny("h3", { textContent: `${stig} af ${af} stigum` }), p(gefa(el.parentElement.dataset.sida, stig, af, hamur), "stjornulina"),
     p(stig === af ? "Allt rétt. Þú kannt þetta utan að! ★" : nytt ? "Þetta er besta skorið þitt hingað til! ★" : `Vel gert! ${metid(lykill, hamur)}`),
     takkarod(takki("Spila aftur", aftur, "takki adal"), takki("Velja annað", velja)),
     ny("div", { className: "fbtafla" }, ...hluti("Röng svör", rong), ...hluti("Rétt svör", rett)));
@@ -511,6 +515,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   const OLL = [por(SAMHEITI, "samheiti"), por(ANDHEITI, "andheiti")];
   if (OLL.some(l => l.length < RODSTAERD)) return skjar(el, p("Það vantar orð í skrána efni/samheiti.js."));
   const HAMIR = ["Pörun", "Fjölval"], TEGUNDIR = ["Samheiti", "Andheiti", "Bæði"];
+  skraHami("samheiti", HAMIR.flatMap(h => TEGUNDIR.map(t => `${h} ${t}`)));
   let hamur = 0, tegund = 0, stig, radir;
 
   function byrjun() {
@@ -613,6 +618,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   }).filter(Boolean) })).filter(f => f.ord.length);
   if (!flokkar.length) return skjar(el, p("Það vantar orð í skrána efni/stafsetning.js."));
   const NOFN = [...flokkar.map(f => f.nafn), "Allt blandað"];
+  skraHami("stafsetning", NOFN);
   let val = NOFN.length - 1, stig, af, radir;
 
   function byrjun() {
@@ -713,6 +719,7 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
     gallar.push(l.replace(/\/[a-z|]+/g, "")); return null;
   }).filter(Boolean) })).filter(s => s.setningar.length);
   if (!stigin.length) return skjar(el, p("Það vantar setningar í skrána efni/ordflokkar.js."));
+  skraHami("ordflokkar", stigin.map(s => s.nafn));
   const bert = o => o.replace(/[^\p{L}-]/gu, "");
   const nafnF = l => l.map(k => FLOKKAR[k][0]).join(" eða ");
   let val = 0, stig, af, radir;
