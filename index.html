@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Berkshire+Swash&display=swap">
-<link rel="stylesheet" href="utlit.css?v=29">
+<link rel="stylesheet" href="utlit.css?v=30">
 <script>document.documentElement.dataset.sida=(location.hash.match(/^#(dagatal|ordaleikur|smasaga|krossgata|jolasveinar|fallbeyging|samheiti|stafsetning|ordflokkar)$/)||[])[1]||(document.documentElement.classList.add("heima"),"dagatal")</script>
-<link rel="preload" as="image" href="https://i.ytimg.com/vi/CIj-ZDSjZ2E/maxres2.jpg">
+<link rel="preload" as="image" href="eldur.jpg">
 </head>
 <body>
 <section class="forsida" id="forsida" aria-labelledby="forsidutitill">
@@ -38,7 +38,7 @@
   </div>
 </section>
 
-<div class="arinn" aria-hidden="true"></div>
+<div class="arinn" aria-hidden="true"><video id="eldur" src="eldur.mp4?v=1" muted loop playsinline disablepictureinpicture preload="auto" poster="eldur.jpg" tabindex="-1"></video></div>
 <header class="haus">
   <button type="button" class="heim" id="heim" aria-label="Aftur á forsíðu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <h2 class="titill" id="sidutitill" tabindex="-1">Ljóðadagatal</h2>
@@ -65,6 +65,7 @@
 <main class="sida" data-sida="smasaga">
 <div class="arinhilla" aria-hidden="true"><svg class="sokkur v" viewBox="0 0 50 80"><path fill="#c0262f" d="M12 12h26v34c0 5 3 7 8 9 9 3 8 19-4 20-16 1-30-4-30-22z"/><rect x="9" y="2" width="32" height="16" rx="6" fill="#fff8ec"/></svg><svg class="sokkur h" viewBox="0 0 50 80"><path fill="#14694a" d="M12 12h26v34c0 5 3 7 8 9 9 3 8 19-4 20-16 1-30-4-30-22z"/><rect x="9" y="2" width="32" height="16" rx="6" fill="#fff8ec"/></svg><svg class="grenilengja" width="100%" height="34"><defs><pattern id="greni" width="420" height="34" patternUnits="userSpaceOnUse"><g fill="#17603f"><circle cx="0" cy="10" r="13"/><circle cx="15" cy="17" r="13"/><circle cx="30" cy="10" r="13"/><circle cx="45" cy="17" r="13"/><circle cx="60" cy="10" r="13"/><circle cx="75" cy="17" r="13"/><circle cx="90" cy="10" r="13"/><circle cx="105" cy="17" r="13"/><circle cx="120" cy="10" r="13"/><circle cx="135" cy="17" r="13"/><circle cx="150" cy="10" r="13"/><circle cx="165" cy="17" r="13"/><circle cx="180" cy="10" r="13"/><circle cx="195" cy="17" r="13"/><circle cx="210" cy="10" r="13"/><circle cx="225" cy="17" r="13"/><circle cx="240" cy="10" r="13"/><circle cx="255" cy="17" r="13"/><circle cx="270" cy="10" r="13"/><circle cx="285" cy="17" r="13"/><circle cx="300" cy="10" r="13"/><circle cx="315" cy="17" r="13"/><circle cx="330" cy="10" r="13"/><circle cx="345" cy="17" r="13"/><circle cx="360" cy="10" r="13"/><circle cx="375" cy="17" r="13"/><circle cx="390" cy="10" r="13"/><circle cx="405" cy="17" r="13"/></g><circle cx="20" cy="20" r="5.5" fill="#e0313d"/><circle cx="60" cy="15" r="5.5" fill="#ffd24d"/><circle cx="100" cy="20" r="5.5" fill="#f4f0ff"/><circle cx="140" cy="15" r="5.5" fill="#e0313d"/><circle cx="180" cy="20" r="5.5" fill="#ffd24d"/><circle cx="220" cy="15" r="5.5" fill="#f4f0ff"/><circle cx="260" cy="20" r="5.5" fill="#e0313d"/><circle cx="300" cy="15" r="5.5" fill="#ffd24d"/><circle cx="340" cy="20" r="5.5" fill="#f4f0ff"/><circle cx="380" cy="15" r="5.5" fill="#e0313d"/></pattern></defs><rect width="100%" height="34" fill="url(#greni)"/></svg></div>
   <div class="sagnaval" id="sagnaval"></div>
+  <p class="eldheimild">Arineldur: <a href="https://commons.wikimedia.org/wiki/File:Fantastic-fireplace-fire-chimney-hearth-_background_-_texture_-_motion_graphics_-_free_video_library.webm" target="_blank" rel="noopener">free video library</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.is" target="_blank" rel="noopener">CC BY 3.0</a> (klippt)</p>
   <div class="sagnalestur" id="sagnalestur" hidden>
     <button type="button" class="allarsogur">‹ Allar sögur</button>
     <article class="saga">
@@ -197,6 +198,6 @@
 <script src="ordaleikur.js?v=6"></script>
 <script src="leikir.js?v=24"></script>
 <script src="tonlist.js?v=17"></script>
-<script src="arinn.js?v=5"></script>
+<script src="arinn.js?v=6"></script>
 </body>
 </html>
