@@ -467,3 +467,11 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 .eldmynd{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s}
 .eldmynd.synd{opacity:1}
 .eldmynd iframe{position:absolute;left:50%;top:50%;width:max(100vw,calc((100dvh - 3.5rem)*16/9));height:max(calc(100dvh - 3.5rem),56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+
+/* Takkinn sem slekkur og kveikir á arinhljóðinu */
+.eldhljod{display:none;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:#0004;color:inherit;cursor:pointer;place-items:center;flex:none}
+[data-sida=smasaga] .eldhljod{display:grid}
+.eldhljod svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eldhljod .kross,.eldhljod.af .bylgja{display:none}
+.eldhljod.af .kross{display:inline}
+.eldhljod:focus-visible{outline:3px solid #fff;outline-offset:2px}
