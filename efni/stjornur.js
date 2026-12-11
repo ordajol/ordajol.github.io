@@ -21,7 +21,7 @@ const STJORNUR_ORDLA = {
 
 // Fallbeygingar, Samheiti, Stafsetning og Orðflokkar: prósent rétt
 const STJORNUR_PROSENT = {
-  þrjár: 90,
+  þrjár: 100,
   tvær: 70,
   ein: 50
 };
