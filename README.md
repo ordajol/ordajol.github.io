@@ -18,6 +18,8 @@ Vefsíðan: https://ordajol.github.io/
 | [stjornur.js](efni/stjornur.js) | Hvað þarf til að fá stjörnur |
 | [tonlist.js](efni/tonlist.js) | Jólalögin |
 | [stillingar.js](efni/stillingar.js) | Titlar, tilvitnun og gluggar |
+| [sagnbeygingar.js](efni/sagnbeygingar.js) | Sagnirnar í sagnbeygingum |
+| [sveinagata.js](efni/sveinagata.js) | Gáturnar um jólasveinana |
 | [um.js](efni/um.js) | Textinn á síðunni „Um verkefnið“ |
 
 Til að breyta: opnaðu skrána, smelltu á blýantinn, breyttu og ýttu á **Commit changes**.

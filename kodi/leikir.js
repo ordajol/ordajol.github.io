@@ -879,11 +879,234 @@ const setja = (s, t, ok) => { s.textContent = (ok ? "✓ " : "✗ ") + t; s.clas
   byrjun();
 })();
 
+/* ==================== SAGNBEYGINGAR ==================== */
+(() => {
+  const el = $("sbleikur"), LYKILL = "ordajol-sagnbeyging";
+  if (typeof SAGNBEYGINGAR === "undefined") return skjar(el, p("Villa í skránni efni/sagnbeygingar.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann."));
+  const FJ = typeof SAGNBEYGING_ORD === "number" ? SAGNBEYGING_ORD : 5, TIDIR = ["nútíð", "þátíð"];
+  const PERS = ["ég", "þú", "hann / hún / það", "við", "þið", "þeir / þær / þau"], STUTT = ["ég", "þú", "hann", "við", "þið", "þeir"];
+  const gallar = [];
+  const stigin = efni(SAGNBEYGINGAR).map(s => {
+    const ord = []; let nu = null;
+    for (const l of s.linur) {
+      const m = l.match(/^(sögn|nútíð|þátíð)\s*:\s*(.+)$/i);
+      if (!m) continue;
+      if (lag(m[1]) === "sögn") ord.push(nu = { sogn: m[2].trim() });
+      else if (nu) nu[lag(m[1])] = m[2].split(",").map(f => f.split("/").map(x => lag(x.trim())).filter(Boolean));
+    }
+    return { nafn: s.nafn, ord: ord.filter(w => { const ok = TIDIR.every(t => w[t] && w[t].length === 6 && w[t].every(f => f.length)); if (!ok) gallar.push(w.sogn); return ok; }) };
+  }).filter(s => s.ord.length);
+  if (!stigin.length) return skjar(el, p("Það vantar sagnir í skrána efni/sagnbeygingar.js."));
+  skraHami("sagnbeyging", stigin.map(s => s.nafn));
+
+  /* Útskýringar á röngum svörum */
+  const einfalt = t => lag(t).replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").normalize("NFD").replace(/\p{M}/gu, "");
+  function regla(t, i) {
+    if (i === 3) return "Með „við“ endar sögnin nær alltaf á -um.";
+    if (i === 4) return t ? "Með „þið“ endar sögnin í þátíð á -uð." : "Með „þið“ endar sögnin í nútíð nær alltaf á -ið (en: þið eruð).";
+    if (i === 5) return t ? "Með „þeir“ endar sögnin í þátíð á -u." : "Með „þeir“ er sögnin í nútíð oftast eins og nafnhátturinn: þeir fara, þeir kalla.";
+    if (t && i !== 1) return "Í þátíð er sögnin eins með „ég“ og „hann“: ég fór, hann fór.";
+    if (t) return "Með „þú“ í þátíð enda veikar sagnir á -ir (þú kallaðir) en sterkar sagnir oft á -st eða -t (þú fórst, þú gast).";
+    if (i === 1) return "Með „þú“ í nútíð endar sögnin oft á -ar, -ir, -ur eða -ð: þú kallar, þú segir, þú kemur, þú ferð.";
+    if (i === 2) return "Með „hann“ í nútíð endar sögnin oft á -ar, -ir eða -ur: hann kallar, hann segir, hann kemur.";
+    return "Með „ég“ í nútíð enda veikar sagnir á -a eða -i (ég kalla, ég segi) en sterkar sagnir hafa oft engan endi (ég fer, ég kem).";
+  }
+  function skyra(w, t, i, svar) {
+    const s = lag(svar.trim()), rett = w[TIDIR[t]][i];
+    for (const [tt, nafn] of [[t, ""], [1 - t, TIDIR[1 - t]]]) for (let j = 0; j < 6; j++)
+      if ((tt !== t || j !== i) && w[TIDIR[tt]][j].includes(s)) {
+        if (j === i) return `„${s}“ er ${nafn}, en hér á að vera ${TIDIR[t]}.`;
+        return `„${s}“ passar við „${STUTT[j]}“${nafn ? " í " + nafn : ""}. ${regla(t, i)}`;
+      }
+    if (rett.some(r => einfalt(r) === einfalt(s))) return "Næstum því! Athugaðu íslensku stafina (á, ð, þ, æ, ö …).";
+    return regla(t, i);
+  }
+
+  SPURNINGAR.push({ nafn: "Sagnbeygingar", pottur: () => stigin.flatMap(s => s.ord).map(w => () => {
+    const t = slembi(2), i = slembi(6), rettar = w[TIDIR[t]][i];
+    const rong = stokka([...new Set(TIDIR.flatMap(x => w[x]).flat())].filter(f => !rettar.includes(f))).slice(0, 3);
+    return { efst: "Sagnbeygingar", spurt: `að ${w.sogn} (${TIDIR[t]})`, haus: ny("h3", { className: "stafsetja" }, PERS[i].split(" / ")[0] + " ", ny("span", { className: "eyda", textContent: " " })),
+      rett: rettar[0], kostir: stokka([rettar[0], ...rong]), skyring: k => skyra(w, t, i, k), heilt: `${STUTT[i]} ${rettar[0]} (að ${w.sogn}, ${TIDIR[t]})` };
+  }) });
+
+  let val = 0, tid = 2, stig, af, radir;
+  function byrjun() {
+    const met = p("");
+    const uppf = () => { met.textContent = metid(LYKILL, stigin[val].nafn); };
+    uppf();
+    skjar(el, ny("h3", { textContent: "Kanntu að beygja sagnir?" }), p("Skrifaðu sögnina með öllum persónufornöfnunum. Þú færð eitt stig fyrir hvern réttan reit."),
+      flipaval("Stig", stigin.map(s => s.nafn), val, i => { val = i; uppf(); }),
+      flipaval("Tíð", ["Nútíð", "Þátíð", "Bæði"], tid, i => { tid = i; }),
+      met, takki("Byrja", byrja, "takki adal"),
+      ...(gallar.length ? [p(`Þessar sagnir vantar einhverja mynd í efni/sagnbeygingar.js: ${gallar.join(", ")}`, "regla")] : []));
+  }
+  function byrja() { stig = 0; af = 0; radir = []; spurning(stokka(stigin[val].ord).slice(0, FJ), 0); }
+  function spurning(rod, nr) {
+    if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: stigin[val].nafn, stig, af, radir, aftur: byrja, velja: byrjun });
+    const w = rod[nr], t = tid === 2 ? slembi(2) : tid;
+    const reitir = PERS.map((nafn, i) => {
+      const inn = ny("input", { type: "text", autocomplete: "off", spellcheck: false });
+      inn.setAttribute("autocapitalize", "off"); inn.setAttribute("autocorrect", "off"); inn.setAttribute("enterkeyhint", "next");
+      inn.setAttribute("aria-label", `${nafn}, ${TIDIR[t]}`);
+      const ut = ny("span", { className: "fbrett" }), td = ny("td", {}, inn, ut);
+      return { inn, ut, td, i, rett: w[TIDIR[t]][i], tr: ny("tr", {}, ny("th", { scope: "row", textContent: nafn }), td) };
+    });
+    reitir.forEach((r, i) => r.inn.addEventListener("keydown", e => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (i + 1 < reitir.length) reitir[i + 1].inn.focus(); else athuga.click();
+    }));
+    const skil = skilabod(), skyringar = ny("div", { className: "regla skyringar", hidden: true });
+    const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
+    const naest = takki(nr + 1 < rod.length ? "Næsta sögn" : "Sjá niðurstöðu", () => spurning(rod, nr + 1), "takki adal");
+    naest.hidden = true;
+    const athuga = takki("Athuga", () => {
+      let rett = 0;
+      const rong = [];
+      for (const r of reitir) {
+        const ok = r.rett.includes(lag(r.inn.value.trim()));
+        if (ok) rett++; else rong.push(r);
+        r.td.className = ok ? "rett" : "rangt"; r.inn.readOnly = true;
+        r.ut.textContent = ok ? "✓" : r.rett.join(" / ");
+      }
+      stig += rett; af += reitir.length;
+      framv.replaceChildren(stika(nr + 1, rod.length, stig, nr + 1));
+      setja(skil, `${rett} af ${reitir.length} rétt.` + (rett === reitir.length ? " Fullkomið!" : ""), rett === reitir.length);
+      const skrifad = rong.filter(r => r.inn.value.trim()), audir = rong.length - skrifad.length;
+      skyringar.replaceChildren(ny("b", { textContent: "Af hverju?" }), ny("ul", {},
+        ...skrifad.map(r => ny("li", {}, ny("b", { textContent: `${STUTT[r.i]} ${r.rett.join(" / ")}` }), ny("span", { textContent: skyra(w, t, r.i, r.inn.value) }))),
+        ...(audir ? [ny("li", {}, ny("span", { textContent: `${fjoldi(audir, "reitur var auður", "reitir voru auðir")}. Réttu svörin eru græn í töflunni.` }))] : [])));
+      skyringar.hidden = !rong.length;
+      radir.push({ ok: !rong.length, spurning: `að ${w.sogn} (${TIDIR[t]})`, svar: rong.length ? rong.map(r => `${STUTT[r.i]} ${r.rett[0]}` + (r.inn.value.trim() ? ` (þú skrifaðir ${r.inn.value.trim()})` : "")).join(", ") : "" });
+      athuga.hidden = true; naest.hidden = false; naest.focus({ preventScroll: true });
+    }, "takki adal");
+    skjar(el, framv, ny("h3", {}, `að ${w.sogn} `, ny("small", { textContent: TIDIR[t] })),
+      ny("table", { className: "sbtafla" }, ny("tbody", {}, ...reitir.map(r => r.tr))), skil, skyringar, takkarod(athuga, naest, takki("Hætta", byrjun)));
+    reitir[0].inn.focus({ preventScroll: true });
+  }
+  byrjun();
+})();
+
+/* ==================== RAÐAÐU SETNINGUNNI ==================== */
+(() => {
+  const el = $("orleikur"), LYKILL = "ordajol-ordarod", FJ = 5;
+  if (typeof ORDFLOKKAR === "undefined") return skjar(el, p("Villa í skránni efni/ordflokkar.js. Setningarnar í þessum leik koma þaðan."));
+  const stigin = efni(ORDFLOKKAR).map(s => ({ nafn: s.nafn, setningar: s.linur.map(l => l.split(/\s+/).map(t => {
+    const m = t.match(/^(.+)\/([a-z|]+)$/); return m ? { texti: m[1], f: m[2].split("|") } : null;
+  })).filter(o => o.every(Boolean) && o.length >= 3 && o.length <= 10) })).filter(s => s.setningar.length);
+  if (!stigin.length) return skjar(el, p("Það vantar setningar í skrána efni/ordflokkar.js."));
+  skraHami("ordarod", stigin.map(s => s.nafn));
+  const heil = l => l.map(o => o.texti).join(" ");
+  // Útskýring: af hverju er röðin röng?
+  function skyra(rett, svar) {
+    const so = rett.findIndex(o => o.f.includes("so"));
+    if (so === 1 && !svar[1].f.includes("so")) return "Í íslenskri staðhæfingu er sögnin oftast annað orðið í setningunni: " + heil(rett.slice(0, 2)) + " …";
+    for (let i = 0; i + 1 < rett.length; i++) if (rett[i].f.includes("lo") && rett[i + 1].f.includes("no") && svar.indexOf(rett[i]) > svar.indexOf(rett[i + 1]))
+      return `Lýsingarorð stendur oftast á undan nafnorðinu sem það lýsir: ${rett[i].texti} ${rett[i + 1].texti.replace(/[.,!?]$/, "")}.`;
+    return "Berðu röðina þína saman við réttu röðina.";
+  }
+  let val = 0, stig, radir;
+  function byrjun() {
+    const met = p("");
+    const uppf = () => { met.textContent = metid(LYKILL, stigin[val].nafn); };
+    uppf();
+    skjar(el, ny("h3", { textContent: "Raðaðu setningunni" }), p("Orðin eru komin í rugl. Smelltu á þau í réttri röð svo að úr verði setning. Þú færð eitt stig fyrir hverja rétta setningu."),
+      flipaval("Stig", stigin.map(s => s.nafn), val, i => { val = i; uppf(); }), met, takki("Byrja", byrja, "takki adal"));
+  }
+  function byrja() { stig = 0; radir = []; setning(stokka(stigin[val].setningar).slice(0, FJ), 0); }
+  function setning(rod, nr) {
+    if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: stigin[val].nafn, stig, af: rod.length, radir, aftur: byrja, velja: byrjun });
+    const rett = rod[nr];
+    let rugl = stokka(rett);
+    for (let k = 0; k < 5 && heil(rugl) === heil(rett); k++) rugl = stokka(rett);
+    const svar = [], lina = ny("div", { className: "rodlina" }), bord = ny("div", { className: "rodbord" });
+    const skil = skilabod(), utsk = p("", "regla");
+    utsk.hidden = true;
+    const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
+    const naest = takki(nr + 1 < rod.length ? "Næsta setning" : "Sjá niðurstöðu", () => setning(rod, nr + 1), "takki adal");
+    naest.hidden = true;
+    const athuga = takki("Athuga", () => {
+      const ok = heil(svar) === heil(rett);
+      if (ok) stig++;
+      [...lina.children].forEach((b, i) => { b.disabled = true; b.classList.add(svar[i].texti === rett[i].texti ? "rett" : "rangt"); });
+      setja(skil, ok ? "Rétt!" : `Rétt röð: ${heil(rett)}`, ok);
+      utsk.textContent = ok ? "" : skyra(rett, svar); utsk.hidden = ok;
+      radir.push({ ok, spurning: heil(rett), svar: ok ? "" : `Þú raðaðir: ${heil(svar)}. ${skyra(rett, svar)}` });
+      framv.replaceChildren(stika(nr + 1, rod.length, stig, nr + 1));
+      bord.hidden = true; athuga.hidden = true; afturk.hidden = true; naest.hidden = false; naest.focus({ preventScroll: true });
+    }, "takki adal");
+    athuga.disabled = true;
+    const afturk = takki("Byrja aftur á setningunni", () => { while (svar.length) taka(svar.length - 1); });
+    function uppf() {
+      lina.replaceChildren(...svar.map((o, i) => takki(o.texti, () => taka(i), "rodord")));
+      if (!svar.length) lina.append(ny("span", { className: "smatt", textContent: "Smelltu á orðin hér fyrir neðan …" }));
+      athuga.disabled = svar.length < rett.length;
+    }
+    function taka(i) { const o = svar.splice(i, 1)[0]; o.takki.disabled = false; o.takki.classList.remove("notad"); uppf(); }
+    for (const o of rugl) {
+      o.takki = takki(o.texti, () => { if (o.takki.disabled) return; svar.push(o); o.takki.disabled = true; o.takki.classList.add("notad"); uppf(); if (svar.length === rett.length) athuga.focus(); }, "rodord");
+      bord.append(o.takki);
+    }
+    uppf();
+    skjar(el, framv, ny("h3", { textContent: "Raðaðu orðunum", className: "minni" }), lina, bord, skil, utsk, takkarod(athuga, naest, afturk, takki("Hætta", byrjun)));
+  }
+  byrjun();
+})();
+
+/* ==================== HVER ER JÓLASVEINNINN? ==================== */
+(() => {
+  const el = $("sgleikur"), LYKILL = "ordajol-sveinagata", HAMUR = "Gátur";
+  if (typeof SVEINAGATA === "undefined") return skjar(el, p("Villa í skránni efni/sveinagata.js. Athugaðu hvort táknið ` hafi óvart farið inn í textann."));
+  const FJ = typeof SVEINAGATA_FJOLDI === "number" ? SVEINAGATA_FJOLDI : 8, myndir = {};
+  if (typeof JOLASVEINAR !== "undefined") {
+    let nafn = null;
+    for (const l of JOLASVEINAR.normalize("NFC").split(/\r?\n/)) {
+      const t = l.trim(), m = t.match(/^==+\s*(.+?)\s*==+$/), a = t.match(/^(dagur|mynd)\s*:\s*(.+)$/i);
+      if (m) myndir[nafn = m[1]] = {};
+      else if (a && nafn) myndir[nafn][lag(a[1])] = a[2].trim();
+    }
+  }
+  const sveinar = efni(SVEINAGATA).filter(s => s.linur.length);
+  if (sveinar.length < 4) return skjar(el, p("Það vantar fleiri jólasveina í skrána efni/sveinagata.js."));
+  skraHami("sveinagata", [HAMUR]);
+  const kostir = s => stokka([s.nafn, ...stokka(sveinar.filter(x => x !== s)).slice(0, 3).map(x => x.nafn)]);
+  const um = s => { const m = myndir[s.nafn] || {}; return m.dagur ? `${s.nafn} kemur til byggða ${m.dagur}. desember.` : ""; };
+  SPURNINGAR.push({ nafn: "Jólasveinar", pottur: () => sveinar.map(s => () => ({
+    efst: "Hver er jólasveinninn?", spurt: "Hver er þetta?", haus: ny("h3", { className: "stafsetja setn", textContent: s.linur[slembi(s.linur.length)] }),
+    rett: s.nafn, kostir: kostir(s), skyring: () => um(s), heilt: s.nafn })) });
+
+  let stig, radir;
+  function byrjun() {
+    skjar(el, ny("h3", { textContent: "Hver er jólasveinninn?" }), p("Lestu lýsinguna og giskaðu á hvaða jólasveinn þetta er."), p(metid(LYKILL, HAMUR)), takki("Byrja", byrja, "takki adal"));
+  }
+  function byrja() { stig = 0; radir = []; gata(stokka(sveinar).slice(0, FJ), 0); }
+  function gata(rod, nr) {
+    if (nr >= rod.length) return nidurstada(el, { lykill: LYKILL, hamur: HAMUR, stig, af: rod.length, radir, aftur: byrja, velja: byrjun });
+    const s = rod[nr], lysing = s.linur[slembi(s.linur.length)], m = myndir[s.nafn] || {};
+    const skil = skilabod(), mynd = ny("div", { className: "sgmynd", hidden: true });
+    const framv = ny("div", { className: "framvinda" }, stika(nr, rod.length, stig));
+    const naest = takki(nr + 1 < rod.length ? "Næsta gáta" : "Sjá niðurstöðu", () => gata(rod, nr + 1), "takki adal");
+    naest.hidden = true;
+    skjar(el, framv, p("Hver er þetta?", "spurnt"), ny("h3", { className: "stafsetja setn", textContent: lysing }),
+      svarval(kostir(s), s.nafn, k => {
+        const ok = k === s.nafn;
+        if (ok) stig++;
+        framv.replaceChildren(stika(nr + 1, rod.length, stig, nr + 1));
+        setja(skil, ok ? `Rétt! Þetta er ${s.nafn}.` : `Þetta er ${s.nafn}.`, ok);
+        mynd.replaceChildren(...(m.mynd ? [ny("img", { src: "myndir/jolasveinar/" + m.mynd, alt: s.nafn })] : []), p(um(s), "smatt"));
+        mynd.hidden = false;
+        radir.push({ ok, spurning: `${s.nafn}: ${lysing}`, svar: ok ? "" : `Þú svaraðir: ${k}` });
+        naest.hidden = false; naest.focus({ preventScroll: true });
+      }), skil, mynd, takkarod(naest, takki("Hætta", byrjun)));
+  }
+  byrjun();
+})();
+
 /* ==================== KEPPNI: TVEIR LEIKMENN ==================== */
 (() => {
   const el = $("kpleikur"), LYKILL = "ordajol-keppni";
   if (!SPURNINGAR.length) return skjar(el, p("Það vantar spurningar í möppuna efni."));
-  const ROD = ["Samheiti", "Stafsetning", "Orðflokkar", "Fallbeygingar"];
+  const ROD = ["Samheiti", "Stafsetning", "Orðflokkar", "Fallbeygingar", "Sagnbeygingar", "Jólasveinar"];
   SPURNINGAR.sort((a, b) => ROD.indexOf(a.nafn) - ROD.indexOf(b.nafn));
   const TEGUNDIR = ["Allt blandað", ...SPURNINGAR.map(s => s.nafn)], FJOLDI = [5, 10, 15];
   let nofn = lesa(LYKILL, ["", ""]), tegund = 0, fj = 0, stig, hver, nr, fyrstur = 0, radir, spurningar;

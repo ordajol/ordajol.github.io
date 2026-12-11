@@ -22,6 +22,9 @@ Orðajól er lokaverkefni okkar í íslensku. Við vildum búa til vefsíðu þa
 • Samheiti og andheiti: merking orða.
 • Stafsetning: y og i, n og nn, hv og kv, je og é og stór eða lítill stafur.
 • Orðflokkar: að greina orð í setningu.
+• Sagnbeygingar: að beygja sagnir í nútíð og þátíð.
+• Orðaröð: að raða orðum í rétta setningu.
+• Sveinagáta: að þekkja jólasveinana af lýsingu.
 • Jólasveinar og smásögur: íslenskar jólahefðir og lestur.
 Þegar svar er rangt útskýrir leikurinn af hverju, svo að maður lærir af villunum. Tveir geta líka keppt á móti hvor öðrum.
 

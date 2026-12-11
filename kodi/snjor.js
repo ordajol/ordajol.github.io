@@ -7,7 +7,7 @@ const x = c.getContext("2d"), y2 = c2.getContext("2d"), rot = document.documentE
 const rolegt = matchMedia("(prefers-reduced-motion: reduce)");
 const BIL = 3;                       // breidd hverrar súlu í skaflinum
 const LITIR = ["#ffffff", "#f3f6ff", "#e6ecfd"];
-const HEIMA = ".inngangur:nth-child(-n+3),.inngangur:nth-child(-n+3) .stjornumerki,.stjornutakki.aforsidu";
+const HEIMA = ".inngangur,.inngangur .stjornumerki,.stjornutakki.aforsidu";
 const LEIKIR = ".sida .blad:not(.sveinn:not(.midja)),.sida>.villa,.dagatal,.kgstika,.kgreitur,.ordbord .reitur:nth-child(-n+5),.nyttord,.lyklarod:first-child .lykill,.leikur .takki,.haus .stjornutakki,.hnappur-haus";
 let b = 0, h = 0, korn = [], molar = [], id = 0, sidast = 0, naesta = 0, efst = false, sidan = "";
 let kassar = [];
@@ -33,6 +33,11 @@ function finna() {
   if (sida === "dyr" || (!heima && sida === "smasaga" && !gl)) listi = [];
   else if (gl) listi = [gl];
   else listi = [...document.querySelectorAll(heima ? HEIMA : LEIKIR)];
+  // Á forsíðunni safnast snjórinn bara á efstu röðina af kössum
+  if (heima && !gl) {
+    const efsta = Math.min(...listi.filter(e => e.matches(".inngangur")).map(e => e.offsetTop));
+    listi = listi.filter(e => { const k = e.closest(".inngangur"); return !k || k.offsetTop === efsta; });
+  }
   listi = listi.filter(e => e.offsetWidth > 0 && !(e.matches(".takki") && e.closest(".blad")));
   // Í krossgátunni safnast bara á reiti sem hafa engan reit fyrir ofan sig
   const reitir = listi.filter(e => e.matches(".kgreitur"));

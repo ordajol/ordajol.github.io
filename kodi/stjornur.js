@@ -13,6 +13,7 @@ const LEIKIR = {
   krossgata: ["Krossgáta", `★ kláruð   ★★ undir ${KG.tvær} mín.   ★★★ undir ${KG.þrjár}`],
   fallbeyging: ["Fallbeygingar", PROSENT],
   samheiti: ["Samheiti", PROSENT], stafsetning: ["Stafsetning", PROSENT], ordflokkar: ["Orðflokkar", PROSENT],
+  sagnbeyging: ["Sagnbeygingar", PROSENT], ordarod: ["Orðaröð", PROSENT], sveinagata: ["Hver er jólasveinninn?", PROSENT],
 };
 const opna = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 
@@ -31,6 +32,7 @@ if (!safn || typeof safn !== "object") { // í fyrsta sinn: það sem var búið
 const HAMIR = {}; // t.d. fallbeyging: ["Létt", "Miðlungs", "Erfitt"], þrjár stjörnur fyrir hvert
 const lykil = (k, h) => h === undefined ? k : `${k}|${h}`;
 const i = (k, h) => Math.min(MEST, Math.max(0, +safn[lykil(k, h)] || 0));
+const margir = k => HAMIR[k] && HAMIR[k].length > 1;
 const allar = k => HAMIR[k] ? HAMIR[k].reduce((s, h) => s + i(k, h), 0) : i(k);
 const mestI = k => MEST * (HAMIR[k] ? HAMIR[k].length : 1);
 // Leikur með mörgum hlutum skráir þá hér. Bestu skorin sem voru til teljast með.
@@ -87,8 +89,8 @@ function fylla() {
   $("stjornulisti").replaceChildren(
     lina("Ljóðadagatal", "Ein stjarna fyrir hvert ljóð", `★ ${tala(d.stig)}/${d.alls}`, `${tala(d.stig)} af ${d.alls} stjörnum`),
     ...Object.entries(LEIKIR).map(([k, [nafn, regla]]) => {
-      const a = allar(k), m = mestI(k), g = lina(nafn, regla, HAMIR[k] ? `★ ${a}/${m}` : mynd(a), `${a} af ${m} stjörnum`);
-      if (!HAMIR[k]) return g;
+      const a = allar(k), m = mestI(k), g = lina(nafn, regla, margir(k) ? `★ ${a}/${m}` : mynd(a), `${a} af ${m} stjörnum`);
+      if (!margir(k)) return g;
       g.className = "margir";
       g.append(ny("ul", {}, ...HAMIR[k].map(h => {
         const s = ny("span", { className: "fjoldi", textContent: mynd(i(k, h)) });
