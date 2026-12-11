@@ -7,8 +7,8 @@ const x = c.getContext("2d"), y2 = c2.getContext("2d"), rot = document.documentE
 const rolegt = matchMedia("(prefers-reduced-motion: reduce)");
 const BIL = 3;                       // breidd hverrar súlu í skaflinum
 const LITIR = ["#ffffff", "#f3f6ff", "#e6ecfd"];
-const HEIMA = ".inngangur,.stjornumerki,.stjornutakki.aforsidu,.stika,.lagalisti";
-const LEIKIR = ".sida .blad:not(.sveinn:not(.midja)),.sida>.villa,.dagatal,.kgstika,.kgreitur,.ordbord .reitur:nth-child(-n+5),.nyttord,.lyklarod:first-child .lykill,.leikur .takki,.haus .stjornutakki,.hnappur-haus,.stika,.lagalisti";
+const HEIMA = ".inngangur:nth-child(-n+3),.inngangur:nth-child(-n+3) .stjornumerki,.stjornutakki.aforsidu";
+const LEIKIR = ".sida .blad:not(.sveinn:not(.midja)),.sida>.villa,.dagatal,.kgstika,.kgreitur,.ordbord .reitur:nth-child(-n+5),.nyttord,.lyklarod:first-child .lykill,.leikur .takki,.haus .stjornutakki,.hnappur-haus";
 let b = 0, h = 0, korn = [], molar = [], id = 0, sidast = 0, naesta = 0, efst = false, sidan = "";
 let kassar = [];
 const skaflar = new WeakMap();
@@ -21,8 +21,6 @@ const staerd = () => {
 };
 function endurnyja(k, y = -5) {
   k.x = Math.random() * b; k.y = y;
-  // Á forsíðunni eru takkarnir í þremur röðum: sum korn svífa fram hjá þeirri efstu
-  k.hlaup = Math.floor(Math.random() * 3); k.fram = k.hlaup > 0;
   return k;
 }
 
@@ -55,9 +53,9 @@ function finna() {
     let s = skaflar.get(e);
     if (!s) {
       const st = getComputedStyle(e);
-      s = { e, hd: [], munir: [], top: null, horn: parseFloat(st.borderTopLeftRadius) || 0, rammi: e.matches(".spjald") ? 6 : 0,
-        hlaupa: e.matches(".inngangur,.stjornumerki"), ofan: e.matches(".inngangur") ? e.querySelector(".stjornumerki") : null,
-        hamark: e.matches(".stjornumerki,.kgreitur,.reitur,.lykill") ? 4 : e.matches(".stika") ? 7 : e.matches(".inngangur") ? (innerWidth < 720 ? 7 : 10)
+      s = { e, hd: [], top: null, horn: parseFloat(st.borderTopLeftRadius) || 0, rammi: e.matches(".spjald") ? 6 : 0,
+        ofan: e.matches(".inngangur") ? e.querySelector(".stjornumerki") : null,
+        hamark: e.matches(".stjornumerki,.kgreitur,.reitur,.lykill") ? 4 : e.matches(".inngangur") ? (innerWidth < 720 ? 7 : 10)
           : e.matches(".stjornutakki,.hnappur-haus,.takki,.nyttord") ? 8 : e.matches(".kgstika") ? 10 : innerWidth < 720 && !e.matches(".spjald") ? 12 : 22 };
       skaflar.set(e, s);
     }
@@ -115,14 +113,7 @@ function moli(px, py, vx, vy, r) {
 }
 function hrista(s) {
   for (let i = 0; i < s.n; i += 2) if (s.hd[i] > 1.5) moli(s.v + i / s.n * s.w, yfirbord(s, i), (Math.random() - .5) * 60, Math.random() * 40, 1.5 + Math.random() * s.hd[i] * .16);
-  s.hd.fill(0); losa(s, () => true, 0);
-}
-function losa(s, hvort, vx) {
-  s.munir = s.munir.filter(m => {
-    if (!hvort(s.v + m.hl * s.w, m)) return true;
-    molar.push({ x: s.v + m.hl * s.w, y: yfirbord(s, sula(s, s.v + m.hl * s.w)) - m.st * .35, vx: vx * .4 + (Math.random() - .5) * 90, vy: -60 - Math.random() * 90, stafur: m.stafur, l: m.l, st: m.st, sn: m.sn, sv: (Math.random() - .5) * 8, lif: 0, laus: true });
-    return false;
-  });
+  s.hd.fill(0);
 }
 function skafa(x0, y0, x1, y1, dt) {
   const vx = Math.max(-900, Math.min(900, (x1 - x0) / dt)), skref = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6));
@@ -142,7 +133,6 @@ function skafa(x0, y0, x1, y1, dt) {
           moli(bx, yfirbord(s, i) + Math.random() * hd * .6, vx * (.15 + Math.random() * .25) + (Math.random() - .5) * 50, -30 - Math.random() * 70, 1.2 + Math.random() * Math.min(4, .8 + hd * .2));
         s.hd[i] = 0;
       }
-      losa(s, mx => Math.abs(mx - px) < 18, vx);
     }
   }
 }
@@ -177,15 +167,6 @@ function teiknaSkafl(s) {
     slod(); y2.fillStyle = "#fff"; y2.fill();
     i = j + 1;
   }
-  for (const m of s.munir) {
-    const mx = s.v + m.hl * s.w;
-    stafur(m, mx, yfirbord(s, sula(s, mx)) - m.st * .3);
-  }
-}
-function stafur(m, px, py) {
-  y2.save(); y2.translate(px, py); y2.rotate(m.sn); y2.font = `${m.st}px "Alegreya",Georgia,serif`; y2.textAlign = "center"; y2.textBaseline = "middle";
-  y2.lineWidth = 2.5; y2.lineJoin = "round"; y2.strokeStyle = m.l === "#ffd24d" ? "#8a5a08" : "#5f74b5"; y2.strokeText(m.stafur, 0, 0);
-  y2.fillStyle = m.l; y2.fillText(m.stafur, 0, 0); y2.restore();
 }
 const punktur = (m, k) => { m.globalAlpha = Math.min(.95, .35 + k.r * .18); m.beginPath(); m.arc(k.x, k.y, k.r, 0, 6.3); m.fill(); };
 
@@ -194,7 +175,7 @@ const mala = t => {
   if (t > naesta || !!document.querySelector("dialog[open]") !== efst) { naesta = t + 250; finna(); }
   x.clearRect(0, 0, b, h); y2.clearRect(0, 0, b, h); x.fillStyle = y2.fillStyle = "#fff";
   for (const s of kassar) maela(s);
-  const virkir = kassar.filter(s => s.synt), heima = sidan === "heima";
+  const virkir = kassar.filter(s => s.synt);
 
   for (const k of korn) {
     const adur = k.y;
@@ -204,33 +185,21 @@ const mala = t => {
       if (k.x < s.v || k.x > s.v + s.w) continue;
       const yf = yfirbord(s, sula(s, k.x));
       if (k.y >= yf && adur - s.fyrri + s.top <= yf + 1 && s.haeg) {
-        if (s.hlaupa && k.hlaup > 0) { k.hlaup--; continue; }
         leggja(s, k.x, 3.14 * k.r * k.r * 4 + 14);
         endurnyja(k); inni = true; break;
       }
       if (efst && k.y > s.top && k.y < s.botn) inni = true;
     }
     if (k.y > h + 5) endurnyja(k);
-    if (!inni) punktur(efst || (heima && k.fram) ? y2 : x, k);
+    if (!inni) punktur(efst ? y2 : x, k);
   }
   y2.globalAlpha = 1;
-  for (const s of virkir) { teiknaSkafl(s); if (s.munir.length) losa(s, (mx, m) => t > m.dettur, 0); }
+  for (const s of virkir) teiknaSkafl(s);
 
   molar = molar.filter(m => {
-    m.lif += dt; m.vy += (m.laus || !m.stafur ? 720 : 40) * dt; m.x += m.vx * dt; const adur = m.y; m.y += m.vy * dt;
-    if (m.stafur) {
-      m.sn += m.sv * dt;
-      if (!m.laus && m.vy > 0) for (const s of virkir) {
-        if (m.x < s.v + 6 || m.x > s.v + s.w - 6 || s.munir.length > Math.min(34, s.w / 26) || !s.haeg) continue;
-        const yf = yfirbord(s, sula(s, m.x)) - m.st * .3;
-        if (m.y >= yf && adur <= yf + 1) { s.munir.push({ hl: (m.x - s.v) / s.w, st: m.st, sn: m.sn, l: m.l, stafur: m.stafur, dettur: t + 9000 + Math.random() * 9000 }); return false; }
-      }
-      stafur(m, m.x, m.y);
-    } else {
-      m.vx *= 1 - dt * .8;
-      y2.fillStyle = "rgba(70,88,165,.55)"; y2.beginPath(); y2.arc(m.x + .5, m.y + .9, m.r + .5, 0, 6.3); y2.fill();
-      y2.fillStyle = m.l; y2.beginPath(); y2.arc(m.x, m.y, m.r, 0, 6.3); y2.fill();
-    }
+    m.lif += dt; m.vy += 720 * dt; m.vx *= 1 - dt * .8; m.x += m.vx * dt; m.y += m.vy * dt;
+    y2.fillStyle = "rgba(70,88,165,.55)"; y2.beginPath(); y2.arc(m.x + .5, m.y + .9, m.r + .5, 0, 6.3); y2.fill();
+    y2.fillStyle = m.l; y2.beginPath(); y2.arc(m.x, m.y, m.r, 0, 6.3); y2.fill();
     return m.y < h + 30 && m.lif < 12;
   });
   id = requestAnimationFrame(mala);
@@ -243,10 +212,4 @@ staerd(); stilla();
 addEventListener("resize", () => { if (innerWidth !== b || Math.abs(innerHeight - h) > 120) staerd(); });
 document.addEventListener("visibilitychange", stilla);
 rolegt.addEventListener("change", stilla);
-
-// Stjörnur og snjókorn sem detta þegar vel gengur; þau setjast líka á kassana
-window.snjokerfi = { gledi() {
-  for (let i = 0; i < 60; i++) molar.push({ x: Math.random() * b, y: -30 - Math.random() * h * .9, vx: (Math.random() - .5) * 50, vy: 150 + Math.random() * 110,
-    stafur: i % 2 ? "★" : "❄︎", l: i % 2 ? "#ffd24d" : "#fff", st: 14 + Math.random() * 24, sn: Math.random() * 6, sv: (Math.random() - .5) * 5, lif: 0 });
-} };
 })();
