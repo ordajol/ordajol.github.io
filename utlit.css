@@ -433,16 +433,11 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 :root[data-sida=smasaga]:not(.heima):not(.opnar) #snjor{display:none}
 .arinn{position:fixed;z-index:0;inset:0 0 calc(3.5rem + env(safe-area-inset-bottom));overflow:hidden;pointer-events:none;opacity:0;background:#1d0a06 url(eldur.jpg) center/cover}
 [data-sida=smasaga] .arinn{opacity:1}
-.arinhilla{position:fixed;z-index:2;top:0;left:0;right:0;height:4rem;pointer-events:none;background:linear-gradient(#8a5128 0,#6a3a1a 18%,#54290f 100%);border-bottom:.3rem solid #371a09;box-shadow:0 8px 18px #0009}
-.grenilengja{position:absolute;left:0;top:3.5rem;display:block}
-.sokkur{position:absolute;top:4.2rem;width:clamp(2.2rem,4vw,4rem)}
-.sokkur.v{left:clamp(1.4rem,3.5vw,4rem)}.sokkur.h{right:clamp(1.4rem,3.5vw,4rem);transform:scaleX(-1)}
-@media(max-width:60rem){.sokkur{display:none}}
-:root[data-sida=smasaga] .haus{position:sticky;top:0;z-index:3;color:#fff3d6}
-:root[data-sida=smasaga] .titill{text-shadow:0 2px 6px #2a1205}
+:root[data-sida=smasaga] .haus{color:#fff3d6}
+:root[data-sida=smasaga] .titill{text-shadow:0 2px 6px #000,0 0 14px #000}
 .sagnaval,.sagnalestur{position:relative;z-index:1}
-[data-sida=smasaga] .sagnaval{margin-top:2.6rem}
-[data-sida=smasaga] .sagnalestur{padding-top:2.2rem}
+[data-sida=smasaga] .sagnaval{margin-top:.6rem}
+[data-sida=smasaga] .sagnalestur{padding-top:0}
 [data-sida=smasaga] :is(.sagnaval,.saga){width:min(38rem,calc(100% - 3.6rem))}
 [data-sida=smasaga] .sida[data-sida=smasaga]{padding-bottom:min(22rem,40vh)}
 .sagnatakki,.saga{box-shadow:0 10px 34px #000a!important}
