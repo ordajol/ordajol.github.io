@@ -439,3 +439,6 @@ body{padding-bottom:calc(3.5rem + env(safe-area-inset-bottom))}
 @media(min-width:75rem){.arinn.lesa{left:auto;right:0;width:calc((100vw - 42rem)/2);background:radial-gradient(70% 80% at 50% 85%,#ff8a1f80 0,#ff8a1f00 70%)}}
 .allarsogur{background:#fff3cc}
 @media(prefers-reduced-motion:reduce){.logi{animation:none}}
+
+.visnalinkur{display:inline-flex;align-items:center;margin:.3rem 0 .4rem;min-height:2.75rem;text-decoration:none}
+.sveinn img{height:clamp(7rem,calc(100dvh - 33rem),17rem)}
