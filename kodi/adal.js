@@ -339,7 +339,8 @@ $("ja").addEventListener("click", () => {
       ny("span", { className: "sagnanr", textContent: i + 1 }),
       ny("span", {}, ny("b", { textContent: s.titill }), ny("small", { textContent: tom ? "Kemur bráðum" : s.hofundur })));
     s.takki.addEventListener("click", () => opna(s));
-    val.append(s.takki);
+    // Tóm saga sést ekki (nema engin saga sé komin, þá stendur „Kemur bráðum“)
+    if (!tom || (i === 0 && sogur.every(x => !x.greinar.length))) val.append(s.takki);
   });
   document.querySelectorAll(".allarsogur").forEach(b => b.addEventListener("click", () => velja(opin)));
   // Þegar komið er af forsíðunni sést alltaf valið fyrst
