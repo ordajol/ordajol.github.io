@@ -36,28 +36,6 @@ Upp frá því gleymdi enginn honum aftur. Og þegar bræður hans heyrðu hvað
 
 
 --- saga 2 ---
-Titill: Snjóþefur
-Höfundur: Tómas Karl Müller
-Texti:
-Þess er getið að jólasveinar séu þrettán og komi til byggða hver á eftir öðrum. En það segja gamlir menn að fjórtándi sveinninn hafi verið til og hét hann Snjóþefur. Kom hann jafnan síðastur til byggða, þegar fólk var gengið til hvílu og skórnir teknir úr gluggunum, og veitti honum því enginn eftirtekt; gleymdist hann svo með öllu.
-
-Bjó hann einn í helli uppi í fjöllum og höfðu bræður hans hann að háði. Mælti Hurðaskellir eitt sinn: „Hver skyldi muna þann svein sem engu stelur og engan hrekkir?“ og skellti hellisdyrunum svo að snjórinn hrundi af berginu. Svaraði Snjóþefur engu, en honum þótti þetta illt, því ekki vildi hann vondur vera, heldur einungis að einhver myndi eftir sér.
-
-Var það þá eina jólanótt að hann einsetti sér að breyta þessu. Beið hann þess að bræður hans væru allir heim komnir og gekk svo ofan af fjallinu. Var kalt og dimmt og nýfallin mjöll yfir allri jörð, en Snjóþefur fann lykt af góðum snjó betur en nokkur annar, og þótti honum sá snjór betri en hann hafði lengi fundið.
-
-Læddist hann þá inn í byggðina þegar allir voru í svefni og tók að hnoða snjókarla; gerði hann einn fyrir hverjar bæjardyr, suma stóra og digra en suma smáa og mjóa. Hélt einn á reku, annar hafði trefil úr þangi og hinn þriðji brosti með steinum fyrir tennur. Vann hann svo alla nóttina og létti eigi fyrr en lýsti af degi.
-
-En um morguninn þegar börnin vöknuðu ætluðu þau varla að trúa sínum augum; hlupu þau út á náttklæðum og hlógu og kölluðu, en foreldrarnir stóðu í dyrunum og vissu ekki hvaðan á sig stóð veðrið.
-
-„Hver hefur gert þetta?“ mælti lítil stúlka og togaði í ermi föður síns.
-
-Vissi það enginn. En í mjöllinni hjá snjókarli hennar voru fótspor stór, miklu stærri en nokkur maður í sveitinni átti, og þar hjá var ritað: Snjóþefur.
-
-Sagði stúlkan öllum frá þessu, og upp frá því settu börnin skó sinn í gluggann eina nótt umfram, honum til handa. Gleymdi honum enginn síðan, og er það sögn manna að bræður hans hafi hætt að hlæja þegar þeir fréttu hvað gerst hafði.
-
-
-
---- saga 3 ---
 Titill: Ljósið í fjárhúsinu
 Höfundur: Ívar Örn Ketilsson
 Texti:
@@ -92,6 +70,13 @@ Pabbi þagði dálitla stund. Svo lagði hann stóra, hrjúfa höndina á öxlin
 Bjarni tók eitt skref í átt að húsinu og leit svo einu sinni enn til baka á fjárhúsið, dimmt og hljótt undir norðurljósunum. Hann vissi að þetta kvöld myndi hann muna alla ævi. Ekki vegna pakkanna sem biðu hans inni, heldur vegna kyrrðarinnar, ljóssins og handarinnar á öxlinni.
 
 Svo gekk hann inn í hlýjuna.
+
+
+
+--- saga 3 ---
+Titill: 
+Höfundur: 
+Texti:
 
 
 `;
