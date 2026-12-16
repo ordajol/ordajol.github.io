@@ -232,7 +232,7 @@ function synaSpjald(d) {
   $("takkar").hidden = !eydur.length || buid(d);
   if (leystur(d) && eydur.length) {
     eydur.forEach(e => { e.inn.value = e.svor[0]; setjaStodu(e, "rett"); });
-    skilabod(["gott", "Þetta ljóð er leyst. ★"]);
+    skilabod(["gott", l.titill === "Gáta" ? "Þessi gáta er leyst. ★" : "Þetta ljóð er leyst. ★"]);
   }
   if (synt(d) && eydur.length) {
     eydur.forEach(e => { e.inn.value = e.svor[0]; setjaStodu(e, "synt"); });
@@ -259,7 +259,7 @@ $("form").addEventListener("submit", ev => {
   if (rettar === eydur.length) {
     stada.leystir.push(dagur); vista(); uppfaera(dagur);
     $("takkar").hidden = true;
-    skilabod(["gott", DAGAR.every(buid) ? "Rétt! Þú hefur klárað öll ljóðin. Gleðileg jól! ★" : "Rétt! Þú færð eina stjörnu. ★"]);
+    skilabod(["gott", DAGAR.every(buid) ? "Rétt! Þú hefur klárað allt dagatalið. Gleðileg jól! ★" : "Rétt! Þú færð eina stjörnu. ★"]);
     $("ljodtitill").focus();
     return;
   }
@@ -284,7 +284,7 @@ $("syna").addEventListener("click", () => {
   eydur.forEach(e => { if (!e.rett) { e.inn.value = e.svor[0]; setjaStodu(e, "synt"); } });
   $("takkar").hidden = true;
   stada.synd.push(dagur); vista(); uppfaera(dagur);
-  skilabod(["visb", "Hér er svarið. Þú færð hálfa stjörnu." + (DAGAR.every(buid) ? " Nú hefurðu klárað öll ljóðin. Gleðileg jól!" : "")]);
+  skilabod(["visb", "Hér er svarið. Þú færð hálfa stjörnu." + (DAGAR.every(buid) ? " Nú hefurðu klárað allt dagatalið. Gleðileg jól!" : "")]);
   $("ljodtitill").focus();
 });
 

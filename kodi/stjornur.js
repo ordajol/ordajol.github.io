@@ -87,7 +87,7 @@ function fylla() {
     return ny("li", {}, ny("div", {}, ny("b", { textContent: nafn }), ny("small", { textContent: regla })), g);
   };
   $("stjornulisti").replaceChildren(
-    lina("Ljóðadagatal", "Ein stjarna fyrir hvert ljóð", `★ ${tala(d.stig)}/${d.alls}`, `${tala(d.stig)} af ${d.alls} stjörnum`),
+    lina("Ljóðadagatal", "Ein stjarna fyrir hvert ljóð og hverja gátu", `★ ${tala(d.stig)}/${d.alls}`, `${tala(d.stig)} af ${d.alls} stjörnum`),
     ...Object.entries(LEIKIR).map(([k, [nafn, regla]]) => {
       const a = allar(k), m = mestI(k), g = lina(nafn, regla, margir(k) ? `★ ${a}/${m}` : mynd(a), `${a} af ${m} stjörnum`);
       if (!margir(k)) return g;
