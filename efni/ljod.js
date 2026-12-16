@@ -19,6 +19,9 @@
       (nöfnin eru í kodi/sukkuladimolar.js)
    •  Gluggi án texta segir bara „Ljóðið er ekki komið enn“.
 
+   •  Gáta: hafðu titilinn „Gáta“ og svarið svona:   Svar: [[Snjór|Snjórinn]]
+      Veldu Mynd: sem sýnir ekki svarið.
+
    Ekki eyða línunum sem byrja á --- dagur
    og ekki nota táknið ` (öfugt högg) í ljóðunum.
    Mundu að vista skrána og endurhlaða síðuna (Cmd+R).
@@ -36,9 +39,13 @@ Hvern sunnudag bætist eitt ljós við,
 
 
 --- dagur 2 ---
-Titill: 
-Höfundur: 
+Titill: Fyrsti snjórinn
+Höfundur: Tómas Karl Müller
 Texti:
+Í morgun var allt orðið hvítt,
+hreint og fallegt, kalt og [[nýtt]].
+Ég dreg minn sleða upp á hól
+og hlakka til að fá mín [[jól]].
 
 
 --- dagur 3 ---
@@ -95,105 +102,201 @@ en kuldann finnur hann ekki neitt.
 
 
 --- dagur 8 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: bók
 Texti:
+Ég er hvítur og kaldur
+og fell af himni.
+Hvað er ég?
+
+Svar: [[Snjór|Snjórinn]]
 
 
 --- dagur 9 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: bjalla
 Texti:
+Ég er vafinn í pappír
+og bíð undir jólatrénu.
+Hvað er ég?
+
+Svar: [[Jólapakki|Jólapakkinn|Pakki|Pakkinn|Jólagjöf|Jólagjöfin|Gjöf|Gjöfin]]
 
 
 --- dagur 10 ---
-Titill: 
-Höfundur: 
+Titill: Kertaljós
+Höfundur: Ívar Örn Ketilsson
 Texti:
+Úti er myrkur, kalt og hljótt,
+það er löng og dimm hver [[nótt]].
+En kertið logar lítið og bjart
+og lýsir upp allt sem áður var [[svart]].
 
 
 --- dagur 11 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: máni
 Texti:
+Börnin setja mig út í gluggann
+á kvöldin í desember.
+Hvað er ég?
+
+Svar: [[Skór|Skórinn|Skórnir]]
 
 
 --- dagur 12 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: hús
 Texti:
+Ég er hvítur karl
+með gulrót fyrir nef.
+Hvað er ég?
+
+Svar: [[Snjókarl|Snjókarlinn|Snjókall|Snjókallinn]]
 
 
 --- dagur 13 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: engill
 Texti:
+Ég er brún og krydduð kaka,
+oft í laginu eins og hjarta.
+Hvað er ég?
+
+Svar: [[Piparkaka|Piparkakan|Piparkökur|Piparkökurnar]]
 
 
 --- dagur 14 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: bók
 Texti:
+Ég dansa græn á himninum
+á dimmum vetrarnóttum.
+Hvað er ég?
+
+Svar: [[Norðurljós|Norðurljósin|Norðurljósið]]
 
 
 --- dagur 15 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: jólatré
 Texti:
+Þú setur mig á hendurnar
+þegar það er kalt úti.
+Hvað er ég?
+
+Svar: [[Vettlingar|Vettlingarnir|Vettlingur|Vettlingurinn|Hanskar|Hanskarnir|Hanski|Lúffur|Lúffa]]
 
 
 --- dagur 16 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: kóróna
 Texti:
+Ég er með kveik og loga,
+og ég bráðna þegar ég brenn.
+Hvað er ég?
+
+Svar: [[Kerti|Kertið|Jólakerti|Kertaljós]]
 
 
 --- dagur 17 ---
-Titill: 
-Höfundur: 
+Titill: Jólatréð
+Höfundur: Tómas Karl Müller
 Texti:
+Jólatréð er grænt og hátt,
+með kúlur rauðar, gull og [[blátt]].
+Efst á toppnum stjarnan [[skín]],
+og undir því er gjöfin mín.
 
 
 --- dagur 18 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: bjalla
 Texti:
+Ég er stór köttur
+sem étur þá sem fá engin ný föt.
+Hvað er ég?
+
+Svar: [[Jólakötturinn|Jólaköttur]]
 
 
 --- dagur 19 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: máni
 Texti:
+Ég er falin í grautnum,
+og sá sem finnur mig fær gjöf.
+Hvað er ég?
+
+Svar: [[Mandla|Mandlan|Möndlur]]
 
 
 --- dagur 20 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: engill
 Texti:
+Ég er bréf með mynd
+sem þú sendir vinum um jólin.
+Hvað er ég?
+
+Svar: [[Jólakort|Jólakortið|Kort|Kortið]]
 
 
 --- dagur 21 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: nóta
 Texti:
+Ég er kaldur og háll
+og er bara frosið vatn.
+Hvað er ég?
+
+Svar: [[Ís|Ísinn|Klaki|Klakinn]]
 
 
 --- dagur 22 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: bók
 Texti:
+Ég er þunnt brauð
+sem fólk sker falleg mynstur í fyrir jólin.
+Hvað er ég?
+
+Svar: [[Laufabrauð|Laufabrauðið]]
 
 
 --- dagur 23 ---
-Titill: 
-Höfundur: 
+Titill: Gáta
+Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
+Mynd: gjöf
 Texti:
+Ég sit efst á jólatrénu
+og skín skært.
+Hvað er ég?
+
+Svar: [[Stjarna|Stjarnan|Jólastjarna|Jólastjarnan]]
 
 
 --- dagur 24 ---
-Titill: 
-Höfundur: 
+Titill: Aðfangadagur
+Höfundur: Ívar Örn Ketilsson
 Texti:
+Klukkurnar hringja klukkan [[sex|6]],
+og gleðin innra með mér vex.
+Við setjumst öll við jólaborð
+og segjum saman falleg [[orð]].
 
 
 `;
