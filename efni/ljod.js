@@ -176,9 +176,9 @@ Titill: Gáta
 Höfundur: Ívar Örn Ketilsson og Tómas Karl Müller
 Mynd: bók
 Texti:
-Ég dansa græn á himninum
+Við dönsum græn á himninum
 á dimmum vetrarnóttum.
-Hvað er ég?
+Hvað erum við?
 
 Svar: [[Norðurljós|Norðurljósin|Norðurljósið]]
 
