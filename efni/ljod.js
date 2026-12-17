@@ -43,9 +43,10 @@ Titill: Fyrsti snjórinn
 Höfundur: Tómas Karl Müller
 Texti:
 Í morgun var allt orðið hvítt,
-hreint og fallegt, kalt og [[nýtt]].
-Ég dreg minn sleða upp á hól
-og hlakka til að fá mín [[jól]].
+kalt og hreint og alveg [[nýtt]].
+Ég dreg sleðann upp á hól
+og hlakka til að halda [[jól]].
+
 
 
 --- dagur 3 ---
@@ -60,12 +61,14 @@ borðum svo flestar, þrjár í senn.
 
 
 --- dagur 4 ---
-Titill: Lögmál ljóssins
+Titill: Jól í sveitinni
 Höfundur: Ívar Örn Ketilsson
 Texti:
-Myrkrið kennir manni að meta [[ljósið]].
-Fallið kennir manni að [[rísa]]. 
-Að hafa fallið er að hafa risið.
+Á bænum snjóar hljótt í nótt,
+og kindurnar sofa vært og [[rótt]].
+Í stofunni skín hlýtt og gult ljós,
+á gluggann sest hvít og fíngerð [[frostrós]].
+
 
 
 --- dagur 5 ---
@@ -129,10 +132,11 @@ Svar: [[Jólapakki|Jólapakkinn|Pakki|Pakkinn|Jólagjöf|Jólagjöfin|Gjöf|Gjö
 Titill: Kertaljós
 Höfundur: Ívar Örn Ketilsson
 Texti:
-Úti er myrkur, kalt og hljótt,
-það er löng og dimm hver [[nótt]].
-En kertið logar lítið og bjart
+Úti ríkir myrkrið hljótt,
+köld og löng er [[vetrarnótt]].
+En kertið logar, lítið og bjart,
 og lýsir upp allt sem áður var [[svart]].
+
 
 
 --- dagur 11 ---
@@ -212,9 +216,10 @@ Titill: Jólatréð
 Höfundur: Tómas Karl Müller
 Texti:
 Jólatréð er grænt og hátt,
-með kúlur rauðar, gull og [[blátt]].
-Efst á toppnum stjarnan [[skín]],
-og undir því er gjöfin mín.
+glitrar rautt og gyllt og [[blátt]].
+Efst á toppnum stjarna [[skín]],
+undir því bíður gjöfin mín.
+
 
 
 --- dagur 18 ---
@@ -293,10 +298,11 @@ Svar: [[Stjarna|Stjarnan|Jólastjarna|Jólastjarnan]]
 Titill: Aðfangadagur
 Höfundur: Ívar Örn Ketilsson
 Texti:
-Klukkurnar hringja klukkan [[sex|6]],
+Kirkjuklukkur hringja klukkan [[sex|6]],
 og gleðin innra með mér vex.
 Við setjumst öll við jólaborð
-og segjum saman falleg [[orð]].
+og segjum hlý og falleg [[orð]].
+
 
 
 `;
