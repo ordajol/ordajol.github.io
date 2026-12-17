@@ -47,7 +47,7 @@ Hann var tólf ára og hafði fengið að fara með pabba sínum í kvöldgjöfi
 
 „Þær vita ekki að það eru jól,“ sagði pabbi og hló lágt þegar þeir opnuðu dyrnar. Hlý lykt af heyi og ull tók á móti þeim. Kindurnar litu upp, jörmuðu stuttlega og héldu svo áfram að tyggja.
 
-Bjarni tók heyið og gekk meðfram stíunum. Hann stoppaði hjá Gránu, elstu ánni, sem var orðin þung á sér og átti ekki að bera fyrr en í vor. Hún stóð kyrr og horfði á hann. Augun voru dökk og róleg og endurspegluðu ljósið frá peru sem hékk í loftinu.
+Bjarni tók heyið og gekk meðfram stíunum. Hann stoppaði hjá Gránu, elstu ánni, sem átti að bera í vor. Hún stóð kyrr og horfði á hann. Augun voru dökk og róleg og endurspegluðu ljósið frá peru sem hékk í loftinu.
 
 „Pabbi, hvað gerðu forfeður okkar á jólunum? Áður en það var rafmagn?“
 
@@ -63,7 +63,7 @@ Pabbi leit upp. „Hvernig þá?“
 
 Pabbi þagði dálitla stund. Svo lagði hann stóra, hrjúfa höndina á öxlina á syni sínum. „Já,“ sagði hann. „Það er einmitt þannig.“
 
-Þeir kláruðu verkin saman. Þegar þeir slökktu ljósið og lokuðu dyrunum hafði stytt upp og himinninn var orðinn heiður. Stjörnurnar voru svo margar að það var næstum óþægilegt að horfa á þær. Svo byrjaði norðurljósið, fyrst sem græn slæða yfir fjallinu, síðan eins og dansandi tjald sem bylgjaðist yfir allan dalinn.
+Þeir kláruðu verkin saman. Þegar þeir slökktu ljósið og lokuðu dyrunum hafði stytt upp og himinninn var orðinn heiður. Stjörnurnar voru svo margar að það var næstum óþægilegt að horfa á þær. Svo birtust norðurljósin, fyrst sem græn slæða yfir fjallinu, síðan eins og dansandi tjald sem bylgjaðist yfir allan dalinn.
 
 Þeir stóðu kyrrir á hlaðinu og sögðu ekki neitt. Úr eldhúsglugganum barst gul birta og hljómur frá útvarpinu. Kirkjuklukkurnar í Reykjavík voru að hringja inn jólin.
 
